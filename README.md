@@ -1,2 +1,17 @@
-# vengadeshanv1-bit.github.io
-Public project case studies and interactive demos for software, CRM, and automation.
+# Vengadeshan R · Software project portfolio
+
+[Open the live portfolio](https://vengadeshanv1-bit.github.io/) · [Project descriptions](PROJECTS.md) · [LinkedIn](https://www.linkedin.com/in/vengadeshan-r-88341920a/)
+
+I build CRM, procurement, and workflow software across the web and Android. This repository contains 26 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision.
+
+## Start here
+
+- [REVOCH CRM](https://vengadeshanv1-bit.github.io/#project/revoch-crm) · Manage leads, supplier pricing, and quotations in one workspace.
+- [VHENIX AI](https://vengadeshanv1-bit.github.io/#project/vhenix-ai) · Review how a multilingual Android assistant interprets reminders and daily requests.
+- [Market Ultra Pro](https://vengadeshanv1-bit.github.io/#project/market-ultra-pro) · Desktop quotation workspace for comparing supplier offers, calculating totals, and reviewing quote history.
+
+## Run locally
+
+Open `index.html` in a browser. No build step or credentials are required. Select a project, filter sample rows, perform its demo action, then reset the view. Changes stay in that tab.
+
+The browser demos are implemented in HTML, CSS, and JavaScript. The technologies shown on each case study refer to the original implementation.

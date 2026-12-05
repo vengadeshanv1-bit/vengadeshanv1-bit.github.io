@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vengadeshan R’s software portfolio. Explore CRM, automation, security, and application projects through interactive synthetic-data demos.">
+  <meta name="theme-color" content="#0b1524">
+  <title>Vengadeshan R | Software Project Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b1524;
+      --panel: #111f31;
+      --panel-hover: #192a3d;
+      --line: #334459;
+      --text: #f1f5fa;
+      --muted: #adbad0;
+      --accent: #82e0e6;
+      --accent-ink: #0b2028;
+      --shell: 76rem;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--page); line-height: 1.6; }
+    a { color: inherit; text-decoration-thickness: .09em; text-underline-offset: .25em; }
+    a:hover { color: var(--accent); }
+    p, h1, h2, h3, ul, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.026em; text-wrap: balance; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.7rem); font-weight: 700; letter-spacing: -.07em; }
+    h2 { font-size: clamp(1.6rem, 3.6vw, 2.55rem); }
+    h3 { font-size: 1.25rem; }
+    label { font-size: .88rem; font-weight: 660; }
+    button, input, select { font: inherit; }
+    input, select { min-width: 0; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    .shell { width: min(calc(100% - 3rem), var(--shell)); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 2; left: 1rem; top: 1rem; padding: .6rem 1rem; color: var(--accent-ink); background: var(--accent); transform: translateY(-200%); }
+    .skip-link:focus { transform: none; color: var(--accent-ink); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 4.35rem; display: flex; gap: 1.4rem; justify-content: space-between; align-items: center; }
+    .wordmark { display: inline-flex; align-items: center; gap: .65rem; font-weight: 720; letter-spacing: -.025em; text-decoration: none; }
+    .wordmark::before { content: ''; display: block; width: .62rem; height: .62rem; background: var(--accent); border-radius: 50%; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; column-gap: 1.35rem; row-gap: .3rem; font-size: .9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .site-footer { margin-top: 4rem; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-inner { padding-block: 1.7rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; font-size: .88rem; }
+
+    .hero { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); background: linear-gradient(124deg, #0d1a2b 36%, #102837 100%); }
+    .hero::after { position: absolute; content: ''; z-index: -1; inset: 0 0 0 52%; pointer-events: none; background: repeating-linear-gradient(127deg, transparent 0 44px, #8bdee41a 45px 46px, transparent 47px 59px); mask-image: linear-gradient(90deg, transparent, #000); }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .42fr); align-items: end; gap: 2.5rem; padding-block: clamp(3.3rem, 9vw, 7.1rem); }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero .lede { margin-top: 1.4rem; max-width: 36rem; color: var(--muted); font-size: clamp(1.03rem, 2vw, 1.25rem); }
+    .hero .primary { margin-top: 1.6rem; }
+    .hero-note { padding: 1.15rem 1.3rem; border: 1px solid #517483; border-radius: .8rem; background: #112437; color: var(--muted); font-size: .92rem; }
+    .hero-note strong { display: block; margin-bottom: .35rem; color: var(--text); }
+    .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 2.65rem; padding: .48rem .85rem; border: 1px solid transparent; border-radius: .42rem; font-weight: 680; font-size: .9rem; text-align: center; text-decoration: none; }
+    .primary { color: var(--accent-ink); background: var(--accent); }
+    .primary:hover { color: var(--accent-ink); background: #a7eff4; }
+    .secondary { color: var(--text); background: var(--panel); border-color: var(--line); }
+    .secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .secondary:disabled { background: var(--page); color: var(--muted); }
+
+    .collection { margin-top: clamp(2.7rem, 6vw, 4.7rem); }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .section-heading p, .subheading { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+    .project-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 1.25rem; min-height: 13.75rem; border: 1px solid var(--line); border-radius: .72rem; background: var(--panel); }
+    .project-card:hover, .project-card:focus-within { background: var(--panel-hover); border-color: #64939f; }
+    .spotlight .project-card { min-height: 13rem; border-top: 2px solid var(--accent); }
+    .project-card h3 { margin-top: .55rem; }
+    .project-card a { text-decoration: none; }
+    .project-card a::after { content: ''; position: absolute; inset: 0; border-radius: .72rem; }
+    .project-card a:focus-visible { outline: none; }
+    .project-card a:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .category { font-family: ui-monospace, 'Cascadia Code', monospace; font-size: .72rem; font-weight: 620; letter-spacing: .045em; text-transform: uppercase; color: var(--accent); }
+    .card-summary { flex: 1; margin-top: .7rem; color: var(--muted); font-size: .94rem; }
+    .tags { display: flex; gap: .42rem; flex-wrap: wrap; list-style: none; padding: 0; color: var(--muted); }
+    .project-card .tags { margin-top: .95rem; }
+    .tag { padding: .13rem .45rem; border: 1px solid var(--line); border-radius: .3rem; font-size: .72rem; line-height: 1.4; }
+    .controls { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-bottom: .9rem; }
+    .field { display: grid; gap: .3rem; flex: 1 1 12rem; }
+    .filter-field { flex: 0 1 15rem; }
+    input, select { width: 100%; min-height: 2.65rem; padding: .47rem .65rem; border: 1px solid var(--line); border-radius: .42rem; background: var(--panel); color: var(--text); }
+    input::placeholder { color: #9eabc0; opacity: 1; }
+    .result-count { margin-bottom: .8rem; font-size: .88rem; color: var(--muted); }
+    .empty { color: var(--muted); padding: 1.1rem; border: 1px dashed var(--line); border-radius: .55rem; }
+
+    .case-head { padding-block: clamp(2.1rem, 5vw, 3.8rem); border-bottom: 1px solid var(--line); }
+    .case-head h1 { max-width: 65rem; margin-top: .55rem; font-size: clamp(2.65rem, 6.5vw, 5rem); }
+    .case-head .category { margin-top: 1.3rem; }
+    .case-head .lede { max-width: 52rem; margin-top: .95rem; color: var(--muted); font-size: 1.1rem; }
+    .breadcrumbs { color: var(--accent); font-size: .92rem; }
+    .case-content { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(15rem, .85fr); align-items: start; gap: 1.35rem; padding-block: 1.5rem; }
+    .detail-card, .demo-card { padding: clamp(1.15rem, 3vw, 1.65rem); border: 1px solid var(--line); border-radius: .72rem; background: var(--panel); }
+    .detail-card h2, .demo-card h2 { margin-bottom: .75rem; }
+    .detail-card p, .detail-card ul:not(.tags) { color: var(--muted); }
+    .detail-card .subhead:not(:first-child) { margin-top: 1.35rem; }
+    .detail-card .subhead { margin-bottom: .5rem; }
+    .detail-card ul:not(.tags) { padding-inline-start: 1.2rem; }
+    .detail-card li + li { margin-top: .27rem; }
+    .detail-card .tags li + li { margin-top: 0; }
+    .demo-card { margin-top: .2rem; }
+    .demo-card .section-heading { align-items: start; }
+    .demo-card .section-heading h2 { margin-bottom: .45rem; }
+    .demo-card .description { color: var(--muted); font-size: .93rem; }
+    .demo-card input, .demo-card select { background: var(--page); }
+    .demo-card .status-message { margin-top: .75rem; color: var(--accent); font-size: .92rem; }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: .48rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
+    th, td { padding: .75rem .8rem; vertical-align: middle; }
+    thead { background: #203047; }
+    tbody tr + tr { border-top: 1px solid var(--line); }
+    tbody tr:focus-within, tbody tr:hover { background: #182a40; }
+    tbody th { font-weight: 680; color: var(--text); }
+    td { color: var(--muted); }
+    td:last-child { white-space: nowrap; }
+    .status-badge { display: inline-block; width: max-content; max-width: 19rem; white-space: normal; padding: .1rem .5rem; background: #22374c; border-radius: .28rem; color: #d2e2f5; }
+    .status-badge.changed { color: var(--accent); background: #163b47; }
+    .demo-action { min-height: 2.2rem; padding: .33rem .6rem; font-size: .82rem; }
+
+    @media (max-width: 45rem) {
+      .shell { width: calc(100% - 2rem); }
+      .header-inner { min-height: 3.8rem; gap: .75rem; }
+      .nav-links { column-gap: .75rem; font-size: .82rem; }
+      .hero-inner, .case-content { grid-template-columns: 1fr; gap: 1.25rem; }
+      .hero-note { max-width: 34rem; }
+      .hero::after { inset-inline-start: 32%; }
+      .project-card, .spotlight .project-card { min-height: 0; }
+      .filter-field { flex: 1 1 10rem; }
+      .table-wrap { margin-inline: -.15rem; }
+      th, td { padding: .6rem .66rem; }
+    }
+
+    @media (max-width: 23rem) {
+      .header-inner { align-items: start; flex-direction: column; padding-block: .65rem; gap: .35rem; }
+      .nav-links { justify-content: start; }
+      h1 { font-size: 2.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#">Vengadeshan R</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/vengadeshanv1-bit">GitHub</a>
+        <a href="https://www.linkedin.com/in/vengadeshan-r-88341920a/">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><p class="shell collection">Enable JavaScript to browse the case studies and interact with the sample workflows.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Vengadeshan R · Software project portfolio</span>
+      <span>Demos run in your browser with synthetic data.</span>
+    </div>
+  </footer>
+  <script>
+    'use strict';
+
+    const projects = [{"slug": "revoch-crm", "name": "REVOCH CRM", "category": "CRM & Sales", "summary": "Manage leads, supplier pricing, and quotations in one workspace.", "story": "I built a CRM that brings sales follow-up, requests for supplier pricing, and quotation status into one workflow.", "stack": ["Python", "Flask", "SQLite"], "features": ["Lead workspace", "Price requests and quotations", "Role-aware dashboards"], "tradeoff": "Keep pricing and follow-up state close to the lead to reduce inconsistent handoffs.", "columns": ["Lead", "Account", "Product", "Next step"], "rows": [{"cells": ["L-012", "Northstar Lab", "Bench meter", "Check stock"], "status": "Qualified"}, {"cells": ["L-024", "Clearvale Engineering", "Gauge assembly", "Review supplier quote"], "status": "Needs pricing"}, {"cells": ["L-035", "Brightbank Systems", "Sensor kit", "Confirm scope"], "status": "New"}], "action": {"label": "Mark quote ready", "nextStatus": "Quote ready", "message": "The selected lead is now ready for quote review."}, "sourceNote": "The source implementation uses a Flask backend and SQLite. This public walkthrough uses in-memory sample leads."}, {"slug": "vhenix-ai", "name": "VHENIX AI", "category": "AI & Search", "summary": "Review how a multilingual Android assistant interprets reminders and daily requests.", "story": "I built a personal Android assistant with Tamil, Thanglish, and English conversation features, offline responses, reminders, and a PC companion connection.", "stack": ["Kotlin Multiplatform", "Compose"], "features": ["Multilingual conversation", "Reminder intents", "Companion connection"], "tradeoff": "Keep reminder intent visible for review before any device action.", "columns": ["Sample", "Language", "Request", "Intended action"], "rows": [{"cells": ["V-01", "English", "Remind me to review the draft at five", "Create reminder"], "status": "Awaiting review"}, {"cells": ["V-02", "Tamil", "நாளை காலை நினைவூட்டு", "Confirm time"], "status": "Needs clarification"}, {"cells": ["V-03", "Thanglish", "Evening la call panna remind pannu", "Review reminder"], "status": "Awaiting review"}], "action": {"label": "Confirm sample intent", "nextStatus": "Reviewed", "message": "The selected example is marked as reviewed. No reminder is created."}, "sourceNote": "The Android source uses Kotlin and Compose. This demo illustrates prepared examples without speech recognition or device connections."}, {"slug": "market-ultra-pro", "name": "Market Ultra Pro", "category": "Supplier pricing", "summary": "Desktop quotation workspace for comparing supplier offers, calculating totals, and reviewing quote history.", "story": "Built the desktop flow for teams that need to review pricing history while preparing a new quotation. The walkthrough focuses on selecting an offer and carrying it forward into a draft.", "stack": ["Python", "CustomTkinter", "Flask", "pandas"], "features": ["Quotation history lookup", "Supplier offer comparison", "Quotation calculator and draft review"], "tradeoff": "Keeping price history visible accelerates comparisons. A draft still needs fresh confirmation when lead times or terms change.", "columns": ["Offer", "Unit price", "Lead time"], "rows": [{"cells": ["Offer A", "$132.00", "5 business days"], "status": "Available"}, {"cells": ["Offer B", "$119.00", "12 business days"], "status": "Available"}, {"cells": ["Offer C", "$141.00", "3 business days"], "status": "Review terms"}], "action": {"label": "Select offer for draft", "nextStatus": "Draft selected", "message": "The offer is selected for the sample quotation draft."}, "sourceNote": "The original combines a desktop interaction layer and supplementary provider adapters. This preview uses sample supplier offers and local state."}, {"slug": "leadsphere-books", "name": "LeadSphere Books", "category": "Finance operations", "summary": "Accounting workspace for reviewing daily vouchers, ledger totals, and operating KPIs.", "story": "Built a daily accounting workspace that brings voucher review and ledger context into the same queue. The demo follows a reviewer checking an expense entry against the daily ledger before marking it reviewed.", "stack": ["Python", "Flask", "SQLite", "JavaScript"], "features": ["Daily voucher review queue", "Ledger and cash activity context", "Executive KPI dashboard"], "tradeoff": "The review step records a workflow decision. Posting and reconciliation require separate accounting controls.", "columns": ["Voucher", "Ledger", "Amount"], "rows": [{"cells": ["V-104", "Office supplies", "$185.00"], "status": "Needs review"}, {"cells": ["V-105", "Service revenue", "$740.00"], "status": "Ready"}, {"cells": ["V-106", "Freight expense", "$92.00"], "status": "Reviewed"}], "action": {"label": "Mark voucher reviewed", "nextStatus": "Reviewed", "message": "The voucher is marked reviewed in this demo session."}, "sourceNote": "The original accounting workspace includes a Tally capture adapter. The public demo uses fictional vouchers and browser-only state."}, {"slug": "leadsphere-crm", "name": "LeadSphere CRM", "category": "Sales operations", "summary": "Sales workspace that connects lead assignment, quote preparation, callbacks, and pipeline review.", "story": "Built a CRM in which a lead becomes an actionable sales record with a stage, owner, and next step. The demo lets a reviewer pick a qualified lead and advance its quotation without losing context from the queue.", "stack": ["Python", "Flask", "SQLite", "JavaScript"], "features": ["Lead assignment and stage updates", "Supplier pricing and quotation workflow", "Callback queue and pipeline dashboard"], "tradeoff": "A shared record makes sales handoffs traceable. Quote approvals and customer communications remain distinct workflow steps.", "columns": ["Lead", "Request", "Next step"], "rows": [{"cells": ["LS-217", "Calibration kit", "Prepare quotation"], "status": "Qualified"}, {"cells": ["LS-218", "Spare sensor", "Confirm requirements"], "status": "New"}, {"cells": ["LS-219", "Bench service", "Schedule callback"], "status": "Follow-up"}], "action": {"label": "Advance to quote review", "nextStatus": "Quote review", "message": "The selected lead advanced to quote review."}, "sourceNote": "LeadSphere Books and LeadSphere Calls are related components. The public demo uses synthetic leads and local changes."}, {"slug": "fireblade-workspace", "name": "Fireblade Workspace", "category": "Customer operations", "summary": "Web workspace for customer enquiries, callback queues, product catalog review, and audit context.", "story": "Built a web interface that keeps enquiry queues and callback context visible to operations staff. The demo shows a reviewer opening a sample enquiry and marking it ready for the next handoff.", "stack": ["Next.js", "React", "TypeScript", "FastAPI", "SQL"], "features": ["Enquiry and callback queues", "Status and audit context", "Product catalog administration views"], "tradeoff": "A fast queue view can stay focused on operational status. Ownership and audit history remain available for investigation.", "columns": ["Case", "Queue", "Topic"], "rows": [{"cells": ["FB-310", "Enquiries", "Service availability"], "status": "New"}, {"cells": ["FB-311", "Callbacks", "Product fit"], "status": "Scheduled"}, {"cells": ["FB-312", "Catalog", "Specification update"], "status": "Review"}], "action": {"label": "Mark ready for handoff", "nextStatus": "Ready for handoff", "message": "The selected case is ready for a simulated handoff."}, "sourceNote": "The original Next.js and FastAPI components use backend services and schema migrations. The public preview uses example case records."}, {"slug": "leadsphere-calls", "name": "LeadSphere Calls", "category": "Android companion", "summary": "Android companion for managing assigned callbacks and tracking follow-up progress.", "story": "Built a mobile companion that organizes callbacks into records with context and status. The browser demo models closing a callback task after a fictional conversation.", "stack": ["Kotlin", "Android SDK", "Gradle", "Room"], "features": ["Assigned callback queue", "Mobile work status", "Local persistence and scheduled refresh design"], "tradeoff": "A queue can capture the next action with minimal data. Recording and device permissions are separate product decisions.", "columns": ["Callback", "Topic", "Due"], "rows": [{"cells": ["CB-050", "Confirm specifications", "10:00 AM"], "status": "Scheduled"}, {"cells": ["CB-051", "Check quotation receipt", "11:30 AM"], "status": "Due"}, {"cells": ["CB-052", "Arrange availability", "2:00 PM"], "status": "Assigned"}], "action": {"label": "Complete callback", "nextStatus": "Completed", "message": "The simulated callback is marked complete."}, "sourceNote": "This browser walkthrough represents the Android task flow using placeholder cases. It runs with browser-only state and zero device permissions."}, {"slug": "operations-hub", "name": "Operations Hub", "category": "Business platform", "summary": "A common entry point for operations tools covering stock, order forms, inventory movement, and visitor workflows.", "story": "Built a unified portal that gives teams one place to reach independent business tools and see their next tasks. The sample queue demonstrates triage across stock, order, and visitor modules.", "stack": ["Node.js", "Next.js", "React", "Python", "Flask"], "features": ["Shared navigation for independent operations tools", "Stock and order workflows", "Inventory movement and visitor modules"], "tradeoff": "A shared entry point simplifies discovery. Independent modules can keep storage and access rules scoped to their workflow.", "columns": ["Work item", "Module", "Next step"], "rows": [{"cells": ["OP-071", "Stock", "Review stock import"], "status": "Pending"}, {"cells": ["OP-072", "Order forms", "Check order fields"], "status": "Queued"}, {"cells": ["OP-073", "Visitors", "Review visit entry"], "status": "New"}], "action": {"label": "Acknowledge work item", "nextStatus": "Acknowledged", "message": "The sample work item is acknowledged."}, "sourceNote": "The original portal combines independently served modules. The demo provides a synthetic shared queue and local-only walkthrough."}, {"slug": "price-finder", "name": "Price Finder", "category": "Price lookup", "summary": "Document and spreadsheet lookup workflow that helps compare candidate price records for a product.", "story": "Built a lookup workflow that brings possible price matches together for review. The walkthrough shows how a user selects a candidate and flags its source for checking before reuse.", "stack": ["Python", "PyMuPDF", "openpyxl", "Google Apps Script"], "features": ["Price lookup across document formats", "Candidate comparison", "Source-aware review before reuse"], "tradeoff": "A candidate match speeds discovery. A current quotation or verified supplier record is still needed for commitment.", "columns": ["Candidate", "Source type", "Unit price"], "rows": [{"cells": ["PF-018", "Sample spreadsheet", "$84.00"], "status": "Possible match"}, {"cells": ["PF-019", "Sample catalog", "$91.50"], "status": "Review source"}, {"cells": ["PF-020", "Sample price list", "$88.00"], "status": "Possible match"}], "action": {"label": "Flag source for review", "nextStatus": "Review source", "message": "The price candidate is flagged for simulated review."}, "sourceNote": "The original includes document and Apps Script connectors. This preview uses fixed synthetic matches and browser-only state."}, {"slug": "product-share-desk", "name": "Product Share Desk", "category": "Catalog workflow", "summary": "Catalog search and share-pack review workspace for selecting product information and supporting materials.", "story": "Built a workflow for turning selected catalog items and materials into a reviewable package. The demo shows a reviewer selecting a synthetic product and adding it to a share pack.", "stack": ["Next.js", "React", "TypeScript", "Python"], "features": ["Product search and selection", "Material previews and pack assembly", "Package review and recipient handoff design"], "tradeoff": "Packaging materials as a review step gives the sender a chance to confirm relevance and access before delivery.", "columns": ["Product", "Material", "Pack"], "rows": [{"cells": ["PX-233", "Sample data sheet", "Demo Pack A"], "status": "Available"}, {"cells": ["PX-234", "Sample specification", "Demo Pack A"], "status": "Available"}, {"cells": ["PX-235", "Sample comparison sheet", "Demo Pack B"], "status": "In pack"}], "action": {"label": "Add product to sample pack", "nextStatus": "In pack", "message": "The selected item is added to the local sample pack."}, "sourceNote": "The original includes a backend and recipient workflow. This preview uses fictional catalog records and local pack state."}, {"slug": "price-desk-cloud", "name": "Price Desk Cloud", "category": "Quotation workflow", "summary": "Pricing and quotation workspace with a web interface, connector-aware views, and a worker-backed variant.", "story": "Built a browser workspace for assembling pricing inputs into quotations. This walkthrough focuses on reviewing an item price and carrying it into a quote-ready state.", "stack": ["Next.js", "React", "TypeScript", "Drizzle ORM", "Cloudflare Workers"], "features": ["Product and supplier lookup", "Comparative pricing views", "Quotation preparation workflow"], "tradeoff": "A split web and worker architecture can isolate provider controls. The portfolio walkthrough keeps the pricing decision visible in browser state.", "columns": ["Item", "Price reference", "Unit price"], "rows": [{"cells": ["PD-221", "Sample offer R1", "$56.00"], "status": "Compare"}, {"cells": ["PD-222", "Sample offer R2", "$64.00"], "status": "Review"}, {"cells": ["PD-223", "Sample offer R3", "$61.00"], "status": "Draft"}], "action": {"label": "Mark price quote-ready", "nextStatus": "Quote-ready", "message": "The price is marked ready for the sample quotation."}, "sourceNote": "The original source includes worker code, provider adapters, and schema migrations. This preview is a local simulation of the quotation flow."}, {"slug": "price-request-desk", "name": "Price Request Desk", "category": "Request intake", "summary": "Price request intake queue paired with a local runtime of the pricing workspace.", "story": "Built a request intake flow for gathering the product, quantity, and follow-up needed by a pricing team. The demo covers the request lifecycle up to review.", "stack": ["Node.js", "JavaScript", "Next.js", "TypeScript", "Drizzle ORM"], "features": ["Structured price request intake", "Request status and priority", "Related local pricing workspace"], "tradeoff": "A compact request form keeps intake fast. Complex requests require a separate clarification step before a price is approved.", "columns": ["Request", "Item", "Quantity"], "rows": [{"cells": ["PR-540", "Bench meter", "12"], "status": "New"}, {"cells": ["PR-541", "Replacement probe", "6"], "status": "Needs detail"}, {"cells": ["PR-542", "Mounting bracket", "24"], "status": "New"}], "action": {"label": "Send request to review", "nextStatus": "In review", "message": "The sample request moved into the review queue."}, "sourceNote": "The request server and the local Price Desk runtime share a project archive. This preview uses fictional request records and browser-only state."}, {"slug": "catalog-review-studio", "name": "Catalog Review Studio", "category": "Data & Analytics", "summary": "A catalog quality workflow for reviewing inconsistent units, duplicate rows, and incomplete product records.", "story": "Catalog inputs often describe the same part in several ways. The source organizes validation, normalization, and export as separate steps. This demo puts the original and standardized values side by side so a reviewer can check the result before marking a row reviewed.", "stack": ["Python", "Flask", "SQLite", "JavaScript", "OpenPyXL"], "features": ["Standardized product descriptions and units", "Duplicate and incomplete record review", "Spreadsheet export in the original application"], "tradeoff": "Human review adds a step to preparation and gives the reviewer a chance to catch an incorrect merge or unit conversion before export.", "columns": ["Sample part", "Input value", "Standardized value"], "rows": [{"cells": ["Bolt kit B-24", "12 pcs", "12 each"], "status": "Normalization review"}, {"cells": ["Pressure gauge G-11", "0–016 bar", "0–16 bar"], "status": "Duplicate review"}, {"cells": ["Cable sleeve S-09", "10 m", "10 meters"], "status": "Ready for review"}], "action": {"label": "Mark reviewed", "nextStatus": "Reviewed", "message": "Sample catalog row marked reviewed."}, "sourceNote": "Based on the archived result-quality, normalization, and export components. This public workflow uses preloaded synthetic rows and local browser state."}, {"slug": "supplier-quote-workbench", "name": "Supplier Quote Workbench", "category": "Operations", "summary": "A procurement workbench for reviewing supplier quotes and staging purchasing decisions for approval.", "story": "A quote can look attractive until its lead time, quantity, and terms are compared. The source organizes procurement around request, quote, drafting, and approval steps. The public walkthrough starts with comparable sample quotes and lets a reviewer queue a selected option for internal review.", "stack": ["Python", "FastAPI", "SQLite", "Pydantic", "JavaScript"], "features": ["Request-for-quote workflow", "Supplier quote comparison and drafting", "Human approval checkpoints"], "tradeoff": "The approval step keeps a human responsible for supplier selection and makes the decision visible before anyone commits to a purchase.", "columns": ["Sample supplier", "Quote for 50 units", "Quoted lead time"], "rows": [{"cells": ["Fictional Supplier A", "₹12,000", "5 business days"], "status": "Terms reviewed"}, {"cells": ["Fictional Supplier B", "₹10,750", "12 business days"], "status": "Details pending"}, {"cells": ["Fictional Supplier C", "₹11,500", "8 business days"], "status": "Quote received"}], "action": {"label": "Queue for review", "nextStatus": "Queued for review", "message": "Sample quote queued for an internal decision in this browser."}, "sourceNote": "Based on the archived procurement engine’s quote, drafting, and approval components. The portfolio shows a self-contained, simulated approval step."}, {"slug": "market-price-lens", "name": "Market Price Lens", "category": "Data & Analytics", "summary": "A price benchmarking interface that makes quantity and currency context visible alongside a reference range.", "story": "A market range is easier to interpret when buyers can see the basis for comparison. The source separates a Python analysis backend from a TypeScript interface and includes a reusable price widget. The demo lets a reviewer triage three example price snapshots.", "stack": ["Python", "FastAPI", "SQLite", "React", "TypeScript", "Vite"], "features": ["Price reference ranges", "Source and quantity context", "Embeddable price check widget in the original application"], "tradeoff": "A range and a clearly stated quantity make variation visible. The reviewer can flag a snapshot when comparable units or context are missing.", "columns": ["Sample item", "Illustrative range", "Comparison basis"], "rows": [{"cells": ["Control cable C-18", "₹82–₹110", "Per meter"], "status": "Comparable"}, {"cells": ["Valve fitting F-32", "₹1,180–₹1,450", "Per fitting"], "status": "Comparable"}, {"cells": ["Terminal block T-07", "₹340–₹520", "Pack size unclear"], "status": "Needs context"}], "action": {"label": "Flag for review", "nextStatus": "Flagged", "message": "Sample benchmark flagged for a comparison check."}, "sourceNote": "Based on the archived price analysis service, React interface, and widget. All ranges and item codes shown here are fictional."}, {"slug": "scene-studio", "name": "Scene Studio", "category": "Creative Tools", "summary": "A scene-based production tool for arranging timed storyboards and preparing render handoffs.", "story": "A video concept is easier to revise when timing, captions, and individual scenes can be reviewed in sequence. The source pairs a Python engine with a browser editor and renderer. The demo shows a short fictional launch storyboard and lets an editor approve a scene for handoff.", "stack": ["Python", "Pillow", "HTML", "CSS", "JavaScript", "FFmpeg"], "features": ["Scene and duration management", "Timeline rendering and caption support", "Export workflow in the original application"], "tradeoff": "Separating storyboard review from rendering makes timing and copy easier to revise before spending time on an export.", "columns": ["Scene", "Timing", "Review focus"], "rows": [{"cells": ["Opening card", "00:00–00:04", "Title legibility"], "status": "Ready for review"}, {"cells": ["Product sequence", "00:04–00:11", "Frame pacing"], "status": "Revision ready"}, {"cells": ["Closing card", "00:11–00:15", "Caption timing"], "status": "Ready for review"}], "action": {"label": "Approve scene", "nextStatus": "Approved for handoff", "message": "Sample storyboard scene approved for the render handoff."}, "sourceNote": "Based on the archived scene engine, browser renderer, and export logic. This public workflow simulates storyboard review in the browser."}, {"slug": "storefront-lab", "name": "Storefront Lab", "category": "Web Development", "summary": "A storefront case study covering a browsable catalog, stock context, and the handoff from selection to checkout.", "story": "A storefront connects what shoppers see to the back-office records people maintain. The source contains catalog, cart, checkout, inventory, and administration components. The public demo isolates one shopper task: adding an item from a small fictional catalog to a sample cart.", "stack": ["PHP", "SQL", "HTML", "CSS", "JavaScript"], "features": ["Product catalog and stock views", "Cart and checkout flow in the original application", "Administration and inventory modules"], "tradeoff": "The browser demo keeps checkout at the selection step. Recruiters can inspect the storefront workflow without connecting a payment provider or an inventory system.", "columns": ["Sample product", "Category", "Illustrative price"], "rows": [{"cells": ["Studio Desk Lamp", "Lighting", "₹1,250"], "status": "Available"}, {"cells": ["Canvas Organizer", "Workspace", "₹780"], "status": "Available"}, {"cells": ["Compact Tool Case", "Storage", "₹1,590"], "status": "Available"}], "action": {"label": "Add to demo cart", "nextStatus": "Added to cart", "message": "Fictional item added to the sample cart state."}, "sourceNote": "Based on the archived PHP storefront and admin modules. Products, prices, and cart state in this demonstration are synthetic."}, {"slug": "product-showcase-collection", "name": "Product Showcase Collection", "category": "Web Development", "summary": "A collection of responsive page patterns for product listings, product detail pages, and campaign landing pages.", "story": "The source contains several brochure-style websites and product pages. This collection brings their reusable patterns into a single case study. A sample review queue covers how a product grid, specification page, and campaign hero handle different kinds of content.", "stack": ["HTML", "CSS", "JavaScript"], "features": ["Responsive product listings", "Structured product details", "Campaign and landing page layouts"], "tradeoff": "Static pages keep publishing and loading simple. A structured review step helps editors catch issues with copy, images, and mobile layout before publishing.", "columns": ["Sample template", "Content pattern", "Review focus"], "rows": [{"cells": ["Collection grid", "Responsive product cards", "Mobile card alignment"], "status": "Ready for review"}, {"cells": ["Product detail", "Specifications and image block", "Heading and label clarity"], "status": "Ready for review"}, {"cells": ["Seasonal campaign", "Hero, highlights, and call to action", "Contrast and spacing"], "status": "Copy revised"}], "action": {"label": "Mark reviewed", "nextStatus": "Reviewed", "message": "Fictional page template marked reviewed."}, "sourceNote": "Based on the layout patterns in the archived static web pages. The public collection uses generic templates, fictional copy, and synthetic examples."}, {"slug": "sentinel-event-review", "name": "Sentinel Event Review", "category": "Security", "summary": "A defensive triage dashboard for reviewing endpoint activity, health signals, and alert timelines.", "story": "Analysts need to see which events warrant attention and what context is available for each. The source separates a monitoring agent, an API, and a review interface. The public demo presents fictional events and lets a viewer mark a row reviewed in local browser state.", "stack": ["Python", "FastAPI", "SQLite", "React", "TypeScript"], "features": ["Endpoint health and activity summaries", "Alert review and timelines", "Local acknowledgment in the public demo"], "tradeoff": "The browser example emphasizes the review interface and analyst judgment. It operates on static events so there are no connected devices or system actions.", "columns": ["Sample event", "Fictional endpoint", "Severity"], "rows": [{"cells": ["Heartbeat delayed", "Demo workstation A", "Medium"], "status": "Open"}, {"cells": ["New process observed", "Demo workstation B", "Informational"], "status": "Open"}, {"cells": ["Agent health restored", "Demo lab machine", "Low"], "status": "Follow-up"}], "action": {"label": "Mark event reviewed", "nextStatus": "Reviewed", "message": "Simulated event marked reviewed in this browser."}, "sourceNote": "Based on the archived defensive monitoring and event-review components. The public workflow displays fictional telemetry only."}, {"slug": "document-evidence-lab", "name": "Document Evidence Lab", "category": "AI & Search", "summary": "A document question-and-answer case study that puts proposed answers beside supporting evidence for review.", "story": "A search-assisted answer becomes more useful when a reviewer can check the supporting passage. This walkthrough recasts the source’s retrieval and evidence-review patterns around fictional equipment manuals. The reviewer checks whether each sample answer is supported by its cited excerpt.", "stack": ["Next.js", "React", "TypeScript", "Python", "SQLite"], "features": ["Document retrieval and evidence review patterns", "Answers paired with sample passages", "Fictional-document evaluation workflow"], "tradeoff": "Showing supporting text beside an answer adds review effort and gives reviewers a direct way to catch unsupported conclusions before accepting them.", "columns": ["Sample question", "Fictional document", "Evidence shown"], "rows": [{"cells": ["Where is the setup checklist?", "Orchid Meter Starter Guide", "Section 2 lists setup checks."], "status": "Ready for review"}, {"cells": ["How often is the filter inspected?", "Atlas Bench Care Manual", "Section 4 lists a monthly inspection."], "status": "Ready for review"}, {"cells": ["Where are calibration records stored?", "Nova Kit Handbook", "Section 5 points to the calibration log."], "status": "Ready for review"}], "action": {"label": "Approve evidence match", "nextStatus": "Evidence reviewed", "message": "Sample answer and supporting excerpt marked as reviewed."}, "sourceNote": "Based on the archived document and evidence workflow. This is a simulated evaluation using invented manuals, questions, and excerpts."}, {"slug": "export-reply-desk", "name": "Export Reply Desk", "category": "Operations", "summary": "Triage correspondence and prepare an export reply from one work queue.", "story": "I built a workspace for export correspondence with thread views, attachment context, and in-app replies.", "stack": ["JavaScript", "Google Apps Script"], "features": ["Thread queue", "Attachment context", "Draft and reply workflow"], "tradeoff": "Keep message review and draft approval explicit so sending can remain a deliberate step.", "columns": ["Thread", "Subject", "Attachment", "Owner"], "rows": [{"cells": ["M-081", "Delivery schedule", "Packing list.pdf", "Coordinator A"], "status": "New"}, {"cells": ["M-082", "Revised document request", "Request.txt", "Coordinator B"], "status": "Under review"}, {"cells": ["M-083", "Order acknowledgement", "No attachment", "Coordinator A"], "status": "New"}], "action": {"label": "Prepare sample draft", "nextStatus": "Draft prepared", "message": "A local draft status was recorded for review. No email was sent."}, "sourceNote": "The source version uses a mail service. The demo contains fictional subjects and runs without mailbox access."}, {"slug": "lead-purchase-guard", "name": "Lead Purchase Guard", "category": "Operations", "summary": "Review lead purchase candidates against budget and duplicate checks.", "story": "I built a workflow for reviewing incoming lead purchase candidates, verifying recorded purchases, and preventing duplicate spend.", "stack": ["JavaScript", "Google Apps Script", "Google Sheets"], "features": ["Duplicate signals", "Purchase-limit review", "Audit checklist"], "tradeoff": "Show the duplicate and budget evidence before letting a reviewer update the checklist.", "columns": ["Candidate", "Category", "Review finding", "Sample cost"], "rows": [{"cells": ["P-110", "Bench instruments", "Clear", "₹180"], "status": "Pending review"}, {"cells": ["P-111", "HVAC parts", "Duplicate candidate", "₹240"], "status": "Needs attention"}, {"cells": ["P-112", "Power tools", "Budget threshold", "₹320"], "status": "Needs attention"}], "action": {"label": "Record review", "nextStatus": "Reviewed", "message": "The local review is recorded. No purchase or checkout was triggered."}, "sourceNote": "This walkthrough uses prepared results and performs no marketplace or spreadsheet operations."}, {"slug": "contact-validation-workbench", "name": "Contact Validation Workbench", "category": "Data & Analytics", "summary": "Find formatting issues and duplicate rows in a fictional contact list.", "story": "I built a dashboard for batch contact validation, deduplication, and CSV-ready review.", "stack": ["Python", "Streamlit", "pandas", "SQLite"], "features": ["Batch review", "Duplicate grouping", "Export-ready status"], "tradeoff": "Separate list quality checks from delivery or personal-data enrichment.", "columns": ["Row", "Example address", "Format", "Duplicate"], "rows": [{"cells": ["C-101", "ops@clearvale.example", "Valid", "No"], "status": "Pending review"}, {"cells": ["C-102", "ops@clearvale.example", "Valid", "Yes"], "status": "Needs attention"}, {"cells": ["C-103", "not-an-address", "Invalid", "No"], "status": "Needs attention"}], "action": {"label": "Resolve sample row", "nextStatus": "Reviewed", "message": "The selected sample row is marked as reviewed locally."}, "sourceNote": "The demo is limited to fictional review rows. It makes no lookups and sends no communications."}, {"slug": "endpoint-response-lab", "name": "Endpoint Response Lab", "category": "Security", "summary": "Review fictional assets and security events in a defensive incident queue.", "story": "I built an endpoint-protection prototype with device inventory, event monitoring, and health diagnostics. This public case study shows defensive review only.", "stack": ["Python", "Tkinter", "FastAPI", "SQLite"], "features": ["Asset inventory", "Incident triage", "Health visibility"], "tradeoff": "Keep analyst acknowledgement distinct from device changes and remediation.", "columns": ["Event", "Demo device", "Signal", "Priority"], "rows": [{"cells": ["E-013", "LAB-WS-02", "Monitoring heartbeat overdue", "Medium"], "status": "Pending review"}, {"cells": ["E-025", "LAB-WS-11", "Simulated inventory change", "Low"], "status": "New"}, {"cells": ["E-044", "LAB-WS-05", "Protection status check", "Medium"], "status": "Pending review"}], "action": {"label": "Acknowledge event", "nextStatus": "Acknowledged", "message": "The example event is acknowledged. No device action was taken."}, "sourceNote": "This public walkthrough uses synthetic events and cannot inspect or access a device."}, {"slug": "repair-services-studio", "name": "Repair Services Studio", "category": "Web Development", "summary": "Explore repair services and assemble a sample service request.", "story": "I built a responsive repair-service and shopping site with interactive 3D demonstrations, a product catalogue, and an enquiry flow.", "stack": ["Next.js", "React", "TypeScript", "Three.js", "Tailwind CSS"], "features": ["Service options", "Product catalogue", "Enquiry workflow"], "tradeoff": "Make the required service information clear before handing an enquiry to a provider.", "columns": ["Service", "Device", "Estimate", "Time window"], "rows": [{"cells": ["S-001", "Laptop", "Diagnostic", "Afternoon"], "status": "Available"}, {"cells": ["S-002", "Desktop", "Storage upgrade", "Morning"], "status": "Available"}, {"cells": ["S-003", "Monitor", "Display inspection", "Afternoon"], "status": "Available"}], "action": {"label": "Draft service request", "nextStatus": "Draft created", "message": "A fictional enquiry is staged locally. No provider was contacted."}, "sourceNote": "The source site includes 3D content. This portfolio walkthrough demonstrates the enquiry state only."}, {"slug": "react-ecommerce", "name": "React E-Commerce", "category": "Web Development", "summary": "Inspect a storefront catalogue and update a sample cart.", "story": "I built a React storefront frontend with category filtering, price sorting, product details, and shared cart state.", "stack": ["React", "React Router", "Context"], "features": ["Category filters", "Product details", "Shared cart state"], "tradeoff": "Keep storefront browse and cart interactions available without a customer account.", "columns": ["SKU", "Sample product", "Category", "Price"], "rows": [{"cells": ["WEB-01", "Canvas organiser", "Desk", "₹350"], "status": "Available"}, {"cells": ["WEB-02", "Travel sleeve", "Accessories", "₹590"], "status": "Available"}, {"cells": ["WEB-03", "Desk lamp", "Lighting", "₹1,250"], "status": "Available"}], "action": {"label": "Add sample item", "nextStatus": "In demo cart", "message": "The sample item is in the local cart. No checkout was initiated."}, "sourceNote": "This public walkthrough illustrates catalogue and cart state using fictional merchandise."}];
+    const main = document.querySelector('#main');
+    const portfolioTitle = 'Vengadeshan R | Software Project Portfolio';
+    const libraryFilters = { query: '', category: '' };
+    const featuredSlugs = ['revoch-crm', 'vhenix-ai', 'market-ultra-pro', 'leadsphere-crm', 'scene-studio'];
+    const bySlug = new Map(projects.map(project => [project.slug, project]));
+
+    function element(tag, { className, text, attrs = {}, children = [] } = {}) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+      node.append(...children);
+      return node;
+    }
+
+    function heading(level, text, attrs) {
+      return element(`h${level}`, { text, attrs });
+    }
+
+    function link(text, href, className) {
+      return element('a', { className, text, attrs: { href } });
+    }
+
+    function projectPath(slug) {
+      return `#project/${encodeURIComponent(slug)}`;
+    }
+
+    function tagList(values) {
+      return element('ul', {
+        className: 'tags',
+        attrs: { 'aria-label': 'Technologies' },
+        children: values.map(value => element('li', { className: 'tag', text: value }))
+      });
+    }
+
+    function projectCard(project) {
+      return element('article', {
+        className: 'project-card',
+        children: [
+          element('p', { className: 'category', text: project.category }),
+          element('h3', { children: [link(project.name, projectPath(project.slug))] }),
+          element('p', { className: 'card-summary', text: project.summary }),
+          tagList(project.stack.slice(0, 4))
+        ]
+      });
+    }
+
+    function control(labelText, controlNode, className = 'field') {
+      return element('div', {
+        className,
+        children: [element('label', { text: labelText, attrs: { for: controlNode.id } }), controlNode]
+      });
+    }
+
+    function selectField(id, options) {
+      return element('select', {
+        attrs: { id },
+        children: options.map(([value, text]) => element('option', { text, attrs: { value } }))
+      });
+    }
+
+    function renderProjectLibrary() {
+      const search = element('input', { attrs: { type: 'search', id: 'project-search', placeholder: 'Search projects or technologies' } });
+      const categories = [...new Set(projects.map(project => project.category))].sort();
+      const category = selectField('project-category', [['', 'All categories'], ...categories.map(value => [value, value])]);
+      search.value = libraryFilters.query;
+      category.value = libraryFilters.category;
+      const results = element('div', { className: 'cards' });
+      const count = element('p', { className: 'result-count', attrs: { role: 'status' } });
+      const empty = element('p', { className: 'empty', text: 'No projects match those filters.', attrs: { hidden: '' } });
+
+      function applyFilters() {
+        libraryFilters.query = search.value;
+        libraryFilters.category = category.value;
+        const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const matches = projects.filter(project => {
+          if (category.value && project.category !== category.value) return false;
+          const corpus = [project.name, project.category, project.summary, ...project.stack].join(' ').toLowerCase();
+          return words.every(word => corpus.includes(word));
+        });
+        results.replaceChildren(...matches.map(projectCard));
+        count.textContent = `${matches.length} of ${projects.length} projects`;
+        empty.hidden = matches.length > 0;
+      }
+
+      search.addEventListener('input', applyFilters);
+      category.addEventListener('change', applyFilters);
+      applyFilters();
+
+      return element('section', {
+        className: 'shell collection',
+        attrs: { id: 'projects', 'aria-labelledby': 'projects-heading' },
+        children: [
+          element('div', { className: 'section-heading', children: [heading(2, 'All projects', { id: 'projects-heading', tabindex: '-1' })] }),
+          element('div', { className: 'controls', children: [control('Search projects', search), control('Category', category, 'field filter-field')] }),
+          count, empty, results
+        ]
+      });
+    }
+
+    function renderHome() {
+      document.title = portfolioTitle;
+      const hero = element('section', {
+        className: 'hero',
+        children: [element('div', {
+          className: 'shell hero-inner',
+          children: [
+            element('div', { children: [
+              element('h1', { attrs: { tabindex: '-1' }, children: [document.createTextNode('Software for '), element('span', { text: 'real workflows.' })] }),
+              element('p', { className: 'lede', text: 'I build CRM systems, automation tools, and applications. Explore the design decisions and try sample workflows from my projects.' }),
+              link('Explore the projects', '#projects', 'primary')
+            ] }),
+            element('aside', { className: 'hero-note', children: [
+              element('strong', { text: 'Open any demo' }),
+              document.createTextNode('No login or live integrations. Each workflow uses sample data and runs entirely in your browser.')
+            ] })
+          ]
+        })]
+      });
+      const featured = [...new Set([...featuredSlugs.map(slug => bySlug.get(slug)).filter(Boolean), ...projects])].slice(0, 3);
+      const home = [hero];
+      if (projects.length > 3) {
+        home.push(element('section', {
+          className: 'shell collection spotlight',
+          attrs: { 'aria-labelledby': 'featured-heading' },
+          children: [
+            element('div', { className: 'section-heading', children: [heading(2, 'Featured work', { id: 'featured-heading' })] }),
+            element('div', { className: 'cards', children: featured.map(projectCard) })
+          ]
+        }));
+      }
+      home.push(renderProjectLibrary());
+      main.replaceChildren(...home);
+    }
+
+    function renderDemo(project) {
+      const initialRows = project.rows;
+      let rows = copyRows();
+      const rule = project.action;
+      const rowFilter = element('input', { attrs: { type: 'search', id: 'demo-search', placeholder: 'Search sample records' } });
+      const statusFilter = selectField('demo-status', [['', 'All statuses'], ...[...new Set([...initialRows.map(row => row.status), rule.nextStatus])].filter(Boolean).map(value => [value, value])]);
+      const reset = element('button', { className: 'secondary', text: 'Reset demo', attrs: { type: 'button' } });
+      const resultCount = element('p', { className: 'result-count' });
+      const feedback = element('p', { className: 'status-message', attrs: { role: 'status', 'aria-live': 'polite' } });
+      const empty = element('p', { className: 'empty', text: 'No sample records match those filters.', attrs: { hidden: '' } });
+      const header = element('thead', { children: [element('tr', { children: [...project.columns, 'Status', 'Action'].map(title => element('th', { text: title, attrs: { scope: 'col' } })) })] });
+      const tableBody = element('tbody');
+      const tableWrap = element('div', {
+        className: 'table-wrap', attrs: { tabindex: '0', role: 'region', 'aria-label': `${project.name} sample records` },
+        children: [element('table', { children: [header, tableBody] })]
+      });
+
+      function copyRows() {
+        return initialRows.map(row => ({ cells: row.cells, status: row.status }));
+      }
+
+      function drawRows() {
+        const query = rowFilter.value.trim().toLowerCase();
+        const matches = rows.filter(row => {
+          const rowText = [...row.cells, row.status].join(' ').toLowerCase();
+          return rowText.includes(query) && (!statusFilter.value || row.status === statusFilter.value);
+        });
+        tableBody.replaceChildren(...matches.map(displayRow));
+        tableWrap.hidden = matches.length === 0;
+        empty.hidden = matches.length > 0;
+        resultCount.textContent = `${matches.length} of ${rows.length} sample records`;
+      }
+
+      function displayRow(row) {
+        const [name, ...rest] = row.cells;
+        const statusBadge = element('span', { className: `status-badge${row.status === rule.nextStatus ? ' changed' : ''}`, text: row.status });
+        const action = element('button', {
+          className: 'secondary demo-action', text: rule.label,
+          attrs: { type: 'button', 'aria-label': `${rule.label} for ${name}` }
+        });
+        action.disabled = row.status === rule.nextStatus;
+        action.addEventListener('click', () => {
+          row.status = rule.nextStatus;
+          drawRows();
+          rowFilter.focus({ preventScroll: true });
+          feedback.textContent = `${name} · ${rule.message}`;
+        });
+        return element('tr', { children: [
+          element('th', { text: name, attrs: { scope: 'row' } }),
+          ...rest.map(text => element('td', { text })),
+          element('td', { children: [statusBadge] }),
+          element('td', { children: [action] })
+        ] });
+      }
+
+      reset.addEventListener('click', () => {
+        rows = copyRows();
+        rowFilter.value = '';
+        statusFilter.value = '';
+        feedback.textContent = 'Sample records restored.';
+        drawRows();
+      });
+      rowFilter.addEventListener('input', drawRows);
+      statusFilter.addEventListener('change', drawRows);
+      drawRows();
+
+      return element('section', {
+        className: 'shell demo-card', attrs: { 'aria-labelledby': 'demo-heading' },
+        children: [
+          element('div', { className: 'section-heading', children: [
+            element('div', { children: [heading(2, 'Try the workflow', { id: 'demo-heading' }), element('p', { className: 'description', text: 'Filter the sample records, try an action, or reset the workflow.' })] }),
+            reset
+          ] }),
+          element('div', { className: 'controls', children: [control('Find a record', rowFilter), control('Status', statusFilter, 'field filter-field')] }),
+          resultCount, empty, tableWrap, feedback
+        ]
+      });
+    }
+
+    function renderCase(project) {
+      document.title = `${project.name} | ${portfolioTitle}`;
+      const cover = element('section', {
+        className: 'case-head',
+        children: [element('div', { className: 'shell', children: [
+          link('← All projects', '#projects', 'breadcrumbs'),
+          element('p', { className: 'category', text: project.category }),
+          heading(1, project.name, { tabindex: '-1' }),
+          element('p', { className: 'lede', text: project.summary })
+        ] })]
+      });
+      const detail = element('div', {
+        className: 'shell case-content',
+        children: [
+          element('section', { className: 'detail-card', children: [
+            heading(2, 'Project overview'),
+            element('p', { text: project.story }),
+            element('h3', { className: 'subhead', text: 'What it supports' }),
+            element('ul', { children: project.features.map(text => element('li', { text })) })
+          ] }),
+          element('aside', { className: 'detail-card', attrs: { 'aria-label': 'Project implementation' }, children: [
+            element('h3', { className: 'subhead', text: 'Project technologies' }),
+            tagList(project.stack),
+            element('h3', { className: 'subhead', text: 'Design decision' }),
+            element('p', { text: project.tradeoff }),
+            element('h3', { className: 'subhead', text: 'Demo scope' }),
+            element('p', { text: project.sourceNote })
+          ] })
+        ]
+      });
+      main.replaceChildren(cover, detail, renderDemo(project));
+    }
+
+    function renderRoute({ change = false } = {}) {
+      const hash = location.hash;
+      let project;
+      if (hash.startsWith('#project/')) {
+        let slug;
+        try { slug = decodeURIComponent(hash.slice(9)); } catch { slug = ''; }
+        project = bySlug.get(slug);
+      }
+      if (project) renderCase(project);
+      else renderHome();
+
+      if (hash === '#projects') {
+        const target = document.querySelector('#projects-heading');
+        target.focus({ preventScroll: true });
+        document.querySelector('#projects').scrollIntoView();
+      } else {
+        if (change) main.querySelector('h1').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    document.querySelector('.skip-link').addEventListener('click', event => {
+      event.preventDefault();
+      main.focus();
+    });
+    window.addEventListener('hashchange', () => renderRoute({ change: true }));
+    renderRoute();
+  </script>
+</body>
+</html>
