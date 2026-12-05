@@ -98,6 +98,116 @@ Built a unified portal that gives teams one place to reach independent business 
 
 **Try it** [Acknowledge work item](https://vengadeshanv1-bit.github.io/#project/operations-hub) using the first matching sample row. The original portal combines independently served modules. The demo provides a synthetic shared queue and local-only walkthrough.
 
+**Workflows in this suite** [Warehouse Stock Desk](https://vengadeshanv1-bit.github.io/#project/warehouse-stock-desk) · [Asset Movement Ledger](https://vengadeshanv1-bit.github.io/#project/asset-movement-ledger) · [Order Fulfilment Desk](https://vengadeshanv1-bit.github.io/#project/order-fulfilment-desk) · [Visitor Log Desk](https://vengadeshanv1-bit.github.io/#project/visitor-log-desk) · [Inbox Review Desk](https://vengadeshanv1-bit.github.io/#project/inbox-review-desk) · [Service Jobs Desk](https://vengadeshanv1-bit.github.io/#project/service-jobs-desk) · [Product Research Desk](https://vengadeshanv1-bit.github.io/#project/product-research-desk) · [Payment Follow-up Ledger](https://vengadeshanv1-bit.github.io/#project/payment-follow-up-ledger) · [Team Records Desk](https://vengadeshanv1-bit.github.io/#project/team-records-desk)
+
+## Warehouse Stock Desk
+
+Review stock counts by product and storage location before signing off a discrepancy.
+
+Built a stock workspace around product lookup, bin-level counts, and a history of inventory movements. The walkthrough lets an operator verify a sample count while keeping the product and storage bin in view.
+
+**Original stack** Python, Flask, SQLite, Streamlit
+
+**Design decision** A location-level count identifies where a discrepancy originated. A stock adjustment can then be reviewed independently of the count itself.
+
+**Try it** [Record count review](https://vengadeshanv1-bit.github.io/#project/warehouse-stock-desk) using the first matching sample row. This is the stock module of Operations Hub. The browser case uses fictional SKUs and bin counts.
+
+## Asset Movement Ledger
+
+Review equipment received for service, calibration, and dispatch.
+
+Built an equipment movement register that captures inward and outward records, retains document context, and produces a spreadsheet report. The demo follows a desk operator checking an example movement entry before handoff.
+
+**Original stack** Python, SQLite, HTML, JavaScript
+
+**Design decision** Keeping movement as a ledger preserves the history of an individual item through intake, service, and dispatch.
+
+**Try it** [Confirm movement](https://vengadeshanv1-bit.github.io/#project/asset-movement-ledger) using the first matching sample row. The source module includes attachment handling and Excel export. The browser example uses synthetic movement entries.
+
+## Order Fulfilment Desk
+
+Track an order from intake and approval through the dispatch handoff.
+
+Built an order-form workflow with an inbox, order details, role-aware steps, and reporting. The demo shows a reviewer confirming a sample order is ready for a dispatch review.
+
+**Original stack** Python, Flask, SQLite, openpyxl
+
+**Design decision** A structured status is useful only when the next person can see which review is complete and which handoff remains.
+
+**Try it** [Mark for dispatch review](https://vengadeshanv1-bit.github.io/#project/order-fulfilment-desk) using the first matching sample row. This Operations Hub module originally uses role-aware workflow rules. Public records and approvals are simulated.
+
+## Visitor Log Desk
+
+See open visits, their purpose, and their check-out status in one desk view.
+
+Built a reception workspace that brings visit purpose, arrivals, departures, and duration into a daily log. The demo follows the final check-out step of an example visit.
+
+**Original stack** Node.js, PostgreSQL, JavaScript, HTML
+
+**Design decision** A useful reception log records the scope and timing of a visit while keeping unrelated personal information out of the queue.
+
+**Try it** [Check out sample visit](https://vengadeshanv1-bit.github.io/#project/visitor-log-desk) using the first matching sample row. The original visitor module has database-backed sessions and logs. This browser case shows synthetic visit IDs only.
+
+## Inbox Review Desk
+
+Inspect example inbox records and decide what should be retained.
+
+Built a mailbox review workflow that uses classification signals, dates, and attachment information to present candidates for human review. This preview focuses on preserving a sample record that may still be needed.
+
+**Original stack** Python, Flask, JavaScript
+
+**Design decision** Classification can help prioritize review. A deliberate retention decision is safer for records with attachments or ongoing work.
+
+**Try it** [Flag to retain](https://vengadeshanv1-bit.github.io/#project/inbox-review-desk) using the first matching sample row. The original inbox module has provider integrations. The demo uses invented labels and performs no mailbox changes.
+
+## Service Jobs Desk
+
+Review technical service jobs and prepare the next estimate handoff.
+
+Built a service operations workspace with job detail, estimates, product context, and report exports. The demo lets an operator review an open service job and prepare it for an estimate review.
+
+**Original stack** Next.js, React, TypeScript, ExcelJS
+
+**Design decision** Handling diagnosis and estimate review as separate steps helps keep technical findings available when a quote is prepared.
+
+**Try it** [Queue estimate review](https://vengadeshanv1-bit.github.io/#project/service-jobs-desk) using the first matching sample row. The original service workspace includes document exports and communication adapters. This simulation uses local sample jobs.
+
+## Product Research Desk
+
+Check product specification claims against their evidence and confidence signals.
+
+Built a product research module that normalizes candidate specifications into a common shape and tracks evidence and confidence. The browser case follows a reviewer checking a prepared specification claim.
+
+**Original stack** Node.js, JavaScript, JSON
+
+**Design decision** Showing where a specification came from helps reviewers resolve disagreements between two plausible candidate values.
+
+**Try it** [Review evidence](https://vengadeshanv1-bit.github.io/#project/product-research-desk) using the first matching sample row. The source research module supports model-backed research providers. The case uses prepared synthetic evidence and no model calls.
+
+## Payment Follow-up Ledger
+
+Track follow-ups against example ledger entries and their due dates.
+
+Built a payment log with follow-up records, a filterable ledger, and summary charts. The browser workflow shows how an admin can select an outstanding example record and queue a review.
+
+**Original stack** HTML, CSS, JavaScript
+
+**Design decision** A follow-up status is useful for coordination. It is separate from confirming whether money was actually received or sent.
+
+**Try it** [Queue follow-up review](https://vengadeshanv1-bit.github.io/#project/payment-follow-up-ledger) using the first matching sample row. The original is a client-side operations module. This preview uses fictional references and amounts.
+
+## Team Records Desk
+
+Review administrative checklist items for example team records.
+
+Built team record views with department filters, record editing, attachment context, and audit activity. The demo follows a basic records review using fictional team codes and checklist items.
+
+**Original stack** HTML, CSS, JavaScript
+
+**Design decision** Showing checklist status gives operators a clear next step without exposing the documents or personal details behind each record.
+
+**Try it** [Complete sample review](https://vengadeshanv1-bit.github.io/#project/team-records-desk) using the first matching sample row. Grouped from related staff-record screens. The demo contains no applicant or personal records and makes no eligibility decisions.
+
 ## Price Finder
 
 Document and spreadsheet lookup workflow that helps compare candidate price records for a product.

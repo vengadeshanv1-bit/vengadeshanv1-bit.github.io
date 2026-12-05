@@ -2,7 +2,9 @@
 
 [Open the live portfolio](https://vengadeshanv1-bit.github.io/) · [Project descriptions](PROJECTS.md) · [LinkedIn](https://www.linkedin.com/in/vengadeshan-r-88341920a/)
 
-I build CRM, procurement, and workflow software across the web and Android. This repository contains 26 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision.
+I build CRM, procurement, and workflow software across the web and Android. This repository contains 35 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision.
+
+[Operations Hub](https://vengadeshanv1-bit.github.io/#project/operations-hub) links to 9 separately implemented workflows from the same suite.
 
 ## Start here
 
@@ -12,6 +14,6 @@ I build CRM, procurement, and workflow software across the web and Android. This
 
 ## Run locally
 
-Open `index.html` in a browser. No build step or credentials are required. Select a project, filter sample rows, perform its demo action, then reset the view. Changes stay in that tab.
+Open `index.html` in a browser. No build step or credentials are required. Select a project and try its demo. Use Reset demo to restore the original sample inputs. Changes stay in that tab.
 
 The browser demos are implemented in HTML, CSS, and JavaScript. The technologies shown on each case study refer to the original implementation.
