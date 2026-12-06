@@ -2,7 +2,7 @@
 
 [Open the live portfolio](https://vengadeshanv1-bit.github.io/) · [Project descriptions](PROJECTS.md) · [LinkedIn](https://www.linkedin.com/in/vengadeshan-r-88341920a/)
 
-I build CRM, procurement, and workflow software across the web and Android. This repository contains 35 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision.
+I build CRM, procurement, and workflow software across the web and Android. This repository contains 35 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision. The opening highlights four projects through scroll-linked chapters, with direct access to the complete library.
 
 [Operations Hub](https://vengadeshanv1-bit.github.io/#project/operations-hub) links to 9 separately implemented workflows from the same suite.
 
