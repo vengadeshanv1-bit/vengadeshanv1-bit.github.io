@@ -2,7 +2,9 @@
 
 [Open the live portfolio](https://vengadeshanv1-bit.github.io/) · [Project descriptions](PROJECTS.md) · [LinkedIn](https://www.linkedin.com/in/vengadeshan-r-88341920a/)
 
-I build CRM, procurement, and workflow software across the web and Android. This repository contains 35 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision. Four featured projects have scroll-linked interface previews. The searchable library contains the complete collection.
+Coimbatore, Tamil Nadu, India · Software Developer & Designer · Generative AI and Desktop Publishing Team Lead.
+
+I build CRM platforms, workflow automation, websites, and Android applications for business operations, bringing software, product design, and print production together. This repository contains 35 independent browser walkthroughs using fictional records. Each case study explains the problem, the original stack, and one design decision. Four featured projects have scroll-linked interface previews with continuous workflow animations, looping motion backdrops, and pause/reduced-motion controls. The searchable library contains the complete collection.
 
 [Operations Hub](https://vengadeshanv1-bit.github.io/#project/operations-hub) links to 9 separately implemented workflows from the same suite.
 
