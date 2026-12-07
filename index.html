@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-9z7h//AZwxTlWAQ7+Hy0D4A4C7/WD3TLA5ce8WCufrU='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-kHZ6raRKlFmzMUEWmKvTyMg3w+jxws4h8zKE3WlfUZo='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -9744,6 +9744,7 @@ function attachKuttyCompanion(root) {
     window.clearTimeout(introTimer);
     stopShatterLoop();
     companion.classList.add('is-visible');
+    syncAvatarReaction();
     if (!reduced.matches && !window.workflowPreviewsPaused) {
       miniVideo.play().catch(() => {});
     }
@@ -9967,9 +9968,11 @@ function attachKuttyCompanion(root) {
     root.append(introStage);
 
     let impactFired = false;
+    let fallbackImpact = null;
     const triggerImpact = () => {
       if (impactFired || !introStage) return;
       impactFired = true;
+      window.clearTimeout(fallbackImpact);
       introVideo.classList.add('is-ready');
       impactTimer = window.setTimeout(() => {
         if (!introStage) return;
@@ -9979,6 +9982,7 @@ function attachKuttyCompanion(root) {
     };
     introVideo.addEventListener('playing', triggerImpact, { once: true, signal });
     introVideo.addEventListener('loadeddata', () => introVideo.classList.add('is-ready'), { once: true, signal });
+    fallbackImpact = window.setTimeout(triggerImpact, 220);
     introVideo.play().then(triggerImpact).catch(triggerImpact);
     introVideo.addEventListener('ended', finishIntro, { signal });
     skipBtn.addEventListener('click', finishIntro, { signal });
@@ -9986,9 +9990,13 @@ function attachKuttyCompanion(root) {
     introTimer = window.setTimeout(finishIntro, 4700);
   }
 
-  companion.classList.add('is-visible');
-  if (!reduced.matches && !window.workflowPreviewsPaused) {
-    miniVideo.play().catch(() => {});
+  if (!reduced.matches && window.scrollY < 160 && (!location.hash || location.hash === '#studio-title' || location.hash === '#home')) {
+    launchIntroStage();
+  } else {
+    companion.classList.add('is-visible');
+    if (!reduced.matches && !window.workflowPreviewsPaused) {
+      miniVideo.play().catch(() => {});
+    }
   }
 
   let popTimer = null;
