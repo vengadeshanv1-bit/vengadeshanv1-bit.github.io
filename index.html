@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-djfm8qIaX2B3zp94cl+h6QoRtUboO6LcqJi105dtmWA='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-m5UFYv8xSr0Bl8unKLkbnLItLZdupQ+aoGobP9hWwq8='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -4103,6 +4103,152 @@
 .journey-stop-dot.is-lit {
   filter: drop-shadow(0 0 6px #e24a34cc);
 }
+/* Page-Wide Pearlescent Ambient Mesh + Flagship Card/Section Polish */
+body {
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 42% at 8% 18%, #2244d614 0%, transparent 70%),
+    radial-gradient(46% 38% at 92% 28%, #7c3aed12 0%, transparent 68%),
+    radial-gradient(48% 40% at 80% 82%, #e24a3410 0%, transparent 72%),
+    radial-gradient(42% 36% at 14% 78%, #14b8a610 0%, transparent 70%);
+}
+
+/* Bento Story Live Motion Equalizer, Donut Gauge & Clip Thumbnail Jewels */
+.bento-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.bento-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 1.05rem;
+}
+.bento-eq-bars i {
+  width: 3px;
+  height: 45%;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #2244d6, #e24a34);
+  animation: bento-eq-bounce .95s ease-in-out infinite alternate;
+}
+.bento-eq-bars i:nth-child(2) { height: 85%; animation-delay: .15s; background: linear-gradient(180deg, #7c3aed, #2244d6); }
+.bento-eq-bars i:nth-child(3) { height: 60%; animation-delay: .3s; background: linear-gradient(180deg, #0d9488, #38bdf8); }
+.bento-eq-bars i:nth-child(4) { height: 95%; animation-delay: .45s; }
+.bento-eq-bars i:nth-child(5) { height: 52%; animation-delay: .6s; background: linear-gradient(180deg, #7c3aed, #e24a34); }
+.bento-eq-bars i:nth-child(6) { height: 74%; animation-delay: .75s; background: linear-gradient(180deg, #0d9488, #2244d6); }
+
+.bento-stats-left {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+}
+.bento-donut-svg {
+  width: 3.3rem;
+  height: 3.3rem;
+  flex: none;
+  filter: drop-shadow(0 4px 10px #2244d622);
+}
+.bento-clip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+}
+.film-thumbnail {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #9cebe0, #2244d6);
+  flex: none;
+}
+.bento-clip-btn[aria-pressed='true'] .film-thumbnail {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #ffffff44;
+}
+
+/* Profile Editorial Vector Watermarks, Pillar Icon Coins & Journey Station Pills */
+.hire-card-watermark {
+  position: absolute;
+  top: .55rem;
+  right: .65rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  opacity: .12;
+  pointer-events: none;
+  transition: transform .35s cubic-bezier(.22, .85, .28, 1), opacity .3s ease;
+}
+.hire-card-watermark svg { width: 100%; height: 100%; display: block; }
+.hire-card:hover .hire-card-watermark { opacity: .24; transform: scale(1.1) rotate(-6deg); }
+
+.pillar-head-bar {
+  display: flex;
+  align-items: center;
+  gap: .62rem;
+}
+.pillar-icon-coin {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: .56rem;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid #d5ddf4;
+  box-shadow: 0 6px 14px #16225212;
+}
+.pillar-icon-coin svg { width: 1.22rem; height: 1.22rem; display: block; }
+
+.journey-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.journey-card-num {
+  padding: .14rem .42rem;
+  border-radius: 99px;
+  background: #edf2ff;
+  border: 1px solid #cfd9f6;
+  color: #2244d6;
+  font: 700 .62rem/1 var(--type-mono);
+}
+.journey-card.is-active-stop .journey-card-num {
+  background: #2244d6;
+  border-color: #2244d6;
+  color: #ffffff;
+}
+
+/* Selected Work Active Indicator Border + Concave Index Pills */
+@media (min-width: 900px) and (min-height: 535px) and (prefers-reduced-motion: no-preference) {
+  .studio-step {
+    padding-inline-start: 1.15rem;
+    border-left: 3px solid transparent;
+    transition: border-left-color .28s ease;
+  }
+  .studio-step[data-studio-active='true'] {
+    border-left-color: var(--step-ink, #2244d6);
+  }
+}
+.concave-thumb { position: relative; }
+.concave-index-badge {
+  position: absolute;
+  top: .45rem;
+  left: .45rem;
+  padding: .14rem .42rem;
+  border-radius: 99px;
+  background: #10193ad9;
+  border: 1px solid #ffffff44;
+  color: #9cebe0;
+  font: 700 .62rem/1.1 var(--type-mono);
+}
 .concave-item {
   background: linear-gradient(160deg, #10193df0, #192862f2);
   border: 1px solid #ffffff38;
@@ -4111,6 +4257,10 @@
   box-shadow: 0 22px 46px #070b1db3, 0 0 0 1px #ff9a8388;
 }
 
+@keyframes bento-eq-bounce {
+  from { height: 28%; }
+  to { height: 100%; }
+}
 @keyframes portrait-aurora-drift {
   0% { transform: scale(1) translate3d(0, 0, 0); }
   100% { transform: scale(1.06) translate3d(12px, -10px, 0); }
@@ -4138,7 +4288,7 @@
 @media (prefers-reduced-motion: reduce) {
   .trend-marquee-rail, .concave-floor-rings, .portrait-reel-card::before,
   .portrait-opening .portrait-aurora, .portrait-name-initial, .portrait-prism-line::after,
-  .portrait-chip, .universe-core::before, .universe-core::after { animation: none !important; }
+  .portrait-chip, .universe-core::before, .universe-core::after, .bento-eq-bars i { animation: none !important; }
   .trend-marquee-row { mask-image: none; }
   .trend-marquee-track:last-child { display: none; }
   .trend-marquee-track { flex-wrap: wrap; justify-content: center; padding-right: 0; }
@@ -4829,294 +4979,6 @@
     animation: none !important;
     transition: none !important;
   }
-}
-
-.orbit-gallery {
-  --orbit-paper: #fff4e6;
-  --orbit-coral: #ffaf93;
-  --orbit-ink: #100e22;
-  --orbit-stage-height: min(49rem, calc(100svh - var(--header-height, 4rem)));
-  width: 100%; color: var(--orbit-paper); background: var(--orbit-ink);
-  scroll-margin-top: var(--header-height, 4rem);
-}
-.orbit-deck {
-  position: relative; isolation: isolate; overflow: clip; display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto; min-height: clamp(33rem, 49vw, 48rem);
-  border-block: 1px solid #a88b9b44; background: var(--orbit-ink);
-}
-.orbit-art { position: absolute; z-index: -1; inset: 0; overflow: hidden; isolation: isolate; background: #100e22; }
-.orbit-landscape, .orbit-film {
-  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-  object-fit: cover; object-position: 63% 50%; transform-origin: 70% 49%;
-  transform: translate3d(calc(var(--orbit-camera, 0) * -2.1%), calc(var(--orbit-camera, 0) * 1.5%), 0) scale(calc(1.025 + var(--orbit-camera, 0) * .14));
-}
-.orbit-film { opacity: 0; pointer-events: none; }
-.orbit-show-film .orbit-film { opacity: 1; }
-.orbit-art::after {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, #100e22ee, #100e22b0 29%, #100e2233 51%, transparent 69%),
-    linear-gradient(0deg,#100e22e8,transparent 24%,transparent 82%,#100e2266);
-}
-.orbit-field { position: absolute; z-index: 2; inset: 14% 2% 16% 45%; pointer-events: none; }
-.orbit-track { position: absolute; inset: 18% 12%; border: 1px solid #ffd0b861; border-radius: 50%; transform: rotate(calc(-16deg + var(--orbit-camera, 0) * 9deg)); }
-.orbit-tool {
-  position: absolute; top: 50%; left: 50%; display: inline-flex; gap: .45em; align-items: center; white-space: nowrap;
-  color: #e1d5d4; background: #171425ec; border: 1px solid #a38a956e; border-radius: 2em;
-  padding: .46em .83em; box-shadow: 0 .32rem 1rem #100b1e70; font: 580 clamp(.75rem, 1vw, .91rem)/1.25 var(--type-mono, monospace);
-  transform: translate(-50%, -50%) translate3d(var(--orbit-x, 0px), var(--orbit-y, 0px), 0) scale(var(--orbit-scale, 1));
-}
-.orbit-tool::before { content: ''; width: .34em; height: .34em; flex: 0 0 auto; border-radius: 50%; background: #b1a1b0; }
-.orbit-tool[data-selected='true'] { color: #fff4df; border-color: #ffac8d; background: #3e2632f5; }
-.orbit-tool[data-selected='true']::before { background: #ffad86; box-shadow: 0 0 .6em #ff9869; }
-.orbit-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; align-self: start; padding-top: clamp(1.3rem, 4vw, 3rem); }
-.orbit-heading h2 {
-  display: inline-flex; align-items: center; gap: .75em; margin: 0; color: var(--orbit-coral);
-  font: 650 clamp(.74rem, 1vw, .93rem)/1.3 var(--type-mono, monospace); letter-spacing: .02em;
-}
-.orbit-heading h2::before { content: ''; display: inline-block; width: 2.2em; height: 1px; background: currentColor; }
-.orbit-play { padding: .43rem .75rem; border: 1px solid #c1a4b173; border-radius: 1.4rem; background: #171425dd; color: var(--orbit-paper); font: 550 .77rem/1.3 var(--type-mono, monospace); }
-.orbit-play::before { content: '▶'; font-size: .72em; margin-right: .5em; }
-.orbit-play[aria-pressed='true']::before { content: 'Ⅱ'; }
-.orbit-play:hover, .orbit-play:focus-visible { border-color: var(--orbit-coral); color: var(--orbit-coral); }
-.orbit-text { align-self: center; padding-block: .8rem; }
-.orbit-narrative { max-width: min(44%, 36rem); }
-.orbit-narrative h3 {
-  margin: 0; color: var(--orbit-paper); font: 500 clamp(3.55rem, 6vw, 6.9rem)/.96 'Baskervville', Georgia, serif;
-  letter-spacing: -.069em; text-wrap: balance;
-}
-.orbit-copy { margin: 1.1rem 0 0; max-width: 36ch; color: #e2d8e1; font-size: clamp(1rem, 1.23vw, 1.16rem); line-height: 1.53; }
-.orbit-tool-list { margin: 1.1rem 0 0; color: #ffbba2; font: 580 .78rem/1.45 var(--type-mono, monospace); }
-.orbit-footer { align-self: end; padding-bottom: clamp(1.1rem, 4.2vw, 3.25rem); }
-.orbit-navigation { display: inline-grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .72rem; width: clamp(17rem, 33vw, 30rem); max-width: 100%; }
-.orbit-stop {
-  position: relative; border: 0; padding: .58rem .05rem .73rem; margin: 0; color: #c8b9c5; background: transparent;
-  border-bottom: 1px solid #8a7788; border-radius: 0; text-align: start; font: 600 .87rem/1.35 var(--type-mono, monospace);
-}
-.orbit-stop[aria-pressed='true'] { color: var(--orbit-paper); border-bottom: 3px solid var(--orbit-coral); padding-bottom: calc(.73rem - 2px); }
-.orbit-stop:hover { color: var(--orbit-coral); }
-.orbit-gallery :focus-visible { outline: 2px solid #ffb395; outline-offset: 3px; }
-
-@media (min-width: 751px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (max-width: 750px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
-  .orbit-gallery { min-height: calc(var(--orbit-stage-height) + 96svh); }
-  .orbit-deck { position: sticky; top: var(--header-height, 4rem); height: var(--orbit-stage-height); min-height: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .orbit-narrative:not([hidden]) { animation: orbit-read-in .29s cubic-bezier(.2,.7,.2,1) both; }
-  .orbit-film { transition: opacity .4s; }
-  .orbit-tool { transition: background-color .16s, color .16s, border-color .16s; }
-}
-@keyframes orbit-read-in {
-  from { opacity: .5; transform: translateY(.4rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (max-width: 750px) {
-  .orbit-deck { grid-template-rows: 45% minmax(0,1fr) auto; min-height: 35.5rem; }
-  .orbit-art { height: 46%; bottom: auto; }
-  .orbit-landscape, .orbit-film { object-position: 74% 50%; }
-  .orbit-art::after { background: linear-gradient(0deg,#100e22 0%, #100e221a 26%, transparent 70%, #100e22aa); }
-  .orbit-field { inset: 10% 4% 3% 11%; }
-  .orbit-heading { padding-top: 1rem; }
-  .orbit-heading h2 { color: #ffd7bd; }
-  .orbit-text { padding-block: .6rem; }
-  .orbit-narrative { max-width: 100%; }
-  .orbit-narrative h3 { font-size: clamp(2.7rem, 9.1vw, 4.2rem); }
-  .orbit-copy { margin-top: .7rem; max-width: 42ch; font-size: .98rem; }
-  .orbit-tool-list { margin-top: .75rem; }
-  .orbit-footer { padding-bottom: 1.25rem; }
-  .orbit-navigation { width: 100%; max-width: 30rem; }
-  .orbit-tool { font-size: clamp(.65rem, 2.5vw, .82rem); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .orbit-landscape, .orbit-film { transform: none; }
-  .orbit-narrative, .orbit-tool, .orbit-film { transition: none; animation: none; }
-}
-
-/* The portrait and the atlas share a single, continuous opening spread. */
-.site-header {
-  background: #101321f2;
-  color: #f8f3e9;
-  border-color: #ffffff21;
-}
-.site-header .wordmark { color: #fcf5e9; }
-.site-header .wordmark::before {
-  background: #fa997e;
-  border-color: transparent;
-  color: #20171d;
-  box-shadow: none;
-}
-.site-header .nav-links a { color: #dbdce4; }
-.site-header .nav-links a:is(:hover, :focus-visible, .is-nav-active) { color: #ffad92; }
-.site-header .scroll-progress { height: 2px; background: #ff9b7e; animation: none; }
-.site-header .nav-ai-btn, .site-header .nav-find-btn {
-  background: #242838;
-  color: #f9efe8;
-  border: 1px solid #756b74;
-  box-shadow: none;
-}
-.site-header .nav-links button:hover { background: #373543; color: white; }
-.site-header :is(a, button):focus-visible { outline: 2px solid #ffb59c; outline-offset: 3px; }
-
-.portrait-opening {
-  --portrait-ink: #fff4e5;
-  --portrait-cobalt: #ffac90;
-  --portrait-coral: #ff987d;
-  color: var(--portrait-ink);
-  background: #101220;
-  min-height: clamp(34rem, calc(89svh - var(--header-height)), 50rem);
-  border-bottom: 1px solid #352d3c;
-}
-.portrait-opening::before {
-  inset: 0;
-  background: linear-gradient(90deg, #101220ed 1%, #111323a6 40%, #17162c26 72%),
-    linear-gradient(0deg, #101220b0, transparent 32%), url('./orbit-atlas.webp') center 52% / cover;
-  mask-image: none;
-  transform: none;
-}
-.portrait-opening .portrait-aurora, .portrait-opening .portrait-curtain,
-.portrait-opening .portrait-prism-line, .portrait-opening .hero-arch-watermark { display: none; }
-.portrait-layout {
-  width: min(calc(100% - clamp(3rem, 10vw, 10rem)), 75rem);
-  grid-template: 'telemetry portrait' auto 'heading portrait' auto 'intro portrait' auto / minmax(0, 1.4fr) minmax(0, .85fr);
-  column-gap: clamp(1.7rem, 4vw, 4rem);
-  align-content: center;
-  padding-block: clamp(3.2rem, 7.5svh, 7.3rem);
-  transform: none;
-}
-.portrait-layout .portrait-location {
-  align-self: end;
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  margin: 0 0 clamp(1.9rem, 4.8svh, 3rem);
-  padding: 0;
-  border: 0;
-  color: #dcd2d0;
-  font: 600 .68rem/1.5 var(--type-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-.portrait-location .portrait-telemetry-open { color: #e8dbd6; }
-.portrait-location .portrait-telemetry-open::before { display: none; }
-.portrait-location .portrait-telemetry-status { color: #dfdbd5; }
-.portrait-location .portrait-telemetry-status::before {
-  background: #93ceab;
-  box-shadow: 0 0 0 .2rem #93ceab16;
-}
-.portrait-heading { align-self: end; }
-.portrait-opening .portrait-role {
-  display: block;
-  min-height: auto;
-  margin: 0 0 .83rem;
-  color: #ffb59e;
-  font: 650 clamp(.72rem, 1.12vw, .91rem)/1.5 var(--type-mono);
-  letter-spacing: .075em;
-  text-transform: uppercase;
-}
-.portrait-opening .portrait-role::before { display: none; }
-.portrait-opening h1 {
-  margin: 0 0 0 -.045em;
-  color: #fff5e6;
-  font: 400 clamp(3rem, 6.45vw, 6.65rem)/1.02 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.074em;
-  white-space: normal;
-  text-wrap: nowrap;
-}
-.portrait-opening .portrait-name-initial {
-  color: #ffa48a;
-  font-style: italic;
-  background: none;
-  margin-inline-start: -.045em;
-}
-.portrait-opening .portrait-intro { padding-top: clamp(1.2rem, 2vw, 1.85rem); }
-.portrait-opening .portrait-lede {
-  color: #e3dfe6;
-  max-width: 44ch;
-  font-size: clamp(1rem, 1.4vw, 1.22rem);
-  line-height: 1.6;
-}
-.portrait-actions { gap: .6rem 1.3rem; margin-top: clamp(1.3rem, 2.4vw, 2.1rem); }
-.portrait-opening .portrait-primary {
-  color: #231b21;
-  background: #ffa58a;
-  min-height: 3rem;
-  padding-inline: 1.28rem;
-  border: 1px solid #ffad95;
-  border-radius: 999px;
-  box-shadow: none;
-}
-.portrait-opening .portrait-primary:hover { background: #ffc4af; color: #231b21; }
-.portrait-opening .portrait-directory {
-  color: #efe8e4;
-  text-decoration: underline;
-  text-decoration-color: #ad837d;
-  text-underline-offset: .32em;
-  text-decoration-thickness: 1px;
-}
-.portrait-opening .portrait-directory:hover { color: #ffb59e; }
-.portrait-opening :is(a, button):focus-visible { outline: 2px solid #ffbd9f; outline-offset: 4px; }
-
-.portrait-opening .portrait-stage {
-  align-self: center;
-  justify-self: end;
-  width: min(100%, 26rem);
-}
-.portrait-stage-media {
-  aspect-ratio: .84;
-  height: auto;
-  border-radius: 43% 43% .4rem .4rem;
-}
-.portrait-stage-media::before {
-  inset: -.48rem -.65rem .48rem .65rem;
-  border: 1px solid #f8b19c9c;
-  transform: none;
-}
-.portrait-frame {
-  border: 1px solid #f7dacc9e;
-  box-shadow: 0 1.8rem 4rem #08091385;
-  background: #b6ab9c;
-}
-.portrait-stage .portrait-photo {
-  object-position: 50% 18%;
-  transform: none;
-}
-.portrait-opening .portrait-orbit, .portrait-opening .portrait-reticles,
-.portrait-opening .portrait-hud-ring, .portrait-opening .portrait-hud-arc { display: none; }
-
-@media (max-width: 760px) {
-  .portrait-opening { min-height: 0; }
-  .portrait-opening::before { background-position: center, center, 64% 48%; }
-  .portrait-layout {
-    width: min(calc(100% - 2.8rem), 32rem);
-    grid-template: 'telemetry' auto 'heading' auto 'portrait' auto 'intro' auto / minmax(0, 1fr);
-    gap: 0;
-    padding-block: 2.1rem 2.5rem;
-  }
-  .portrait-layout .portrait-location { margin-bottom: 1.25rem; font-size: .64rem; }
-  .portrait-opening .portrait-role { font-size: .72rem; margin-bottom: .45rem; }
-  .portrait-opening h1 { font-size: clamp(2.6rem, 10.4vw, 4.8rem); }
-  .portrait-opening .portrait-stage {
-    justify-self: center;
-    width: min(90%, 22rem);
-    margin-block: 1.55rem .4rem;
-  }
-  .portrait-stage-media {
-    aspect-ratio: 1.21;
-    height: auto;
-    border-radius: 40% 40% .35rem .35rem;
-  }
-  .portrait-frame .portrait-photo { object-position: 50% 18%; }
-  .portrait-opening .portrait-intro { padding-top: 1.02rem; }
-  .portrait-actions { margin-top: 1rem; gap: .3rem 1rem; }
-}
-@media (max-width: 390px) {
-  .portrait-layout { width: calc(100% - 2.2rem); }
-  .portrait-opening .portrait-directory { font-size: .79rem; }
-  .portrait-opening .portrait-primary { min-height: 2.75rem; padding-inline: .95rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .portrait-opening *, .portrait-opening *::before { animation: none !important; transition: none !important; }
-  .portrait-opening .portrait-stage { transform: none; }
 }
 
   </style>
@@ -6456,37 +6318,156 @@ function renderStudioPortfolio(projects) {
     return video;
   }
 
+  function svgBadge(kind) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('aria-hidden', 'true');
+    const shape = (tag, attrs) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      svg.append(n);
+    };
+    if (kind === 'python' || kind === 'software') {
+      shape('path', { d: 'M12 2.5c-3 0-2.8 1.3-2.8 1.3v2.4h3v.9H7.6c-2 0-3.1 1.3-3.1 3.5v2.6c0 1.8 1.1 2.9 2.6 2.9h1.2v-2.1c0-1.6 1.2-2.8 2.9-2.8h4c1.3 0 2.3-1 2.3-2.3V5.4c0-1.7-1.4-2.9-3.5-2.9H12Zm-1.5 1.8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z', fill: '#3776AB' });
+      shape('path', { d: 'M12 21.5c3 0 2.8-1.3 2.8-1.3v-2.4h-3v-.9h4.6c2 0 3.1-1.3 3.1-3.5v-2.6c0-1.8-1.1-2.9-2.6-2.9h-1.2V10c0 1.6-1.2 2.8-2.9 2.8h-4c-1.3 0-2.3 1-2.3 2.3v3.5c0 1.7 1.4 2.9 3.5 2.9H12Zm1.5-1.8a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z', fill: '#FFD43B' });
+    } else if (kind === 'react') {
+      shape('circle', { cx: '12', cy: '12', r: '2.1', fill: '#00D8FF' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', transform: 'rotate(60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', transform: 'rotate(-60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
+    } else if (kind === 'kotlin') {
+      shape('polygon', { points: '3.5,3.5 20.5,3.5 12,12 20.5,20.5 3.5,20.5', fill: '#7F52FF' });
+      shape('polygon', { points: '3.5,3.5 12.6,3.5 3.5,12.6', fill: '#0095D5' });
+      shape('polygon', { points: '3.5,20.5 12,12 20.5,20.5', fill: '#F88909' });
+    } else if (kind === 'sql' || kind === 'crm') {
+      shape('rect', { x: '3', y: '4', width: '8', height: '7', rx: '1.6', transform: 'rotate(-8 7 7.5)', fill: '#E42527' });
+      shape('rect', { x: '13', y: '3.8', width: '8', height: '7', rx: '1.6', transform: 'rotate(7 17 7.3)', fill: '#279E4C' });
+      shape('rect', { x: '3.2', y: '13', width: '8', height: '7', rx: '1.6', transform: 'rotate(6 7.2 16.5)', fill: '#226DB4' });
+      shape('rect', { x: '12.8', y: '12.8', width: '8', height: '7', rx: '1.6', transform: 'rotate(-6 16.8 16.3)', fill: '#F7B500' });
+    } else if (kind === 'fastapi' || kind === 'design') {
+      shape('path', { d: 'M12 3l6.5 9.5-3.2 4.8H8.7L5.5 12.5 12 3Z', fill: '#EC4899' });
+      shape('circle', { cx: '12', cy: '11.2', r: '1.5', fill: '#FFFFFF' });
+      shape('rect', { x: '8.2', y: '18', width: '7.6', height: '2.8', rx: '1', fill: '#FACC15' });
+    } else {
+      shape('path', { d: 'M12 2.5l2.1 5.1 5.1 2.1-5.1 2.1L12 17l-2.1-5.2L4.8 9.7l5.1-2.1L12 2.5Z', fill: '#A855F7' });
+      shape('path', { d: 'M18.4 14.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.3Z', fill: '#38BDF8' });
+    }
+    return svg;
+  }
+
+  const heroTitle = element('h1', {
+    attrs: { id: 'studio-title', tabindex: '-1', 'aria-label': 'Vengadeshan R' },
+    children: [line('Vengadeshan', 'portrait-name-part'), document.createTextNode(' '), line('R', 'portrait-name-initial')]
+  });
   const hero = element('section', {
     className: 'portrait-opening', attrs: { 'data-studio-intro': '', 'aria-labelledby': 'studio-title' },
     children: [
       panel('portrait-aurora', [], { 'aria-hidden': 'true' }),
+      panel('portrait-curtain', [], { 'aria-hidden': 'true' }),
+      element('span', { className: 'hero-arch-watermark', text: 'CREATIVE SYSTEMS', attrs: { 'aria-hidden': 'true' } }),
       panel('shell portrait-layout', [
-        panel('portrait-location portrait-telemetry', [
-          line('Coimbatore, India', 'portrait-telemetry-open'),
-          line('Open to software & AI roles', 'portrait-telemetry-status')
+        panel('portrait-telemetry', [
+          line('OPEN FOR SOFTWARE & GEN AI ROLES · COIMBATORE / REMOTE', 'portrait-telemetry-open'),
+          panel('portrait-telemetry-right', [
+            line(`${projects.length} LIVE INTERACTIVE SYSTEMS`, 'portrait-telemetry-status'),
+            element('button', { className: 'portrait-replay-chip', text: '⚡ Replay Floor-Smash Hero', attrs: { type: 'button', 'data-replay-hero': '' } })
+          ])
         ]),
         panel('portrait-heading', [
-          element('p', { className: 'portrait-role', text: 'Software developer · Generative AI & design lead' }),
-          element('h1', { attrs: { id: 'studio-title', tabindex: '-1' }, children: [
-            line('Vengadeshan', 'portrait-name-part'), document.createTextNode(' '), line('R', 'portrait-name-initial')
-          ] })
+          element('p', {
+            className: 'portrait-role',
+            attrs: { 'aria-label': 'Software Developer & Designer · Generative AI & DTP Team Lead' },
+            children: [
+              line('', 'portrait-role-type', { 'data-role-type': '' }),
+              line('|', 'portrait-cursor', { 'aria-hidden': 'true' })
+            ]
+          }),
+          heroTitle,
+          panel('portrait-prism-line', [], { 'aria-hidden': 'true' })
         ]),
         panel('portrait-stage', [
           panel('portrait-stage-media', [
-            panel('portrait-frame', [element('img', { className: 'portrait-photo', attrs: {
-              src: './vengadeshan-portrait.webp', alt: 'Portrait of Vengadeshan R',
-              width: '1234', height: '1275', fetchpriority: 'high', decoding: 'async'
-            } })])
-          ])
+            panel('portrait-hud-ring', [], { 'aria-hidden': 'true' }),
+            panel('portrait-hud-arc', [], { 'aria-hidden': 'true' }),
+            panel('portrait-orbit', [line('', 'portrait-orbit-light')], { 'aria-hidden': 'true' }),
+            panel('portrait-frame', [
+              element('img', { className: 'portrait-photo', attrs: {
+                src: './vengadeshan-portrait.webp', alt: 'Vengadeshan R in a navy suit',
+                width: '1234', height: '1275', fetchpriority: 'high', decoding: 'async'
+              } })
+            ]),
+            panel('portrait-reticles', Array.from({ length: 4 }, () => line('')), { 'aria-hidden': 'true' })
+          ]),
+          panel('portrait-chips', [
+            ['python', 'Python · FastAPI', '#1f5ce6'],
+            ['react', 'React · Next.js', '#0284c7'],
+            ['kotlin', 'Kotlin · Compose', '#7c3aed'],
+            ['ai', 'Gen AI · Doc Q&A', '#e24a34'],
+            ['sql', 'Zoho CRM · Deluge', '#0d9488'],
+            ['fastapi', 'DTP · Product Design', '#d97706']
+          ].map(([icon, label, dotColor], idx) => {
+            const chip = element('span', { className: `portrait-chip portrait-chip--${idx + 1}`, children: [
+              element('span', { className: 'portrait-chip-icon', children: [svgBadge(icon)] }),
+              line(label)
+            ] });
+            chip.style.setProperty('--chip-dot', dotColor);
+            return chip;
+          }), { 'aria-hidden': 'true' })
         ]),
         panel('portrait-intro', [
-          element('p', { className: 'portrait-lede', text: 'I built the CRM my colleagues use to turn enquiries into quotes. I also make Android tools that understand Tamil, English, and Thanglish.' }),
+          element('p', { className: 'portrait-lede', text: 'I build CRM platforms, workflow automation, websites, and Android applications for business operations. I lead Generative AI and Desktop Publishing work, bringing software, product design, and print production together.' }),
+          panel('portrait-proof-strip', [
+            element('a', { className: 'portrait-proof-item portrait-proof-item--cobalt', attrs: { href: '#projects' }, children: [element('strong', { text: String(projects.length), attrs: { 'data-count-to': String(projects.length) } }), line('Interactive software demos')] }),
+            element('a', { className: 'portrait-proof-item portrait-proof-item--coral', attrs: { href: '#flow-reel' }, children: [element('strong', { text: '9', attrs: { 'data-count-to': '9' } }), line('Google Flow scenes')] }),
+            element('a', { className: 'portrait-proof-item portrait-proof-item--teal', attrs: { href: '#profile' }, children: [element('strong', { text: '8 Suites', attrs: { 'data-count-to': '8', 'data-count-suffix': ' Suites' } }), line('CRM · AI · Web · Print')] })
+          ]),
           panel('portrait-actions', [
-            link('Explore selected work ↓', '#selected-work', 'studio-button portrait-primary'),
-            link(`All ${projects.length} projects ↗`, '#projects', 'portrait-directory'),
-            link('Watch the films', '#flow-reel', 'portrait-directory')
-          ])
+            element('button', { className: 'studio-button portrait-primary magnetic-cta', attrs: { type: 'button', 'data-studio-enter': '', 'aria-controls': 'selected-work' }, children: [line('Explore selected work'), line('↓', 'studio-arrow')] }),
+            element('button', { className: 'studio-button portrait-ai-cta magnetic-cta', text: '✦ Ask Vhenix AI', attrs: { type: 'button', 'data-ai-open': '' } }),
+            link(`All ${projects.length} projects →`, '#projects', 'portrait-directory'),
+            link('Experience ↓', '#profile', 'portrait-directory')
+          ]),
+          element('button', {
+            className: 'portrait-reel-card magnetic-cta',
+            attrs: { type: 'button', 'data-studio-enter-reel': '', 'aria-label': 'Jump to interactive Google Flow side-by-side showcase' },
+            children: [
+              panel('portrait-reel-glyph', [line('▶')], { 'aria-hidden': 'true' }),
+              panel('portrait-reel-copy', [
+                line('GOOGLE FLOW · MATCHED MOTION SUITE', 'portrait-reel-kicker'),
+                element('strong', { text: 'Explore Flow Videos Side-by-Side' }),
+                line('Coding laptop, AI holograms, coupe stance & scroll bike ↓', 'portrait-reel-hint')
+              ])
+            ]
+          })
         ])
+      ])
+    ]
+  });
+
+  function marqueeTrack(items, hidden = false) {
+    return panel('trend-marquee-track', items.map(text => element('span', { className: 'trend-marquee-chip', text })), hidden ? { 'aria-hidden': 'true' } : {});
+  }
+  const marqueeTop = [
+    `${projects.length} Interactive Systems`, 'Google Flow Showreel', 'REVOCH CRM',
+    'VHENIX AI · Tamil & English', 'Market Ultra Pro', 'Document Evidence Lab',
+    'Zoho CRM & Deluge', 'IndiaMART APIs'
+  ];
+  const marqueeBottom = [
+    'Python · Flask · FastAPI', 'React · Next.js · TypeScript', 'Kotlin Multiplatform · Compose',
+    'PostgreSQL · SQLite', 'Generative AI Team Lead', 'DTP & Print Production', 'Coimbatore · Tamil Nadu'
+  ];
+  const ticker = element('div', {
+    className: 'trend-marquee-band',
+    attrs: { 'aria-label': 'Capabilities and portfolio highlights' },
+    children: [
+      panel('trend-marquee-row trend-marquee-row--royal', [
+        panel('trend-marquee-rail trend-marquee-rail--fwd', [marqueeTrack(marqueeTop, false), marqueeTrack(marqueeTop, true)])
+      ]),
+      panel('trend-marquee-row', [
+        panel('trend-marquee-rail trend-marquee-rail--rev', [marqueeTrack(marqueeBottom, false), marqueeTrack(marqueeBottom, true)])
       ])
     ]
   });
@@ -6593,7 +6574,11 @@ function renderStudioPortfolio(projects) {
     const scrubTime = element('span', { className: 'bento-scrub-readout', text: 'LIVE · DRAG SLIDER' });
     const scrubWrap = panel('bento-scrub-bar', [scrubPlayBtn, scrubSlider, scrubSyncBtn, scrubTime]);
 
-    const sideBadge = element('span', { className: 'profile-badge', text: primaryClip.badge, attrs: { 'data-theater-tag': '' } });
+    const eqBars = panel('bento-eq-bars', Array.from({ length: 6 }, () => element('i')), { 'aria-hidden': 'true' });
+    const sideBadgeRow = panel('bento-badge-row', [
+      element('span', { className: 'profile-badge', text: primaryClip.badge, attrs: { 'data-theater-tag': '' } }),
+      eqBars
+    ]);
     const sideTitle = heading(3, primaryClip.title, { 'data-theater-title': '' });
     const sideDesc = element('p', { className: 'bento-story-desc', text: primaryClip.desc, attrs: { 'data-theater-desc': '' } });
     const sideBullets = element('ul', {
@@ -6606,11 +6591,11 @@ function renderStudioPortfolio(projects) {
     sideCta.setAttribute('data-theater-link', '');
     const sidePopBtn = element('button', {
       className: 'bento-pop-btn',
-      text: 'Expand preview ↗',
+      text: 'Side Preview ⤢',
       attrs: { type: 'button', 'data-theater-pop': '' }
     });
     const narrativeCol = panel('bento-story-panel', [
-      sideBadge, sideTitle, sideDesc, sideBullets, sideTags,
+      sideBadgeRow, sideTitle, sideDesc, sideBullets, sideTags,
       panel('bento-story-actions', [sideCta, sidePopBtn])
     ]);
 
@@ -6637,21 +6622,125 @@ function renderStudioPortfolio(projects) {
     });
     theaterCard.__flowClips = flowClips;
 
+    const catCounts = new Map();
+    for (const p of projects) catCounts.set(p.category, (catCounts.get(p.category) || 0) + 1);
+    const topCats = [...catCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+    const nsSvg = 'http://www.w3.org/2000/svg';
+    const donutSvg = document.createElementNS(nsSvg, 'svg');
+    donutSvg.setAttribute('viewBox', '0 0 64 64');
+    donutSvg.setAttribute('class', 'bento-donut-svg');
+    donutSvg.setAttribute('aria-hidden', 'true');
+    const donutColors = ['#2244d6', '#7c3aed', '#0d9488', '#e24a34'];
+    const circ = 2 * Math.PI * 22;
+    let offsetAcc = 0;
+    const baseRing = document.createElementNS(nsSvg, 'circle');
+    baseRing.setAttribute('cx', '32');
+    baseRing.setAttribute('cy', '32');
+    baseRing.setAttribute('r', '22');
+    baseRing.setAttribute('fill', 'none');
+    baseRing.setAttribute('stroke', '#e2e8f8');
+    baseRing.setAttribute('stroke-width', '7');
+    donutSvg.append(baseRing);
+    topCats.forEach(([, cnt], idx) => {
+      const seg = document.createElementNS(nsSvg, 'circle');
+      const len = (cnt / Math.max(projects.length, 1)) * circ;
+      seg.setAttribute('cx', '32');
+      seg.setAttribute('cy', '32');
+      seg.setAttribute('r', '22');
+      seg.setAttribute('fill', 'none');
+      seg.setAttribute('stroke', donutColors[idx % donutColors.length]);
+      seg.setAttribute('stroke-width', '7');
+      seg.setAttribute('stroke-linecap', 'round');
+      seg.setAttribute('stroke-dasharray', `${Math.max(4, len - 3).toFixed(1)} ${circ.toFixed(1)}`);
+      seg.setAttribute('stroke-dashoffset', (-offsetAcc).toFixed(1));
+      seg.setAttribute('transform', 'rotate(-90 32 32)');
+      donutSvg.append(seg);
+      offsetAcc += len;
+    });
+
+    const sideCol = panel('bento-side-col', [
+      element('article', {
+        className: 'bento-tile bento-spotlight-card tilt-glare',
+        attrs: { 'data-reveal': '' },
+        children: [
+          element('span', { className: 'profile-badge', text: 'FEBRUARY 2024 – PRESENT · TEAM LEAD' }),
+          heading(3, 'Engineering Meets Generative AI & Print'),
+          element('p', { text: 'Leading Generative AI and Desktop Publishing in Coimbatore alongside catalogue websites, internal CRM tools, Android callbacks, Zoho/Deluge workflows, and IndiaMART integrations.' }),
+          panel('bento-chip-cloud', ['Zoho CRM', 'Deluge', 'IndiaMART APIs', 'Gen AI Lead', 'DTP & Brochures'].map(t => element('span', { text: t }))),
+          link('Career timeline & full stack ↓', '#profile', 'portrait-directory')
+        ]
+      }),
+      element('article', {
+        className: 'bento-tile bento-stats-card tilt-glare',
+        attrs: { 'data-reveal': '' },
+        children: [
+          panel('bento-stats-top', [
+            panel('bento-stats-left', [
+              donutSvg,
+              element('span', { className: 'bento-stats-num', text: String(projects.length) })
+            ]),
+            element('span', { className: 'profile-badge', text: 'SYNTHETIC DEMOS · ZERO BACKEND' })
+          ]),
+          panel('bento-bars', topCats.map(([cat, total]) => {
+            const row = panel('bento-bar-row', [
+              element('span', { text: cat }),
+              panel('bento-bar-track', [Object.assign(document.createElement('div'), { className: 'bento-bar-fill' })]),
+              element('span', { text: String(total) })
+            ]);
+            row.querySelector('.bento-bar-fill').style.width = `${Math.round((total / projects.length) * 100)}%`;
+            return row;
+          })),
+          link(`Search all ${projects.length} interactive workflows →`, '#projects', 'portrait-directory')
+        ]
+      })
+    ]);
+
+    const miniShowcases = [
+      ['revoch-crm', 'SIDE-BY-SIDE // CODING', './flow-coding.mp4', 'Full-Stack Software Systems', 'Python, React & SQLite workflows alongside live CRM sales & quote UIs.', 'revoch-crm'],
+      ['vhenix-ai', 'SIDE-BY-SIDE // AI STUDIO', './flow-studio-lead.mp4', 'Generative AI & Voice UX', 'Holographic analytics, Tamil/Thanglish/English voice AI & document QA.', 'vhenix-ai'],
+      ['profile', 'SIDE-BY-SIDE // OPERATIONS', './flow-car-stance.mp4', '99% ERP & Print Leadership', '3+ years design, GRN inventory accuracy, billing & DTP campaign execution.', null]
+    ].map(([slug, tag, src, title, copy, projSlug]) => {
+      const isPortraitClip = src.includes('flow-coding');
+      return element('article', {
+        className: 'bento-tile bento-clip-card bento-clip-card--clean tilt-glare',
+        attrs: { 'data-reveal': '' },
+        children: [
+          panel(`bento-clip-media${isPortraitClip ? ' is-portrait-clip' : ''}`, [
+            loopVideo(src),
+            element('span', { className: 'bento-clip-tag', text: tag })
+          ]),
+          panel('bento-clip-body', [
+            element('h3', { text: title }),
+            element('p', { text: copy }),
+            panel('bento-clip-actions', [
+              element('button', {
+                className: 'bento-mini-preview-btn',
+                text: 'Side Preview ⤢',
+                attrs: { type: 'button', 'data-open-flow': src, 'data-open-title': title, 'data-open-badge': tag, 'data-open-desc': copy, 'data-open-href': projSlug ? projectPath(projSlug) : '#profile' }
+              }),
+              link(projSlug ? 'Open App ↗' : 'View Résumé ↓', projSlug ? projectPath(projSlug) : '#profile', 'bento-mini-link')
+            ])
+          ])
+        ]
+      });
+    });
+
     return element('section', {
       className: 'shell bento-reel-section',
       attrs: { id: 'flow-reel', 'aria-labelledby': 'bento-reel-heading' },
       children: [
         panel('bento-head', [
           element('div', { children: [
-            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'Motion design' })] }),
-            heading(2, 'The screening room', { id: 'bento-reel-heading', tabindex: '-1' })
+            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'GOOGLE FLOW · SIDE-BY-SIDE SHOWCASE' })] }),
+            heading(2, 'Matched motion beside every discipline', { id: 'bento-reel-heading', tabindex: '-1' })
           ] }),
           panel('bento-head-right', [
-            element('p', { className: 'bento-head-note', text: 'Pick a scene. Drag its timeline or let your scroll move the camera.' }),
+            element('p', { className: 'bento-head-note', text: 'Each verified Google Flow scene sits cleanly beside its matching story—zero distracting video backgrounds behind text.' }),
             panel('', [], { 'data-global-playback-slot': '' })
           ])
         ]),
-        panel('bento-grid screening-grid', [theaterCard])
+        panel('bento-grid', [theaterCard, sideCol, ...miniShowcases])
       ]
     });
   }
@@ -6710,7 +6799,7 @@ function renderStudioPortfolio(projects) {
     });
   }
 
-  const opening = panel('studio-opening', [hero, renderOrbitGallery('./flow-orbs.mp4')]);
+  const opening = panel('studio-opening', [hero, ticker]);
   if (!chapters.length) {
     hero.querySelector('[data-studio-enter]').hidden = true;
     return opening;
@@ -6764,7 +6853,7 @@ function renderStudioPortfolio(projects) {
       panel('studio-index-link', [link(`Browse all ${projects.length} projects ↗`, '#projects', 'studio-button studio-outline')])
     ]
   });
-  opening.append(showcase, buildBentoShowreel(), buildStackUniverse(), renderProfileSection(projects));
+  opening.append(buildBentoShowreel(), buildStackUniverse(), showcase, renderProfileSection(projects));
   return opening;
 
   function renderProfileSection(allProjects) {
@@ -6806,10 +6895,13 @@ function renderStudioPortfolio(projects) {
     let activePillar = 'all';
     const pillarCards = pillars.map(pillar => {
       const card = element('article', {
-        className: 'profile-pillar-card',
+        className: 'profile-pillar-card tilt-glare',
         attrs: { 'data-pillar': pillar.id },
         children: [
-          element('p', { className: 'profile-pillar-kicker', text: pillar.kicker }),
+          panel('pillar-head-bar', [
+            element('span', { className: 'pillar-icon-coin', children: [svgBadge(pillar.id)] }),
+            element('p', { className: 'profile-pillar-kicker', text: pillar.kicker })
+          ]),
           heading(3, pillar.title),
           element('p', { className: 'profile-pillar-summary', text: pillar.summary }),
           element('ul', {
@@ -6924,6 +7016,8 @@ function renderStudioPortfolio(projects) {
 
     const carGroup = mkSvg('g', { class: 'journey-car', transform: 'translate(60, 80)' });
     carGroup.append(
+      mkSvg('line', { x1: '-48', y1: '-3', x2: '-29', y2: '-3', stroke: '#38bdf8', 'stroke-width': '1.8', 'stroke-linecap': 'round', opacity: '0.85' }),
+      mkSvg('line', { x1: '-42', y1: '2', x2: '-28', y2: '2', stroke: '#f97316', 'stroke-width': '1.6', 'stroke-linecap': 'round', opacity: '0.8' }),
       mkSvg('polygon', { points: '24,-3 78,-19 78,12 24,2', fill: 'url(#journeyHeadlightGrad)' }),
       mkSvg('rect', { x: '-26', y: '-6', width: '50', height: '13', rx: '4.5', fill: '#1e3a8a', stroke: '#93c5fd', 'stroke-width': '1' }),
       mkSvg('path', { d: 'M-15,-6 L-6,-14 L9,-14 L18,-6 Z', fill: '#3b82f6' }),
@@ -7024,7 +7118,10 @@ function renderStudioPortfolio(projects) {
               'aria-label': `Drive timeline car to ${year}: ${title}`
             },
             children: [
-              element('span', { className: 'journey-year', text: year }),
+              panel('journey-card-top', [
+                element('span', { className: 'journey-year', text: year }),
+                element('span', { className: 'journey-card-num', text: `0${idx + 1}` })
+              ]),
               heading(4, title),
               element('p', { text: summary })
             ]
@@ -7034,7 +7131,7 @@ function renderStudioPortfolio(projects) {
     });
 
     const spotlightSlugs = ['revoch-crm', 'vhenix-ai', 'market-ultra-pro', 'document-evidence-lab', 'leadsphere-crm', 'operations-hub', 'market-price-lens', 'scene-studio'];
-    const spotlightCards = spotlightSlugs.flatMap(slug => {
+    const spotlightCards = spotlightSlugs.flatMap((slug, idx) => {
       const proj = allProjects.find(item => item.slug === slug);
       return proj ? [element('a', {
         className: 'concave-item',
@@ -7050,7 +7147,8 @@ function renderStudioPortfolio(projects) {
                 loading: 'lazy',
                 decoding: 'async'
               }
-            })
+            }),
+            element('span', { className: 'concave-index-badge', text: `0${idx + 1}` })
           ]),
           element('span', { className: 'concave-cat', text: proj.category }),
           element('strong', { text: proj.name }),
@@ -7078,13 +7176,14 @@ function renderStudioPortfolio(projects) {
     });
 
     const valuePillars = [
-      ['01 // SOFTWARE SYSTEMS', 'Full-Stack Web, Desktop & Android Apps', 'Custom internal CRMs, quotation desks, and mobile callback tools built in Python, React, Next.js, and Kotlin Multiplatform.'],
-      ['02 // CRM & AUTOMATION', 'Zoho CRM, Deluge & REST APIs', 'Lead pipelines, automated dashboards, Google Apps Script flows, and IndiaMART catalogue API integrations.'],
-      ['03 // GEN AI & DESIGN', 'Multilingual AI & Production DTP', 'Tamil/Thanglish/English assistant workflows, evidence-grounded review UIs, interactive product catalogues, and print delivery.']
+      ['01 // SOFTWARE SYSTEMS', 'Full-Stack Web, Desktop & Android Apps', 'Custom internal CRMs, quotation desks, and mobile callback tools built in Python, React, Next.js, and Kotlin Multiplatform.', 'software'],
+      ['02 // CRM & AUTOMATION', 'Zoho CRM, Deluge & REST APIs', 'Lead pipelines, automated dashboards, Google Apps Script flows, and IndiaMART catalogue API integrations.', 'crm'],
+      ['03 // GEN AI & DESIGN', 'Multilingual AI & Production DTP', 'Tamil/Thanglish/English assistant workflows, evidence-grounded review UIs, interactive product catalogues, and print delivery.', 'design']
     ];
-    const hireGrid = panel('hire-grid', valuePillars.map(([kicker, title, body]) => element('article', {
+    const hireGrid = panel('hire-grid', valuePillars.map(([kicker, title, body, iconId]) => element('article', {
       className: 'hire-card tilt-glare',
       children: [
+        element('span', { className: 'hire-card-watermark', attrs: { 'aria-hidden': 'true' }, children: [svgBadge(iconId)] }),
         element('span', { className: 'profile-badge', text: kicker }),
         heading(3, title),
         element('p', { text: body })
