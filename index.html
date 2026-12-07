@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-m5UFYv8xSr0Bl8unKLkbnLItLZdupQ+aoGobP9hWwq8='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-9z7h//AZwxTlWAQ7+Hy0D4A4C7/WD3TLA5ce8WCufrU='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -310,6 +310,9 @@
       .case-cover, .case-content { grid-template-columns: 1fr; gap: .85rem; }
       .case-cover .art { display: none; }
       .filter-field { flex: 1 1 10rem; }
+    }
+    @media (max-width: 42rem) {
+      .cards { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 31rem) {
       .header-inner { gap: .65rem; }
@@ -848,11 +851,15 @@
   .catalog-search { max-width: 32rem; }
 }
 
+@media (max-width: 42rem) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 31rem) {
   .filter-chips { flex-wrap: wrap; overflow: visible; padding: 0; }
   .filter-chip { min-height: 2.65rem; }
   .project-card .art { height: 10rem; }
-  .project-card .art--real { height: auto; aspect-ratio: 16 / 9; }
+  .project-card .art--real { height: auto; aspect-ratio: auto; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -882,7 +889,7 @@
 
 .case-cover { align-items: center; gap: clamp(1.6rem, 6vw, 5.3rem); }
 .case-cover .art { height: clamp(12rem, 21vw, 18.5rem); border-color: #d6cfbf; border-radius: .95rem; box-shadow: 0 16px 36px #18234818; }
-.case-cover .art--real { height: auto; aspect-ratio: 16 / 9; }
+.case-cover .art--real { height: auto; aspect-ratio: auto; }
 .case-head h1 { margin-top: .65rem; color: var(--text); font-family: var(--type-display); font-size: clamp(2.35rem, 5.2vw, 4.5rem); font-weight: 800; letter-spacing: -.04em; overflow-wrap: anywhere; line-height: 1.02; }
 .case-head .category { margin-top: clamp(1.4rem, 3.6vw, 2.5rem); }
 .case-head .lede { margin-top: .95rem; max-width: 50ch; color: var(--muted); font-size: clamp(.99rem, 1.55vw, 1.18rem); }
@@ -1143,7 +1150,6 @@
 .nav-links a { color: #425072; font-weight: 600; transition: color .16s ease; }
 .nav-links a:first-child { color: var(--text); }
 .nav-links a:hover, .nav-links a:focus-visible, .nav-links a.is-nav-active { color: var(--accent); }
-.nav-links a.is-nav-active { text-decoration: underline; text-underline-offset: .38rem; text-decoration-thickness: 2px; }
 .skip-link { z-index: 30; color: #ffffff; }
 .skip-link:focus { color: #ffffff; }
 .site-footer { margin-top: 5rem; background: linear-gradient(125deg, #eaf0ff, #f3efff 55%, #ffefe9); border-top-color: #d1dbf2; color: #364363; }
@@ -1280,7 +1286,7 @@
   background-size: 1.65rem 1.65rem;
   mask-image: linear-gradient(130deg, #000 0%, transparent 82%);
 }
-.studio-figure { display: grid; place-items: center; width: 100%; min-width: 0; padding: clamp(.55rem, 2.45vw, 2.3rem); }
+.studio-figure { display: grid; place-items: center; width: 100%; min-width: 0; padding: clamp(.55rem, 2.45vw, 2.3rem) clamp(.55rem, 2.45vw, 2.3rem) clamp(2.4rem, 3.6vw, 3.1rem); }
 .studio-window {
   width: 100%; max-width: 41rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--scene-accent) 46%, #45598a);
   border-radius: .68rem; color: #eff5f5; background: #101936f0;
@@ -1760,27 +1766,6 @@
   .wordmark { font-size: .71rem; }
   .nav-links { gap: .34rem; }
   .nav-links a { font-size: .65rem; }
-}
-
-/* Film chapters form a contact sheet of stills taken from the six scenes. */
-#flow-reel .screening-grid { display: block; }
-#flow-reel .bento-theater { width: 100%; border-radius: 1.15rem; background: #151626; border: 1px solid #363244; }
-#flow-reel .bento-theater::before { display: none; }
-#flow-reel .bento-split-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-#flow-reel .bento-story-panel { padding: clamp(1.4rem, 3.2vw, 3.4rem); }
-#flow-reel .bento-theater-bar { display: block; padding: .9rem; background: #161522; border-top: 1px solid #504455; }
-#flow-reel .bento-clip-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.3rem, 1vw, .8rem); }
-#flow-reel .bento-clip-btn { display: grid; grid-template-rows: auto auto; padding: 0; border: 1px solid #4b4554; border-radius: .45rem; overflow: hidden; background: #22212e; color: #e3dee0; text-align: start; font-size: .77rem; line-height: 1.2; transform: none; min-width: 0; }
-#flow-reel .film-thumbnail { display: block; width: 100%; aspect-ratio: 256 / 130; background: #282334 url('./motion-contact-sheet.webp') var(--film-position) center / 600% 100% no-repeat; opacity: .83; transition: opacity .24s; }
-#flow-reel .film-name { padding: .52rem .63rem; display: block; white-space: normal; }
-#flow-reel .bento-clip-btn[aria-pressed='true'] { background: #f4ad95; border-color: #f4ad95; color: #211821; }
-#flow-reel .bento-clip-btn:is(:hover,:focus-visible,[aria-pressed='true']) .film-thumbnail { opacity: 1; }
-#flow-reel .bento-clip-btn:focus-visible { outline: 2px solid #fff1df; outline-offset: 2px; }
-@media(max-width: 740px) {
-  #flow-reel .bento-split-grid { grid-template-columns: minmax(0,1fr); }
-  #flow-reel .bento-clip-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #flow-reel .bento-theater-bar { padding: .65rem; }
-  #flow-reel .film-name { padding: .42rem .5rem; }
 }
 
 .portrait-opening {
@@ -3882,20 +3867,7 @@
   .finale-avatar-wrap { justify-self: start; width: 5.2rem; }
 }
 
-/* Compositor CSS Scroll-Driven Reveal inside Modern Browsers */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) {
-    .bento-tile, .journey-card, .profile-card, .profile-pillar-card {
-      animation: trend-card-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 65%;
-    }
-  }
-}
-@keyframes trend-card-rise {
-  from { opacity: .68; transform: translateY(18px) scale(.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
+/* Reveal safety */
 
 /* Breakpoints */
 @media (max-width: 64rem) {
@@ -3982,6 +3954,7 @@
   background: linear-gradient(90deg, transparent, #ffffffcc, transparent);
   animation: prism-pulse-slide 3.8s ease-in-out infinite;
 }
+.portrait-opening { overflow: clip; }
 .portrait-chip {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px) saturate(1.4);
@@ -3990,13 +3963,18 @@
     0 12px 28px #141d461f,
     0 2px 6px color-mix(in srgb, var(--chip-dot, #2244d6) 24%, transparent),
     inset 0 1px 0 #ffffff;
-  animation: hero-chip-float 5.2s ease-in-out infinite;
 }
-.portrait-chip--2 { animation-delay: -.9s; }
-.portrait-chip--3 { animation-delay: -1.8s; }
-.portrait-chip--4 { animation-delay: -2.7s; }
-.portrait-chip--5 { animation-delay: -3.5s; }
-.portrait-chip--6 { animation-delay: -4.2s; }
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  .portrait-chip {
+    animation: portrait-chip-in .7s cubic-bezier(.2,.8,.25,1) both, hero-chip-float 5.2s ease-in-out infinite;
+  }
+  .portrait-chip--1 { animation-delay: .22s, 0s; }
+  .portrait-chip--2 { animation-delay: .30s, -.9s; }
+  .portrait-chip--3 { animation-delay: .38s, -1.8s; }
+  .portrait-chip--4 { animation-delay: .46s, -2.7s; }
+  .portrait-chip--5 { animation-delay: .54s, -3.5s; }
+  .portrait-chip--6 { animation-delay: .62s, -4.2s; }
+}
 .portrait-chip-icon {
   background: #ffffff;
   border: 1px solid color-mix(in srgb, var(--chip-dot, #2244d6) 30%, #dbe3f5);
@@ -4990,10 +4968,9 @@ body::before {
     <div class="shell header-inner">
       <a class="wordmark" href="#">Vengadeshan R</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a class="nav-extra" href="#selected-work">Work</a>
-        <a class="nav-extra" href="#ai-toolkit">AI toolkit</a>
         <a class="nav-extra" href="#flow-reel">Showreel</a>
         <a class="nav-extra" href="#universe">Stack</a>
+        <a class="nav-extra" href="#selected-work">Work</a>
         <a href="#profile">Profile</a>
         <a href="#projects">Projects</a>
         <a href="https://github.com/vengadeshanv1-bit">GitHub</a>
@@ -6610,7 +6587,7 @@ function renderStudioPortfolio(projects) {
         panel('bento-theater-bar', [
           panel('bento-clip-tabs', flowClips.map((clip, idx) => element('button', {
             className: 'bento-clip-btn',
-            children: [line('', 'film-thumbnail', { 'aria-hidden': 'true', style: `--film-position:${idx * 20}%` }), line(clip.tab, 'film-name')],
+            children: [line('', 'film-thumbnail', { 'aria-hidden': 'true' }), line(`0${idx + 1} ${clip.tab}`, 'film-name')],
             attrs: {
               type: 'button',
               'aria-pressed': String(idx === 0),
@@ -9100,6 +9077,8 @@ function attachTrendingShowcase(root, options = {}) {
     });
   }
 
+  window.__openVhenixAi = openAiDrawer;
+
   document.addEventListener('click', ev => {
     if (ev.target?.closest?.('[data-ai-open]')) {
       ev.preventDefault();
@@ -10302,13 +10281,13 @@ function attachKuttyCompanion(root) {
 
       const section = sectionTarget(hash);
       if (hash === '#ai-concierge') {
-        document.querySelector('.nav-ai-btn').click();
+        requestAnimationFrame(() => window.__openVhenixAi?.());
       } else if (section) {
         requestAnimationFrame(() => {
           if (location.hash === hash) focusSection(section);
         });
       } else {
-        if (change) main.querySelector('h1').focus({ preventScroll: true });
+        if (change) main.querySelector('h1')?.focus({ preventScroll: true });
         window.scrollTo(0, 0);
       }
     }
@@ -10330,7 +10309,7 @@ function attachKuttyCompanion(root) {
         focusSection(target);
       } else if (targetHash === '#ai-concierge') {
         event.preventDefault();
-        document.querySelector('.nav-ai-btn').click();
+        window.__openVhenixAi?.();
       }
     });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
