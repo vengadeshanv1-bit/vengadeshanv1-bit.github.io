@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-kHZ6raRKlFmzMUEWmKvTyMg3w+jxws4h8zKE3WlfUZo='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-zQACYPL0IPTso2WueWyojzzvuvDtJe1Qh26+T4PPYcg='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -3298,67 +3298,200 @@
 }
 .universe-match-link:hover { background: #e24a34; border-color: #e24a34; color: #ffffff; }
 
-/* Interactive Highway Car + Analog Chrono Gauge Career Journey */
+/* Interactive Twin Analog Speedo/RPM Cluster + Accelerated Highway Career Journey */
 .journey-arc-block {
   position: relative;
   isolation: isolate;
   margin-top: 1.55rem;
-  padding: clamp(1.2rem, 2.8vw, 2rem);
-  border-radius: 1rem;
-  border: 1px solid #cbd7f2;
+  padding: clamp(1.25rem, 2.8vw, 2.1rem);
+  border-radius: 1.15rem;
+  border: 1px solid #bfd0f5;
   background:
-    radial-gradient(ellipse at 90% 10%, #ffdcd1a6 0, transparent 52%),
-    radial-gradient(ellipse at 10% 88%, #d2e4ffa6 0, transparent 55%),
-    #ffffff;
+    radial-gradient(ellipse at 92% 10%, #ffd8cc8c 0, transparent 50%),
+    radial-gradient(ellipse at 8% 88%, #c7deff99 0, transparent 54%),
+    linear-gradient(165deg, #ffffff 0%, #f4f7ff 100%);
+  box-shadow: 0 20px 48px #16225210;
   overflow: clip;
 }
 .journey-arc-head {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 1.15rem 1.8rem;
+}
+.journey-arc-title-wrap { min-width: 0; }
+.journey-arc-head h3 { font-size: clamp(1.42rem, 2.5vw, 2.05rem); color: var(--text); margin: .24rem 0 .35rem; letter-spacing: -.04em; }
+.journey-sub-hint {
+  color: #465578;
+  font-size: .88rem;
+  line-height: 1.48;
+  max-width: 34ch;
+}
+.journey-analog-hud {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .85rem 1.05rem;
+  padding: .85rem 1rem;
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(circle at 18% 20%, #2244d638 0, transparent 52%),
+    radial-gradient(circle at 82% 80%, #e24a3428 0, transparent 50%),
+    linear-gradient(148deg, #0b1230 0%, #162252 60%, #10193c 100%);
+  border: 1.5px solid #415dbb;
+  color: #f6f8ff;
+  box-shadow: 0 18px 40px #0b123045, inset 0 1px 0 #ffffff24;
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.journey-analog-hud.is-accelerating {
+  border-color: #38bdf8;
+  box-shadow: 0 20px 48px #2244d652, 0 0 24px #38bdf833, inset 0 1px 0 #ffffff38;
+}
+.journey-analog-hud.is-redline {
+  border-color: #ef4444;
+  box-shadow: 0 20px 52px #ef444455, 0 0 28px #f9731644, inset 0 1px 0 #ffffff38;
+}
+.journey-gauge-pod {
+  display: grid;
+  justify-items: center;
+  gap: .28rem;
+}
+.journey-dial-box {
+  width: clamp(5.6rem, 9.5vw, 7.1rem);
+  height: clamp(5.6rem, 9.5vw, 7.1rem);
+  flex: none;
+  filter: drop-shadow(0 8px 16px #03071288);
+}
+.journey-dial-svg { display: block; width: 100%; height: 100%; }
+.journey-dial-needle {
+  transition: transform .08s linear;
+  filter: drop-shadow(0 0 4px #ffffff88);
+}
+.journey-gauge-label {
+  color: #93c5fd;
+  font: 700 .56rem/1 var(--type-mono);
+  letter-spacing: .1em;
+}
+.journey-odometer-copy { display: grid; gap: .38rem; min-width: 0; }
+.journey-odo-top {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem 1.5rem;
+  justify-content: space-between;
+  gap: .35rem .5rem;
 }
-.journey-arc-head h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); color: var(--text); margin-bottom: .32rem; }
-.journey-analog-hud {
+.journey-odo-kicker { color: #9cebe0; font: 700 .56rem/1.1 var(--type-mono); letter-spacing: .08em; }
+.journey-turbo-led {
+  padding: .16rem .46rem;
+  border-radius: 99px;
+  background: #ffffff18;
+  border: 1px solid #ffffff30;
+  color: #cbd5f5;
+  font: 700 .55rem/1 var(--type-mono);
+  letter-spacing: .07em;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.journey-analog-hud.is-accelerating .journey-turbo-led {
+  background: #0ea5e933;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+.journey-analog-hud.is-redline .journey-turbo-led {
+  background: #ef4444;
+  border-color: #fecaca;
+  color: #ffffff;
+}
+.journey-era-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .28rem .6rem;
+}
+.journey-odo-year {
+  font: 800 clamp(1.35rem, 2.2vw, 1.72rem)/1 var(--type-mono);
+  color: #ffffff;
+  letter-spacing: .04em;
+}
+.journey-odo-mode { color: #ffba82; font: 700 .66rem/1.2 var(--type-mono); white-space: nowrap; }
+.journey-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+.journey-stat-cell {
+  display: grid;
+  gap: .14rem;
+  padding: .32rem .42rem;
+  border-radius: .46rem;
+  background: #070d24b3;
+  border: 1px solid #3c54a880;
+}
+.journey-stat-cell span {
+  color: #94a3b8;
+  font: 700 .52rem/1 var(--type-mono);
+  letter-spacing: .06em;
+}
+.journey-stat-cell strong {
+  color: #5ce7d6;
+  font: 800 .68rem/1.1 var(--type-mono);
+  white-space: nowrap;
+}
+.journey-boost-row {
   display: flex;
   align-items: center;
-  gap: .9rem;
-  padding: .62rem .95rem .62rem .72rem;
-  border-radius: 1rem;
-  background: linear-gradient(145deg, #131d47, #1d2b68);
-  border: 1px solid #3c54a8;
-  color: #f6f8ff;
-  box-shadow: 0 14px 30px #121c472e;
+  gap: .45rem;
 }
-.journey-dial-box { width: 5.2rem; height: 5.2rem; flex: none; }
-.journey-dial-svg { display: block; width: 100%; height: 100%; }
-.journey-dial-needle { transition: transform .12s linear; }
-.journey-odometer-copy { display: grid; gap: .18rem; min-width: 0; }
-.journey-odo-kicker { color: #9cebe0; font: 700 .58rem/1.1 var(--type-mono); letter-spacing: .08em; }
-.journey-odo-year {
-  font: 800 1.45rem/1 var(--type-mono);
-  color: #ffffff;
-  letter-spacing: .05em;
+.journey-boost-label {
+  color: #cbd5f5;
+  font: 700 .54rem/1 var(--type-mono);
+  white-space: nowrap;
 }
-.journey-odo-mode { color: #ffba82; font: 700 .64rem/1.2 var(--type-mono); white-space: nowrap; }
-.journey-drive-btn {
-  margin-top: .22rem;
-  justify-self: start;
-  padding: .28rem .68rem;
+.journey-boost-track {
+  flex: 1;
+  min-width: 3rem;
+  height: .42rem;
+  border-radius: 99px;
+  background: #070d24;
+  border: 1px solid #3c54a875;
+  overflow: hidden;
+}
+.journey-boost-fill {
+  display: block;
+  width: 4%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #e24a34);
+  transition: width .09s linear;
+}
+.journey-boost-pct {
+  color: #ffba82;
+  font: 700 .6rem/1 var(--type-mono);
+  min-width: 2.1rem;
+  text-align: right;
+}
+.journey-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .12rem;
+}
+.journey-drive-btn, .journey-rev-btn {
+  padding: .34rem .72rem;
   border-radius: 99px;
   border: 1px solid #ffffff44;
-  background: #e24a34;
   color: #ffffff;
   font: 700 .64rem/1 var(--type-mono);
   cursor: pointer;
-  transition: background-color .16s ease, transform .16s ease;
+  transition: background-color .16s ease, transform .16s ease, border-color .16s ease;
 }
+.journey-drive-btn { background: #e24a34; }
 .journey-drive-btn:hover { background: #2244d6; transform: translateY(-1px); }
 .journey-drive-btn[aria-pressed='true'] { background: #0d9488; border-color: #9cebe0; }
+.journey-rev-btn { background: #2244d6; border-color: #93c5fd66; }
+.journey-rev-btn:hover { background: #f97316; border-color: #fed7aa; transform: translateY(-1px); }
 
-.journey-svg-wrap { position: relative; margin-top: 1rem; }
-.journey-svg { display: block; width: 100%; height: clamp(5rem, 9.5vw, 7.6rem); overflow: visible; }
+.journey-svg-wrap { position: relative; margin-top: 1.15rem; }
+.journey-svg { display: block; width: 100%; height: clamp(5.4rem, 10vw, 8.1rem); overflow: visible; }
 .journey-road-base { fill: none; stroke: #151e42; stroke-width: 24; stroke-linecap: round; }
 .journey-road-dash { fill: none; stroke: #fbbf24b8; stroke-width: 2; stroke-dasharray: 12 10; }
 .journey-path {
@@ -3366,30 +3499,43 @@
   stroke: url(#journeyGrad);
   stroke-width: 4.5;
   stroke-linecap: round;
-  opacity: .9;
+  opacity: .92;
 }
 .journey-stop-dot { fill: #1c295c; stroke: #93c5fd; stroke-width: 2.2; transition: fill .22s ease, r .22s ease; }
 .journey-stop-dot.is-lit { fill: #e24a34; stroke: #ffffff; r: 8.5; }
 .journey-stop-label { fill: #25335c; font: 700 12px/1 var(--type-mono); letter-spacing: .05em; }
-.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: .45rem; }
+.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .88rem; margin-top: .55rem; }
 .journey-card {
-  padding: .95rem 1rem;
-  border-radius: .82rem;
-  background: #ffffff;
-  border: 1.5px solid #dfd8ca;
-  box-shadow: 0 10px 24px #1723520f;
+  position: relative;
+  overflow: hidden;
+  padding: 1.02rem 1rem 1.08rem;
+  border-radius: .92rem;
+  background: #ffffffeb;
+  border: 1.5px solid #d5dff4;
+  border-top: 3.5px solid var(--stop-accent, #2244d6);
+  box-shadow: 0 10px 26px #1723520e;
   cursor: pointer;
-  transition: border-color .22s ease, box-shadow .22s ease, transform .2s ease;
+  transition: border-color .22s ease, box-shadow .22s ease, transform .2s ease, background .22s ease;
 }
-.journey-card:hover { border-color: #2244d6; transform: translateY(-2px); }
+.journey-card:hover { border-color: var(--stop-accent, #2244d6); transform: translateY(-3px); box-shadow: 0 18px 34px #17235218; }
 .journey-card.is-active-stop {
-  border-color: #2244d6;
-  background: linear-gradient(155deg, #ffffff, #eff4ff);
-  box-shadow: 0 16px 32px #2244d622;
+  border-color: var(--stop-accent, #2244d6);
+  background: linear-gradient(155deg, #ffffff 0%, #eef3ff 100%);
+  box-shadow: 0 20px 38px #2244d626, inset 0 1px 0 #ffffff;
 }
 .journey-year { display: inline-block; color: #e24a34; font: 700 .71rem/1.2 var(--type-mono); letter-spacing: .06em; }
-.journey-card h4 { margin: .32rem 0 0; font-size: 1rem; color: var(--text); }
-.journey-card p { margin-top: .28rem; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.journey-card-gear {
+  display: inline-block;
+  margin-top: .34rem;
+  padding: .16rem .46rem;
+  border-radius: .34rem;
+  background: color-mix(in srgb, var(--stop-accent, #2244d6) 13%, #ffffff);
+  color: #172352;
+  font: 700 .6rem/1.1 var(--type-mono);
+  letter-spacing: .05em;
+}
+.journey-card h4 { margin: .38rem 0 0; font-size: 1.02rem; color: var(--text); }
+.journey-card p { margin-top: .3rem; color: var(--muted); font-size: .84rem; line-height: 1.48; }
 
 /* Curved 3D Concave Showcase Wall + Ambient Flow Ribbons Backdrop */
 .concave-wall-card {
@@ -3550,6 +3696,24 @@
   font-size: .64rem;
 }
 .site-footer { padding-bottom: 5.5rem; }
+.hud-dock-meter {
+  padding: .38rem .68rem;
+  border-radius: 99px;
+  border: 1px solid #3c54a844;
+  background: #0f173c;
+  color: #5ce7d6;
+  font: 700 .66rem/1 var(--type-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.hud-dock-meter:hover { background: #1e2d6b; transform: translateY(-1px); }
+.hud-dock-meter.is-hot {
+  background: linear-gradient(125deg, #e24a34, #f97316);
+  border-color: #fed7aa;
+  color: #ffffff;
+  box-shadow: 0 4px 14px #e24a3455;
+}
 .hud-dock-ai {
   padding: .38rem .72rem;
   border-radius: 99px;
@@ -3874,6 +4038,7 @@
   .bento-theater, .bento-side-col { grid-column: 1 / -1; }
   .bento-side-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-clip-card { grid-column: span 6; }
+  .journey-arc-head { grid-template-columns: 1fr; }
   .journey-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .concave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -3892,11 +4057,14 @@
   .orbit-tile { font-size: .61rem; padding: .28rem .52rem .28rem .28rem; gap: .32rem; }
   .orbit-logo { width: 1.24rem; height: 1.24rem; }
   .orbit-logo svg { width: .84rem; height: .84rem; }
-  .journey-analog-hud { width: 100%; justify-content: flex-start; }
-  .journey-svg { height: 4.3rem; }
+  .journey-analog-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-odometer-copy { grid-column: 1 / -1; order: -1; }
+  .journey-telemetry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .journey-svg { height: 4.5rem; }
+  .role-impact-grid, .kpi-strip { grid-template-columns: 1fr; }
   .bento-theater-stage--clean.is-portrait-fit .bento-theater-video { max-height: 16rem; }
   .hud-dock { bottom: .65rem; padding: .24rem .34rem; gap: .12rem; }
-  .hud-dock-item[data-hide-sm] { display: none; }
+  .hud-dock-item[data-hide-sm], .hud-dock-meter { display: none; }
   .hud-dock-item, .hud-dock-cmd { padding: .36rem .46rem; font-size: .63rem; }
   .hud-dock-cmd kbd { display: none; }
 }
@@ -4275,6 +4443,243 @@ body::before {
   .journey-path { stroke-dashoffset: 0 !important; transition: none !important; }
   .tilt-glare::after { display: none; }
   .hero-arch-watermark, .portrait-stage, .bento-theater { transform: none !important; }
+  .profile-live-dot { animation: none !important; }
+}
+
+/* Upgraded Profile Experience Bento, Prior KPI Timeline, Education Icon List & Multi-Color Capabilities */
+.profile-card--experience {
+  background:
+    radial-gradient(ellipse at 94% 6%, #2244d612 0, transparent 48%),
+    radial-gradient(ellipse at 8% 95%, #0d948810 0, transparent 45%),
+    #ffffffeb;
+  border-top: 4px solid #2244d6;
+}
+.profile-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  padding: .24rem .62rem;
+  border-radius: 99px;
+  background: #edf4ff;
+  border: 1px solid #bfd2fb;
+  color: #1e40af;
+  font: 700 .64rem/1.1 var(--type-mono);
+  letter-spacing: .06em;
+}
+.profile-live-dot {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 #10b98166;
+  animation: live-beacon 1.9s ease-out infinite;
+}
+@keyframes live-beacon {
+  0% { box-shadow: 0 0 0 0 #10b98170; }
+  75% { box-shadow: 0 0 0 7px #10b98100; }
+  100% { box-shadow: 0 0 0 0 #10b98100; }
+}
+.role-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .72rem;
+  margin-top: 1rem;
+}
+.role-impact-tile {
+  padding: .78rem .85rem;
+  border-radius: .74rem;
+  background: #f8faff;
+  border: 1px solid #dbe4f8;
+  border-left: 3.5px solid var(--tile-accent, #2244d6);
+  display: grid;
+  gap: .24rem;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.role-impact-tile:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 10px 24px #18234812;
+}
+.role-impact-kicker {
+  color: var(--tile-accent, #2244d6);
+  font: 700 .59rem/1.1 var(--type-mono);
+  letter-spacing: .06em;
+}
+.role-impact-tile strong {
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.25;
+}
+.role-impact-tile p {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.44;
+  margin: 0;
+}
+.profile-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+.profile-cta-primary {
+  background: linear-gradient(125deg, #172352, #2244d6) !important;
+  color: #ffffff !important;
+  border-color: #2244d6 !important;
+}
+.profile-cta-primary:hover {
+  background: linear-gradient(125deg, #e24a34, #f97316) !important;
+  border-color: #e24a34 !important;
+}
+
+.profile-card--prior {
+  border-top: 4px solid #0d9488;
+  background:
+    radial-gradient(ellipse at 92% 10%, #14b8a614 0, transparent 48%),
+    #fffffff0;
+}
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+  margin: .8rem 0;
+}
+.kpi-pill {
+  padding: .52rem .58rem;
+  border-radius: .65rem;
+  border: 1px solid #d7e2f8;
+  background: #f5f9ff;
+  display: grid;
+  gap: .1rem;
+}
+.kpi-pill strong { font: 800 1.05rem/1 var(--type-mono); color: #172352; }
+.kpi-pill span { font-size: .69rem; line-height: 1.2; color: #475569; font-weight: 600; }
+.kpi-pill--teal { background: #ecfdf5; border-color: #a7f3d0; }
+.kpi-pill--teal strong { color: #047857; }
+.kpi-pill--blue { background: #eff6ff; border-color: #bfdbfe; }
+.kpi-pill--blue strong { color: #1d4ed8; }
+.kpi-pill--coral { background: #fff7ed; border-color: #fed7aa; }
+.kpi-pill--coral strong { color: #c2410c; }
+
+.timeline-role-list {
+  display: grid;
+  gap: .68rem;
+  padding-inline-start: .85rem;
+  border-left: 2px solid #cbd7f2;
+}
+.timeline-role-card {
+  position: relative;
+  padding: .68rem .82rem;
+  border-radius: .68rem;
+  background: #f8faff;
+  border: 1px solid #dce4f5;
+}
+.timeline-role-card::before {
+  content: '';
+  position: absolute;
+  left: -1.16rem;
+  top: .92rem;
+  width: .52rem;
+  height: .52rem;
+  border-radius: 50%;
+  background: #0d9488;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #0d948844;
+}
+.timeline-role-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .2rem .5rem;
+  margin-bottom: .25rem;
+}
+.timeline-role-head strong { color: var(--text); font-size: .88rem; }
+.timeline-role-dates { color: #0d9488; font: 700 .62rem/1.3 var(--type-mono); }
+.timeline-role-card p { color: var(--muted); font-size: .82rem; line-height: 1.45; margin: 0; }
+
+.profile-card--edu {
+  border-top: 4px solid #7c3aed;
+  background:
+    radial-gradient(ellipse at 92% 10%, #7c3aed12 0, transparent 48%),
+    #fffffff0;
+}
+.edu-list-cards { display: grid; gap: .62rem; margin-top: .78rem; }
+.edu-item-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .7rem;
+  padding: .66rem .78rem;
+  border-radius: .7rem;
+  background: #f8faff;
+  border: 1px solid #dce4f5;
+}
+.edu-item-icon {
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: .56rem;
+  background: #ffffff;
+  border: 1px solid #d5dff4;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 12px #1723520e;
+}
+.edu-item-icon svg { width: 1.15rem; height: 1.15rem; display: block; }
+.edu-item-card strong { display: block; color: var(--text); font-size: .86rem; }
+.edu-item-card p { color: var(--muted); font-size: .81rem; line-height: 1.44; margin: .18rem 0 0; }
+
+/* Tools & Technical Capabilities Showcase Upgrade */
+.profile-skills-title { display: grid; gap: .2rem; }
+.profile-pillar-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--pillar-accent, #2244d6) 13%, transparent) 0%, transparent 55%),
+    #ffffff;
+  border: 1px solid #d3def6;
+  border-top: 4px solid var(--pillar-accent, #2244d6);
+  box-shadow: 0 14px 32px #1823480d;
+}
+.profile-pillar-card:hover {
+  border-color: color-mix(in srgb, var(--pillar-accent, #2244d6) 55%, #ffffff);
+  box-shadow: 0 22px 44px #18234818;
+}
+.pillar-head-bar { justify-content: space-between; }
+.pillar-head-left { display: flex; align-items: center; gap: .58rem; min-width: 0; }
+.pillar-count-badge {
+  flex: none;
+  padding: .2rem .5rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--pillar-accent, #2244d6) 11%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--pillar-accent, #2244d6) 28%, transparent);
+  color: var(--pillar-accent, #2244d6);
+  font: 700 .59rem/1 var(--type-mono);
+  white-space: nowrap;
+}
+.profile-skill-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
+  padding: .28rem .6rem;
+  border: 1px solid #d2dcf5;
+  border-radius: 99px;
+  background: #f8faff;
+  color: #172352;
+  font: 600 .73rem/1.3 var(--type-mono);
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.profile-skill-tags li:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  border-color: var(--tag-dot, #2244d6);
+}
+.skill-tag-dot {
+  width: .44rem;
+  height: .44rem;
+  border-radius: 50%;
+  background: var(--tag-dot, #2244d6);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tag-dot, #2244d6) 22%, transparent);
+  flex: none;
 }
 
 /* Kutty Companion Avatar & Hollywood Cinema Landing Stage:
@@ -6328,6 +6733,18 @@ function renderStudioPortfolio(projects) {
       shape('path', { d: 'M12 3l6.5 9.5-3.2 4.8H8.7L5.5 12.5 12 3Z', fill: '#EC4899' });
       shape('circle', { cx: '12', cy: '11.2', r: '1.5', fill: '#FFFFFF' });
       shape('rect', { x: '8.2', y: '18', width: '7.6', height: '2.8', rx: '1', fill: '#FACC15' });
+    } else if (kind === 'edu') {
+      shape('polygon', { points: '12,4 22,9.5 12,15 2,9.5', fill: '#2244d6' });
+      shape('path', { d: 'M6 12v4.8c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2V12l-6 3.2L6 12Z', fill: '#6366f1' });
+      shape('line', { x1: '20.5', y1: '10', x2: '20.5', y2: '17', stroke: '#f59e0b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+    } else if (kind === 'lang') {
+      shape('circle', { cx: '12', cy: '12', r: '9', fill: 'none', stroke: '#0d9488', 'stroke-width': '1.8' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '4.2', ry: '9', fill: 'none', stroke: '#14b8a6', 'stroke-width': '1.5' });
+      shape('line', { x1: '3.5', y1: '12', x2: '20.5', y2: '12', stroke: '#0d9488', 'stroke-width': '1.5' });
+    } else if (kind === 'study') {
+      shape('rect', { x: '3', y: '4.5', width: '18', height: '13', rx: '2.5', fill: 'none', stroke: '#7c3aed', 'stroke-width': '1.8' });
+      shape('path', { d: 'M8.5 9.5L6.5 11.2 8.5 13M15.5 9.5l2 1.7-2 1.8M13 8.5l-2 5.2', fill: 'none', stroke: '#e24a34', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      shape('line', { x1: '7', y1: '20', x2: '17', y2: '20', stroke: '#7c3aed', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
     } else {
       shape('path', { d: 'M12 2.5l2.1 5.1 5.1 2.1-5.1 2.1L12 17l-2.1-5.2L4.8 9.7l5.1-2.1L12 2.5Z', fill: '#A855F7' });
       shape('path', { d: 'M18.4 14.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.3Z', fill: '#38BDF8' });
@@ -6834,9 +7251,52 @@ function renderStudioPortfolio(projects) {
   return opening;
 
   function renderProfileSection(allProjects) {
+    const skillTagColors = {
+      Python: '#3776AB',
+      JavaScript: '#EAB308',
+      TypeScript: '#3178C6',
+      Kotlin: '#7F52FF',
+      SQL: '#0EA5E9',
+      'HTML5 & CSS3': '#E34F26',
+      React: '#06B6D4',
+      'Next.js': '#0F172A',
+      Bootstrap: '#7952B3',
+      Flask: '#1E293B',
+      FastAPI: '#05998B',
+      'Kotlin Multiplatform': '#7C3AED',
+      'Jetpack Compose': '#4285F4',
+      Room: '#10B981',
+      SQLite: '#0284C7',
+      PostgreSQL: '#336791',
+      CustomTkinter: '#2244D6',
+      'Zoho CRM configuration': '#E42527',
+      'Workflows & dashboards': '#16A34A',
+      'Deluge scripting': '#F59E0B',
+      'REST / API integrations': '#2563EB',
+      'IndiaMART listings & APIs': '#E11D48',
+      'Google Apps Script & Sheets': '#22C55E',
+      'ERP GRN & dispatch ops': '#0D9488',
+      'MS Excel & MS Word': '#1D4ED8',
+      'ChatGPT, Gemini & Claude': '#8B5CF6',
+      'Codex & Antigravity workflows': '#06B6D4',
+      'Tamil, Thanglish & English prompts': '#F97316',
+      'Reminder intent review': '#EC4899',
+      'Document Q&A & evidence check': '#10B981',
+      'Product research & catalog QA': '#3B82F6',
+      CorelDRAW: '#16A34A',
+      'Adobe Photoshop': '#0284C7',
+      'Adobe Illustrator': '#EA580C',
+      'Canva & Filmora Video Editing': '#06B6D4',
+      'Digital marketing campaigns': '#E24A34',
+      'Desktop Publishing (DTP)': '#9333EA',
+      'Catalogues, brochures & books': '#D97706',
+      'Logos, stickers, envelopes & cards': '#DB2777'
+    };
+
     const pillars = [
       {
         id: 'software',
+        num: '01',
         title: 'Software & Web Development',
         kicker: 'Web · Backend · Android · Desktop',
         accent: '#2244d6',
@@ -6845,6 +7305,7 @@ function renderStudioPortfolio(projects) {
       },
       {
         id: 'crm',
+        num: '02',
         title: 'CRM, ERP & Office Automation',
         kicker: 'Sales · Procurement · Inventory · Office',
         accent: '#0b756c',
@@ -6853,6 +7314,7 @@ function renderStudioPortfolio(projects) {
       },
       {
         id: 'ai',
+        num: '03',
         title: 'Generative AI & Search',
         kicker: 'Assistants · Review Workflows · Content',
         accent: '#6d3fe8',
@@ -6861,6 +7323,7 @@ function renderStudioPortfolio(projects) {
       },
       {
         id: 'design',
+        num: '04',
         title: 'Graphic Design, Video & Print (DTP)',
         kicker: 'CorelDRAW · Photoshop · Illustrator · Canva · Filmora',
         accent: '#b83c1c',
@@ -6876,14 +7339,26 @@ function renderStudioPortfolio(projects) {
         attrs: { 'data-pillar': pillar.id },
         children: [
           panel('pillar-head-bar', [
-            element('span', { className: 'pillar-icon-coin', children: [svgBadge(pillar.id)] }),
-            element('p', { className: 'profile-pillar-kicker', text: pillar.kicker })
+            panel('pillar-head-left', [
+              element('span', { className: 'pillar-icon-coin', children: [svgBadge(pillar.id)] }),
+              element('p', { className: 'profile-pillar-kicker', text: pillar.kicker })
+            ]),
+            element('span', { className: 'pillar-count-badge', text: `${pillar.num} · ${pillar.items.length} TOOLS` })
           ]),
           heading(3, pillar.title),
           element('p', { className: 'profile-pillar-summary', text: pillar.summary }),
           element('ul', {
             className: 'profile-skill-tags',
-            children: pillar.items.map(skill => element('li', { text: skill }))
+            children: pillar.items.map(skill => {
+              const li = element('li', {
+                children: [
+                  element('i', { className: 'skill-tag-dot', attrs: { 'aria-hidden': 'true' } }),
+                  line(skill)
+                ]
+              });
+              li.style.setProperty('--tag-dot', skillTagColors[skill] || pillar.accent);
+              return li;
+            })
           })
         ]
       });
@@ -6891,7 +7366,8 @@ function renderStudioPortfolio(projects) {
       return card;
     });
 
-    const filterOptions = [['all', 'All 4 pillars'], ...pillars.map(p => [p.id, p.title])];
+    const totalSkills = pillars.reduce((sum, p) => sum + p.items.length, 0);
+    const filterOptions = [['all', `All 4 pillars (${totalSkills})`], ...pillars.map(p => [p.id, `${p.title} (${p.items.length})`])];
     const filterButtons = filterOptions.map(([id, label]) => {
       const btn = element('button', {
         className: 'profile-tab',
@@ -6911,11 +7387,11 @@ function renderStudioPortfolio(projects) {
     });
     const filterControls = filterButtons;
 
-    const currentHighlights = [
-      'Developed an official public website featuring an interactive product catalogue, dedicated product pages, and a quote-request flow.',
-      'Built a custom internal CRM for office staff managing lead pipelines, supplier pricing, and quotations, plus an Android callback & CRM sync companion.',
-      'Configured Zoho CRM workflows & dashboards, authored Deluge scripts and REST API bridges, and managed IndiaMART product catalogues & APIs.',
-      'Led Generative AI and Desktop Publishing (DTP) teams — producing AI specs, product videos (Canva & Filmora), brochures, brochure books, stickers, envelopes, banners, boards, visiting cards, and export communications.'
+    const currentHighlightCards = [
+      ['01 · PUBLIC WEB', 'Official Showcase Website', 'Interactive product catalogue, dedicated product pages, and a quote-request flow built for buyers.', '#2244d6'],
+      ['02 · CRM & MOBILE', 'Internal CRM + Android App', 'Custom CRM for office staff managing lead pipelines, supplier pricing & quotations with an Android callback sync companion.', '#0d9488'],
+      ['03 · ZOHO & APIS', 'Deluge & IndiaMART Bridges', 'Configured Zoho CRM workflows & dashboards, authored Deluge scripts and REST API bridges, and managed IndiaMART catalogues.', '#e24a34'],
+      ['04 · GEN AI & DTP', 'AI Specs, Video & Print Lead', 'Led Generative AI & DTP teams — AI specs, product videos (Canva & Filmora), brochures, books, stickers, banners & export comms.', '#7c3aed']
     ];
 
     const earlierHighlights = [
@@ -6950,10 +7426,10 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const journeyMilestones = [
-      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', '2018 · CLASSIC BBA', 2018, 0.06],
-      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', '2021 · TURBO ERP', 2021, 0.36],
-      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', '2023 · PRINT GT', 2023, 0.67],
-      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', '2026 · AI HYPER', 2026, 0.94]
+      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', '2018 · CLASSIC BBA', 2018, 0.06, '#38bdf8', 'GEAR 01 // FOUNDATION'],
+      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', '2021 · TURBO ERP', 2021, 0.36, '#14b8a6', 'GEAR 02 // 99% ERP'],
+      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', '2023 · PRINT GT', 2023, 0.67, '#f59e0b', 'GEAR 03 // DESIGN + GRN'],
+      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', '2026 · AI HYPER', 2026, 0.94, '#e24a34', 'GEAR 04 // FULL-STACK + AI']
     ];
 
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -6973,7 +7449,17 @@ function renderStudioPortfolio(projects) {
     const beamGrad = mkSvg('linearGradient', { id: 'journeyHeadlightGrad', x1: '0%', x2: '100%' });
     beamGrad.append(mkSvg('stop', { offset: '0%', 'stop-color': '#fef08a', 'stop-opacity': '0.78' }));
     beamGrad.append(mkSvg('stop', { offset: '100%', 'stop-color': '#fef08a', 'stop-opacity': '0' }));
-    defs.append(grad, beamGrad);
+    const flameGrad = mkSvg('linearGradient', { id: 'journeyFlameGrad', x1: '0%', x2: '100%' });
+    flameGrad.append(
+      mkSvg('stop', { offset: '0%', 'stop-color': '#38bdf8', 'stop-opacity': '0' }),
+      mkSvg('stop', { offset: '48%', 'stop-color': '#f97316', 'stop-opacity': '0.92' }),
+      mkSvg('stop', { offset: '100%', 'stop-color': '#fef08a', 'stop-opacity': '1' })
+    );
+    const rpmGrad = mkSvg('linearGradient', { id: 'journeyRpmGrad', x1: '0%', x2: '100%' });
+    for (const [offset, color] of [['0%', '#38bdf8'], ['55%', '#a855f7'], ['82%', '#f97316'], ['100%', '#ef4444']]) {
+      rpmGrad.append(mkSvg('stop', { offset, 'stop-color': color }));
+    }
+    defs.append(grad, beamGrad, flameGrad, rpmGrad);
 
     const skylineGroup = mkSvg('g', { class: 'journey-skyline' });
     skylineGroup.append(
@@ -6992,16 +7478,21 @@ function renderStudioPortfolio(projects) {
     const stopsLayer = mkSvg('g', { class: 'journey-stops-layer' });
 
     const carGroup = mkSvg('g', { class: 'journey-car', transform: 'translate(60, 80)' });
+    const exhaustFlame = mkSvg('g', { class: 'journey-car-flame' });
+    exhaustFlame.append(
+      mkSvg('path', { d: 'M-26,-2 Q-48,-7 -66,-1 Q-47,4 -26,1 Z', fill: 'url(#journeyFlameGrad)' }),
+      mkSvg('line', { x1: '-56', y1: '-4', x2: '-30', y2: '-4', stroke: '#38bdf8', 'stroke-width': '1.7', 'stroke-linecap': 'round' }),
+      mkSvg('line', { x1: '-50', y1: '3', x2: '-29', y2: '3', stroke: '#f97316', 'stroke-width': '1.5', 'stroke-linecap': 'round' })
+    );
     carGroup.append(
-      mkSvg('line', { x1: '-48', y1: '-3', x2: '-29', y2: '-3', stroke: '#38bdf8', 'stroke-width': '1.8', 'stroke-linecap': 'round', opacity: '0.85' }),
-      mkSvg('line', { x1: '-42', y1: '2', x2: '-28', y2: '2', stroke: '#f97316', 'stroke-width': '1.6', 'stroke-linecap': 'round', opacity: '0.8' }),
-      mkSvg('polygon', { points: '24,-3 78,-19 78,12 24,2', fill: 'url(#journeyHeadlightGrad)' }),
-      mkSvg('rect', { x: '-26', y: '-6', width: '50', height: '13', rx: '4.5', fill: '#1e3a8a', stroke: '#93c5fd', 'stroke-width': '1' }),
+      exhaustFlame,
+      mkSvg('polygon', { points: '24,-3 86,-22 86,14 24,2', fill: 'url(#journeyHeadlightGrad)' }),
+      mkSvg('rect', { x: '-27', y: '-6', width: '52', height: '13', rx: '4.5', fill: '#1e3a8a', stroke: '#93c5fd', 'stroke-width': '1' }),
       mkSvg('path', { d: 'M-15,-6 L-6,-14 L9,-14 L18,-6 Z', fill: '#3b82f6' }),
       mkSvg('path', { d: 'M-12,-6.5 L-5,-12.5 L7.5,-12.5 L14.5,-6.5 Z', fill: '#dbeafe', opacity: '0.88' }),
-      mkSvg('rect', { x: '-24', y: '-2', width: '46', height: '2.5', rx: '1.2', fill: '#f97316' }),
-      mkSvg('circle', { cx: '23', cy: '-1.5', r: '2.3', fill: '#fef08a' }),
-      mkSvg('circle', { cx: '-25', cy: '-1', r: '2', fill: '#ef4444' })
+      mkSvg('rect', { x: '-25', y: '-2', width: '48', height: '2.5', rx: '1.2', fill: '#f97316' }),
+      mkSvg('circle', { cx: '24', cy: '-1.5', r: '2.4', fill: '#fef08a' }),
+      mkSvg('circle', { cx: '-26', cy: '-1', r: '2.2', fill: '#ef4444' })
     );
     for (const wx of [-14, 14]) {
       const wheel = mkSvg('g', { transform: `translate(${wx}, 7)` });
@@ -7019,54 +7510,141 @@ function renderStudioPortfolio(projects) {
 
     arcSvg.append(defs, skylineGroup, roadShadow, roadBase, roadDash, arcPath, stopsLayer, carGroup);
 
-    const dialSvg = mkSvg('svg', { class: 'journey-dial-svg', viewBox: '0 0 120 120', 'aria-hidden': 'true' });
-    dialSvg.append(
-      mkSvg('circle', { cx: '60', cy: '60', r: '54', fill: '#0e1636', stroke: '#93c5fd44', 'stroke-width': '2' }),
-      mkSvg('path', { d: 'M 22 86 A 44 44 0 1 1 98 86', fill: 'none', stroke: '#1e295b', 'stroke-width': '6', 'stroke-linecap': 'round' }),
-      mkSvg('path', { class: 'journey-dial-arc', d: 'M 22 86 A 44 44 0 1 1 98 86', fill: 'none', stroke: 'url(#journeyGrad)', 'stroke-width': '6', 'stroke-linecap': 'round' })
-    );
-    for (let deg = -120; deg <= 120; deg += 30) {
-      const rad = (deg - 90) * Math.PI / 180;
-      const x1 = 60 + Math.cos(rad) * 38;
-      const y1 = 60 + Math.sin(rad) * 38;
-      const x2 = 60 + Math.cos(rad) * 47;
-      const y2 = 60 + Math.sin(rad) * 47;
-      dialSvg.append(mkSvg('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: deg % 60 === 0 ? '#ffffff' : '#94a3b888', 'stroke-width': deg % 60 === 0 ? '2' : '1.2', 'stroke-linecap': 'round' }));
-    }
-    const dialLabels = [[-112, "'18"], [-42, "'21"], [42, "'23"], [112, "'26"]];
-    for (const [deg, lbl] of dialLabels) {
-      const rad = (deg - 90) * Math.PI / 180;
-      const tx = 60 + Math.cos(rad) * 29;
-      const ty = 60 + Math.sin(rad) * 29 + 3;
-      const txt = mkSvg('text', { x: tx.toFixed(1), y: ty.toFixed(1), 'text-anchor': 'middle', fill: '#cbd5f5', 'font-size': '8.5', 'font-weight': '700', 'font-family': 'monospace' });
-      txt.textContent = lbl;
-      dialSvg.append(txt);
-    }
-    const dialNeedle = mkSvg('g', { class: 'journey-dial-needle', transform: 'rotate(-110 60 60)' });
-    dialNeedle.append(
-      mkSvg('polygon', { points: '57.5,64 62.5,64 60,21', fill: '#e24a34' }),
-      mkSvg('circle', { cx: '60', cy: '60', r: '5.5', fill: '#ffffff', stroke: '#172352', 'stroke-width': '2' })
-    );
-    dialSvg.append(dialNeedle);
+    const buildGaugeDial = ({ kind, unit, maxLabel, redlineFrom }) => {
+      const svg = mkSvg('svg', { class: `journey-dial-svg journey-dial-svg--${kind}`, viewBox: '0 0 120 120', 'aria-hidden': 'true' });
+      svg.append(
+        mkSvg('circle', { cx: '60', cy: '60', r: '56', fill: '#0b1332', stroke: '#3b57b8', 'stroke-width': '1.8' }),
+        mkSvg('circle', { cx: '60', cy: '60', r: '50', fill: '#080e26', stroke: '#93c5fd29', 'stroke-width': '1' }),
+        mkSvg('path', { d: 'M 22 88 A 45 45 0 1 1 98 88', fill: 'none', stroke: '#1b2654', 'stroke-width': '6', 'stroke-linecap': 'round' })
+      );
+      if (redlineFrom !== undefined) {
+        svg.append(mkSvg('path', { d: 'M 94 28 A 45 45 0 0 1 98 88', fill: 'none', stroke: '#ef444455', 'stroke-width': '7', 'stroke-linecap': 'round' }));
+      }
+      svg.append(mkSvg('path', {
+        class: kind === 'speed' ? 'journey-dial-arc journey-speed-arc' : 'journey-rpm-arc',
+        d: 'M 22 88 A 45 45 0 1 1 98 88',
+        fill: 'none',
+        stroke: kind === 'speed' ? 'url(#journeyGrad)' : 'url(#journeyRpmGrad)',
+        'stroke-width': '6',
+        'stroke-linecap': 'round'
+      }));
+      const steps = kind === 'speed' ? 12 : 9;
+      for (let i = 0; i <= steps * 2; i++) {
+        const frac = i / (steps * 2);
+        const deg = -132 + frac * 264;
+        const rad = (deg - 90) * Math.PI / 180;
+        const major = i % 2 === 0;
+        const rIn = major ? 37 : 41;
+        const rOut = 47;
+        const isRed = redlineFrom !== undefined && frac >= redlineFrom;
+        svg.append(mkSvg('line', {
+          x1: (60 + Math.cos(rad) * rIn).toFixed(1),
+          y1: (60 + Math.sin(rad) * rIn).toFixed(1),
+          x2: (60 + Math.cos(rad) * rOut).toFixed(1),
+          y2: (60 + Math.sin(rad) * rOut).toFixed(1),
+          stroke: isRed ? '#ef4444' : (major ? '#f8fafc' : '#64748b'),
+          'stroke-width': major ? '1.8' : '1',
+          'stroke-linecap': 'round'
+        }));
+      }
+      const numTicks = kind === 'speed'
+        ? [[0, '0'], [0.333, '80'], [0.667, '160'], [1, '240']]
+        : [[0, '0'], [0.333, '3'], [0.667, '6'], [1, '9']];
+      for (const [frac, txtLabel] of numTicks) {
+        const deg = -132 + frac * 264;
+        const rad = (deg - 90) * Math.PI / 180;
+        const nTxt = mkSvg('text', {
+          x: (60 + Math.cos(rad) * 28).toFixed(1),
+          y: (60 + Math.sin(rad) * 28 + 3).toFixed(1),
+          'text-anchor': 'middle',
+          fill: frac > 0.78 && kind === 'rpm' ? '#fca5a5' : '#cbd5f5',
+          'font-size': '7.5',
+          'font-weight': '700',
+          'font-family': 'monospace'
+        });
+        nTxt.textContent = txtLabel;
+        svg.append(nTxt);
+      }
+      const capText = mkSvg('text', {
+        x: '60',
+        y: '95',
+        'text-anchor': 'middle',
+        fill: '#9cebe0',
+        'font-size': '7',
+        'font-weight': '700',
+        'font-family': 'monospace',
+        'letter-spacing': '0.8'
+      });
+      capText.textContent = maxLabel || unit;
+      svg.append(capText);
+
+      const needle = mkSvg('g', {
+        class: kind === 'speed' ? 'journey-dial-needle journey-speed-needle' : 'journey-dial-needle journey-rpm-needle',
+        transform: 'rotate(-132 60 60)'
+      });
+      needle.append(
+        mkSvg('polygon', { points: '57.6,66 62.4,66 60,18', fill: kind === 'speed' ? '#38bdf8' : '#e24a34' }),
+        mkSvg('circle', { cx: '60', cy: '60', r: '6', fill: '#ffffff', stroke: '#172352', 'stroke-width': '2.2' }),
+        mkSvg('circle', { cx: '60', cy: '60', r: '2.2', fill: '#0b1332' })
+      );
+      svg.append(needle);
+      return svg;
+    };
+
+    const speedDialSvg = buildGaugeDial({ kind: 'speed', unit: 'KM/H', maxLabel: 'KM/H' });
+    const rpmDialSvg = buildGaugeDial({ kind: 'rpm', unit: 'RPM', maxLabel: 'x1000 RPM', redlineFrom: 0.77 });
 
     const driveBtn = element('button', {
       className: 'journey-drive-btn',
       text: '▶ Drive Road',
       attrs: { type: 'button', 'data-journey-drive': '', 'aria-pressed': 'false' }
     });
+    const revBtn = element('button', {
+      className: 'journey-rev-btn',
+      text: '⚡ Rev Meter',
+      attrs: { type: 'button', 'data-journey-rev': '' }
+    });
+    const boostFill = element('span', { className: 'journey-boost-fill', attrs: { 'data-journey-boost-bar': '' } });
+    const boostTrack = panel('journey-boost-track', [boostFill]);
+
     const analogHud = panel('journey-analog-hud', [
-      panel('journey-dial-box', [dialSvg]),
+      panel('journey-gauge-pod', [
+        panel('journey-dial-box', [speedDialSvg]),
+        element('span', { className: 'journey-gauge-label', text: 'ANALOG SPEEDO' })
+      ]),
       panel('journey-odometer-copy', [
-        element('span', { className: 'journey-odo-kicker', text: 'GT CHRONO // ODOMETER' }),
-        element('strong', { className: 'journey-odo-year', text: '2018', attrs: { 'data-journey-year': '' } }),
-        element('span', { className: 'journey-odo-mode', text: '2018 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } }),
-        panel('journey-telemetry-row', [
-          element('span', { text: 'GEAR' }),
-          element('strong', { text: 'G1', attrs: { 'data-journey-gear': '' } }),
-          element('span', { text: 'SPEED' }),
-          element('strong', { text: '32 KM/H', attrs: { 'data-journey-speed': '' } })
+        panel('journey-odo-top', [
+          element('span', { className: 'journey-odo-kicker', text: 'ANALOG TELEMETRY // SCROLL ACCEL' }),
+          element('span', { className: 'journey-turbo-led', text: 'TURBO IDLE', attrs: { 'data-journey-turbo': '' } })
         ]),
-        driveBtn
+        panel('journey-era-row', [
+          element('strong', { className: 'journey-odo-year', text: '2018', attrs: { 'data-journey-year': '' } }),
+          element('span', { className: 'journey-odo-mode', text: '2018 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } })
+        ]),
+        panel('journey-telemetry-grid', [
+          panel('journey-stat-cell', [
+            element('span', { text: 'SPEED' }),
+            element('strong', { text: '32 KM/H', attrs: { 'data-journey-speed': '' } })
+          ]),
+          panel('journey-stat-cell', [
+            element('span', { text: 'TACHOMETER' }),
+            element('strong', { text: '1,200 RPM', attrs: { 'data-journey-rpm': '' } })
+          ]),
+          panel('journey-stat-cell', [
+            element('span', { text: 'GEAR' }),
+            element('strong', { text: 'G1', attrs: { 'data-journey-gear': '' } })
+          ])
+        ]),
+        panel('journey-boost-row', [
+          element('span', { className: 'journey-boost-label', text: 'SCROLL ACCEL' }),
+          boostTrack,
+          element('strong', { className: 'journey-boost-pct', text: '0%', attrs: { 'data-journey-boost-pct': '' } })
+        ]),
+        panel('journey-hud-actions', [driveBtn, revBtn])
+      ]),
+      panel('journey-gauge-pod', [
+        panel('journey-dial-box', [rpmDialSvg]),
+        element('span', { className: 'journey-gauge-label', text: 'ANALOG RPM' })
       ])
     ]);
 
@@ -7074,35 +7652,41 @@ function renderStudioPortfolio(projects) {
       className: 'journey-arc-block',
       children: [
         panel('journey-arc-head', [
-          element('div', { children: [
+          element('div', { className: 'journey-arc-title-wrap', children: [
+            element('span', { className: 'profile-badge', text: '2018 – PRESENT · VERIFIED MILESTONES' }),
             heading(3, 'A journey through time'),
-            element('span', { className: 'profile-badge', text: '2018 – PRESENT · VERIFIED MILESTONES' })
+            element('p', { className: 'journey-sub-hint', text: 'Scroll faster anywhere on the page to accelerate the analog gauges & turbo coupe, or pick a milestone gear.' })
           ] }),
           analogHud
         ]),
         panel('journey-svg-wrap', [
           arcSvg,
-          panel('journey-milestones', journeyMilestones.map(([year, title, summary, tag, yNum, stopT], idx) => element('article', {
-            className: `journey-card tilt-glare${idx === 0 ? ' is-active-stop' : ''}`,
-            attrs: {
-              'data-reveal': '',
-              'data-journey-idx': String(idx),
-              'data-journey-t': String(stopT),
-              'data-journey-y': String(yNum),
-              'data-journey-tag': tag,
-              tabindex: '0',
-              role: 'button',
-              'aria-label': `Drive timeline car to ${year}: ${title}`
-            },
-            children: [
-              panel('journey-card-top', [
-                element('span', { className: 'journey-year', text: year }),
-                element('span', { className: 'journey-card-num', text: `0${idx + 1}` })
-              ]),
-              heading(4, title),
-              element('p', { text: summary })
-            ]
-          })))
+          panel('journey-milestones', journeyMilestones.map(([year, title, summary, tag, yNum, stopT, stopColor, gearLabel], idx) => {
+            const jCard = element('article', {
+              className: `journey-card tilt-glare${idx === 0 ? ' is-active-stop' : ''}`,
+              attrs: {
+                'data-reveal': '',
+                'data-journey-idx': String(idx),
+                'data-journey-t': String(stopT),
+                'data-journey-y': String(yNum),
+                'data-journey-tag': tag,
+                tabindex: '0',
+                role: 'button',
+                'aria-label': `Drive timeline car to ${year}: ${title}`
+              },
+              children: [
+                panel('journey-card-top', [
+                  element('span', { className: 'journey-year', text: year }),
+                  element('span', { className: 'journey-card-num', text: `0${idx + 1}` })
+                ]),
+                element('span', { className: 'journey-card-gear', text: gearLabel }),
+                heading(4, title),
+                element('p', { text: summary })
+              ]
+            });
+            jCard.style.setProperty('--stop-accent', stopColor);
+            return jCard;
+          }))
         ])
       ]
     });
@@ -7183,57 +7767,95 @@ function renderStudioPortfolio(projects) {
         journeyBlock,
         panel('profile-overview-grid', [
           element('article', {
-            className: 'profile-card profile-card--experience',
+            className: 'profile-card profile-card--experience tilt-glare',
             children: [
               panel('profile-card-meta', [
-                line('CURRENT ROLE · FEB 2024 – PRESENT', 'profile-badge'),
+                panel('profile-active-pill', [
+                  element('i', { className: 'profile-live-dot', attrs: { 'aria-hidden': 'true' } }),
+                  line('CURRENT ROLE · FEB 2024 – PRESENT')
+                ]),
                 line('Instrumentation industry · Coimbatore, Tamil Nadu', 'profile-location')
               ]),
               heading(3, 'Graphic Designer & Digital Marketing Executive'),
               element('p', { className: 'profile-role-sub', text: 'Leading Generative AI & Desktop Publishing (DTP) teams alongside full-stack software development & CRM automation.' }),
-              element('ul', {
-                className: 'profile-bullets',
-                children: currentHighlights.map(item => element('li', { text: item }))
-              }),
-              link('Explore the CRM demo ↗', projectPath('revoch-crm'), 'portrait-directory')
+              panel('role-impact-grid', currentHighlightCards.map(([kicker, label, desc, tileColor]) => {
+                const tile = element('div', {
+                  className: 'role-impact-tile',
+                  children: [
+                    element('span', { className: 'role-impact-kicker', text: kicker }),
+                    element('strong', { text: label }),
+                    element('p', { text: desc })
+                  ]
+                });
+                tile.style.setProperty('--tile-accent', tileColor);
+                return tile;
+              })),
+              panel('profile-card-actions', [
+                link('Explore the CRM demo ↗', projectPath('revoch-crm'), 'portrait-directory profile-cta-primary'),
+                link(`Browse all ${allProjects.length} apps →`, '#projects', 'portrait-directory')
+              ])
             ]
           }),
           panel('profile-side-stack', [
             element('article', {
-              className: 'profile-card',
+              className: 'profile-card profile-card--prior tilt-glare',
               children: [
                 element('p', { className: 'profile-badge', text: 'VERIFIED PRIOR EXPERIENCE · 2021 – 2024' }),
                 heading(3, 'Graphic Design, GRN & ERP Operations'),
-                element('dl', {
-                  className: 'profile-facts',
-                  children: earlierHighlights.map(([role, dates, desc]) => element('div', {
-                    children: [
-                      element('dt', { text: `${role} (${dates})` }),
-                      element('dd', { text: desc })
-                    ]
-                  }))
-                })
+                panel('kpi-strip', [
+                  panel('kpi-pill kpi-pill--teal', [element('strong', { text: '99%' }), line('GRN & Stock Accuracy')]),
+                  panel('kpi-pill kpi-pill--blue', [element('strong', { text: '+30%' }), line('Bill Speed Gain')]),
+                  panel('kpi-pill kpi-pill--coral', [element('strong', { text: '-20%' }), line('Cost Savings')])
+                ]),
+                panel('timeline-role-list', earlierHighlights.map(([role, dates, desc]) => element('div', {
+                  className: 'timeline-role-card',
+                  children: [
+                    panel('timeline-role-head', [
+                      element('strong', { text: role }),
+                      element('span', { className: 'timeline-role-dates', text: dates })
+                    ]),
+                    element('p', { text: desc })
+                  ]
+                })))
               ]
             }),
             element('article', {
-              className: 'profile-card',
+              className: 'profile-card profile-card--edu tilt-glare',
               children: [
                 element('p', { className: 'profile-badge', text: 'EDUCATION, STUDIES & LANGUAGES' }),
                 heading(3, 'Academic & Personal Projects'),
-                element('dl', {
-                  className: 'profile-facts',
-                  children: [
-                    element('div', { children: [element('dt', { text: 'Bachelor of Business Administration (BBA)' }), element('dd', { text: 'May 2018 – May 2021 · Cordamom Plants Association College, Bodinayakanur, Tamil Nadu — analytical problem-solving, leadership & teamwork projects.' })] }),
-                    element('div', { children: [element('dt', { text: 'Personal & Academic Studies' }), element('dd', { text: 'Responsive Personal Portfolio (HTML, CSS, JS, React.js, Bootstrap) · Interpersonal Employee–Employer Effectiveness Study (Lakshmi Bajaj Bike Showroom).' })] }),
-                    element('div', { children: [element('dt', { text: 'Languages & Locations' }), element('dd', { text: 'Tamil (Native / Bilingual) · English (Limited Working) · Thanglish (AI workflows) · Coimbatore & Tiruppur, India' })] })
-                  ]
-                })
+                panel('edu-list-cards', [
+                  panel('edu-item-card', [
+                    element('span', { className: 'edu-item-icon', children: [svgBadge('edu')] }),
+                    element('div', { children: [
+                      element('strong', { text: 'Bachelor of Business Administration (BBA)' }),
+                      element('p', { text: 'May 2018 – May 2021 · Cordamom Plants Association College, Bodinayakanur, Tamil Nadu — analytical problem-solving, leadership & teamwork projects.' })
+                    ] })
+                  ]),
+                  panel('edu-item-card', [
+                    element('span', { className: 'edu-item-icon', children: [svgBadge('study')] }),
+                    element('div', { children: [
+                      element('strong', { text: 'Personal & Academic Studies' }),
+                      element('p', { text: 'Responsive Personal Portfolio (HTML, CSS, JS, React.js, Bootstrap) · Interpersonal Employee–Employer Effectiveness Study (Lakshmi Bajaj Bike Showroom).' })
+                    ] })
+                  ]),
+                  panel('edu-item-card', [
+                    element('span', { className: 'edu-item-icon', children: [svgBadge('lang')] }),
+                    element('div', { children: [
+                      element('strong', { text: 'Languages & Locations' }),
+                      element('p', { text: 'Tamil (Native / Bilingual) · English (Limited Working) · Thanglish (AI workflows) · Coimbatore & Tiruppur, India' })
+                    ] })
+                  ])
+                ])
               ]
             })
           ])
         ]),
         panel('profile-skills-header', [
-          heading(3, 'Tools & technical capabilities'),
+          element('div', { className: 'profile-skills-title', children: [
+            element('span', { className: 'profile-badge', text: 'STACK MATRIX · 4 SPECIALIZED DISCIPLINES' }),
+            heading(3, 'Tools & technical capabilities')
+          ] }),
           panel('profile-tabs', filterControls.map(([, btn]) => btn), { role: 'group', 'aria-label': 'Filter skill pillars' })
         ]),
         panel('profile-pillars-grid', pillarCards),
@@ -7999,13 +8621,24 @@ function attachTrendingShowcase(root, options = {}) {
     }, { signal });
   }
 
-  // 3. Unified Scroll Handler: Camera Expand (--flow-scrub), Velocity & Deterministic Dock Spy
+  // 3. Unified Scroll Handler: Camera Expand (--flow-scrub), Scroll Velocity & Telemetry
   let scrollVelocity = 0;
   let lastScrollY = window.scrollY;
   let scrollFrame = null;
+  let accelTarget = 0;
+  let accelValue = 0;
   let dockRef = null;
+  let dockMeterEl = null;
   let dockAnchorsRef = [];
   let spyTargetsRef = [];
+  let onGlobalAccelPulse = null;
+
+  function pushScrollAccel(magnitude) {
+    if (reduced.matches || magnitude <= 0.5) return;
+    scrollVelocity = Math.min(26, scrollVelocity + magnitude * 0.24);
+    accelTarget = Math.min(1, accelTarget + Math.min(0.42, magnitude * 0.0055));
+    onGlobalAccelPulse?.();
+  }
 
   function updateDockSpy() {
     const footerEl = document.querySelector('.site-footer');
@@ -8044,30 +8677,42 @@ function attachTrendingShowcase(root, options = {}) {
 
   window.addEventListener('scroll', () => {
     const nowY = window.scrollY;
-    if (!reduced.matches) {
-      scrollVelocity = Math.min(26, scrollVelocity + Math.abs(nowY - lastScrollY) * 0.25);
-    }
+    const delta = Math.abs(nowY - lastScrollY);
     lastScrollY = nowY;
+    pushScrollAccel(delta);
     if (scrollFrame === null) scrollFrame = window.requestAnimationFrame(updateScrollScrub);
+  }, { signal, passive: true });
+  window.addEventListener('wheel', event => {
+    pushScrollAccel(Math.abs(event.deltaY) * 0.45);
   }, { signal, passive: true });
   if (theater && reduced.matches) theater.style.setProperty('--flow-scrub', '1');
 
-  // 4. Interactive Analog Chrono Dial & Highway Driving Car Journey
+  // 4. Interactive Twin Analog Speedo/RPM Cluster & Scroll-Accelerated Highway Coupe
   const journey = root.querySelector('.journey-arc-block');
   let journeyObserver = null;
   let journeyRaf = null;
   if (journey) {
     const roadPath = journey.querySelector('.journey-path');
+    const roadDash = journey.querySelector('.journey-road-dash');
     const stopsLayer = journey.querySelector('.journey-stops-layer');
     const carEl = journey.querySelector('.journey-car');
+    const flameEl = journey.querySelector('.journey-car-flame');
     const wheelSpokes = [...journey.querySelectorAll('.journey-wheel-spoke')];
-    const needleEl = journey.querySelector('.journey-dial-needle');
-    const dialArcEl = journey.querySelector('.journey-dial-arc');
+    const speedNeedleEl = journey.querySelector('.journey-speed-needle');
+    const rpmNeedleEl = journey.querySelector('.journey-rpm-needle');
+    const speedArcEl = journey.querySelector('.journey-speed-arc');
+    const rpmArcEl = journey.querySelector('.journey-rpm-arc');
+    const hudBox = journey.querySelector('.journey-analog-hud');
     const odoYearEl = journey.querySelector('[data-journey-year]');
     const odoModeEl = journey.querySelector('[data-journey-mode]');
     const odoGearEl = journey.querySelector('[data-journey-gear]');
     const odoSpeedEl = journey.querySelector('[data-journey-speed]');
+    const odoRpmEl = journey.querySelector('[data-journey-rpm]');
+    const turboLedEl = journey.querySelector('[data-journey-turbo]');
+    const boostBarEl = journey.querySelector('[data-journey-boost-bar]');
+    const boostPctEl = journey.querySelector('[data-journey-boost-pct]');
     const driveBtn = journey.querySelector('[data-journey-drive]');
+    const revBtn = journey.querySelector('[data-journey-rev]');
     const jCards = [...journey.querySelectorAll('[data-journey-idx]')];
 
     let totalLen = 1000;
@@ -8075,10 +8720,9 @@ function attachTrendingShowcase(root, options = {}) {
     if (roadPath) {
       roadPath.style.strokeDasharray = `${totalLen.toFixed(1)}`;
     }
-    const dialArcLen = 185;
-    if (dialArcEl) {
-      dialArcEl.style.strokeDasharray = String(dialArcLen);
-    }
+    const dialArcLen = 216;
+    if (speedArcEl) speedArcEl.style.strokeDasharray = String(dialArcLen);
+    if (rpmArcEl) rpmArcEl.style.strokeDasharray = String(dialArcLen);
 
     const svgNS = 'http://www.w3.org/2000/svg';
     const stopDots = [];
@@ -8113,6 +8757,8 @@ function attachTrendingShowcase(root, options = {}) {
     let autoDriving = false;
     let autoDir = 1;
     let journeyVisible = false;
+    let wheelSpinDeg = 0;
+    let dashOffsetPx = 0;
 
     const stopsData = jCards.map(c => ({
       t: Number(c.dataset.journeyT || 0),
@@ -8120,8 +8766,10 @@ function attachTrendingShowcase(root, options = {}) {
       tag: c.dataset.journeyTag || ''
     }));
 
-    function applyJourneyState(t) {
+    function applyJourneyState(t, boostFactor = accelValue) {
       const u = Math.max(0.02, Math.min(0.98, t));
+      const boost = Math.max(0, Math.min(1, boostFactor));
+
       if (roadPath) {
         roadPath.style.strokeDashoffset = `${(totalLen * (1 - u)).toFixed(1)}`;
         if (carEl) {
@@ -8135,19 +8783,7 @@ function attachTrendingShowcase(root, options = {}) {
           } catch {}
         }
       }
-      const wheelRot = (u * 1800) % 360;
-      for (const w of wheelSpokes) {
-        w.setAttribute('transform', `rotate(${wheelRot.toFixed(1)})`);
-      }
-      if (needleEl) {
-        const needleDeg = -110 + u * 220;
-        needleEl.setAttribute('transform', `rotate(${needleDeg.toFixed(1)} 60 60)`);
-      }
-      if (dialArcEl) {
-        dialArcEl.style.strokeDashoffset = `${(dialArcLen * (1 - u)).toFixed(1)}`;
-      }
-      const yearNum = Math.round(2018 + u * 8);
-      if (odoYearEl) odoYearEl.textContent = String(yearNum);
+
       let nearestIdx = 0;
       let nearestDist = 99;
       stopsData.forEach((s, idx) => {
@@ -8157,44 +8793,109 @@ function attachTrendingShowcase(root, options = {}) {
           nearestIdx = idx;
         }
       });
-      if (odoModeEl && stopsData[nearestIdx]) odoModeEl.textContent = stopsData[nearestIdx].tag;
-      if (odoGearEl) odoGearEl.textContent = `G${nearestIdx + 1}`;
-      if (odoSpeedEl) {
-        const kmh = Math.round(32 + u * 96 + (autoDriving ? 14 : 0));
-        odoSpeedEl.textContent = `${kmh} KM/H`;
+
+      const cruiseKmh = 36 + u * 54 + (autoDriving ? 24 : 0);
+      const kmh = Math.round(Math.min(240, cruiseKmh + boost * 136));
+      const speedRatio = Math.max(0, Math.min(1, kmh / 240));
+      const gearNum = kmh < 58 ? 1 : kmh < 94 ? 2 : kmh < 130 ? 3 : kmh < 166 ? 4 : kmh < 200 ? 5 : 6;
+      const baseRpm = 1250 + u * 1150 + (autoDriving ? 900 : 0);
+      const rpm = Math.round(Math.min(8900, baseRpm + boost * 6200));
+      const rpmRatio = Math.max(0, Math.min(1, rpm / 9000));
+
+      wheelSpinDeg = (wheelSpinDeg + 1.8 + speedRatio * 26) % 360;
+      for (const w of wheelSpokes) {
+        w.setAttribute('transform', `rotate(${wheelSpinDeg.toFixed(1)})`);
       }
+      if (roadDash && (autoDriving || boost > 0.03)) {
+        dashOffsetPx = (dashOffsetPx - (1.2 + boost * 8.5)) % 44;
+        roadDash.style.strokeDashoffset = `${dashOffsetPx.toFixed(1)}`;
+      }
+      if (flameEl) {
+        const flameScale = 0.45 + boost * 1.15 + (autoDriving ? 0.3 : 0);
+        const flameOp = Math.min(1, 0.25 + boost * 0.85 + (autoDriving ? 0.35 : 0));
+        flameEl.setAttribute('transform', `scale(${flameScale.toFixed(2)} ${(0.75 + boost * 0.5).toFixed(2)})`);
+        flameEl.setAttribute('opacity', flameOp.toFixed(2));
+      }
+
+      if (speedNeedleEl) {
+        const sDeg = -132 + speedRatio * 264;
+        speedNeedleEl.setAttribute('transform', `rotate(${sDeg.toFixed(1)} 60 60)`);
+      }
+      if (rpmNeedleEl) {
+        const rDeg = -132 + rpmRatio * 264;
+        rpmNeedleEl.setAttribute('transform', `rotate(${rDeg.toFixed(1)} 60 60)`);
+      }
+      if (speedArcEl) speedArcEl.style.strokeDashoffset = `${(dialArcLen * (1 - speedRatio)).toFixed(1)}`;
+      if (rpmArcEl) rpmArcEl.style.strokeDashoffset = `${(dialArcLen * (1 - rpmRatio)).toFixed(1)}`;
+
+      if (hudBox) {
+        hudBox.classList.toggle('is-accelerating', boost > 0.14 || autoDriving);
+        hudBox.classList.toggle('is-redline', rpm >= 6800);
+      }
+      if (odoYearEl && stopsData[nearestIdx]) odoYearEl.textContent = String(stopsData[nearestIdx].y);
+      if (odoModeEl && stopsData[nearestIdx]) odoModeEl.textContent = stopsData[nearestIdx].tag;
+      if (odoGearEl) odoGearEl.textContent = `G${gearNum}`;
+      if (odoSpeedEl) odoSpeedEl.textContent = `${kmh} KM/H`;
+      if (odoRpmEl) odoRpmEl.textContent = `${rpm.toLocaleString('en-US')} RPM`;
+
+      const pctInt = Math.round(boost * 100);
+      if (boostBarEl) boostBarEl.style.width = `${Math.max(4, pctInt)}%`;
+      if (boostPctEl) boostPctEl.textContent = `${pctInt}%`;
+      if (turboLedEl) {
+        turboLedEl.textContent = rpm >= 6800 ? 'REDLINE MAX' : boost > 0.25 ? 'TURBO BOOST' : autoDriving ? 'AUTO CRUISE' : 'SCROLL READY';
+      }
+      if (dockMeterEl) {
+        dockMeterEl.textContent = `⚡ ${kmh} KM/H · G${gearNum}`;
+        dockMeterEl.classList.toggle('is-hot', boost > 0.25 || autoDriving);
+      }
+
       jCards.forEach((c, idx) => c.classList.toggle('is-active-stop', idx === nearestIdx));
       stopDots.forEach((dot, idx) => dot.ring.classList.toggle('is-lit', u >= dot.t - 0.03 || idx === nearestIdx));
     }
 
-    function stepJourneyLoop() {
+    function tickPhysicsFrame() {
       journeyRaf = null;
-      if (!journeyVisible || reduced.matches) return;
+      if (reduced.matches) return;
+
+      accelValue += (accelTarget - accelValue) * 0.22;
+      accelTarget *= 0.87;
+      if (accelTarget < 0.004 && accelValue < 0.004) {
+        accelTarget = 0;
+        accelValue = 0;
+      }
+
       if (autoDriving) {
-        targetT += autoDir * 0.0038;
+        targetT += autoDir * (0.0038 + accelValue * 0.0042);
         if (targetT >= 0.96) { targetT = 0.96; autoDir = -1; }
         else if (targetT <= 0.05) { targetT = 0.05; autoDir = 1; }
-      } else if (!manualStop) {
+      } else if (!manualStop && journeyVisible) {
         const rect = journey.getBoundingClientRect();
         const vh = Math.max(window.innerHeight, 1);
         const raw = (vh * 0.86 - rect.top) / Math.max(rect.height + vh * 0.25, 1);
         targetT = Math.max(0.06, Math.min(0.94, raw));
       }
+
       const diff = targetT - curT;
-      if (Math.abs(diff) > 0.0012 || autoDriving) {
+      if (Math.abs(diff) > 0.0012) {
         curT += diff * 0.14;
-        applyJourneyState(curT);
-        journeyRaf = window.requestAnimationFrame(stepJourneyLoop);
+      }
+      applyJourneyState(curT, accelValue);
+
+      const keepRunning = accelValue > 0.004 || accelTarget > 0.004 || autoDriving || (journeyVisible && Math.abs(targetT - curT) > 0.0012);
+      if (keepRunning) {
+        journeyRaf = window.requestAnimationFrame(tickPhysicsFrame);
       }
     }
 
     function kickJourney() {
       if (reduced.matches) {
-        applyJourneyState(targetT);
+        applyJourneyState(targetT, 0);
         return;
       }
-      if (journeyRaf === null && journeyVisible) journeyRaf = window.requestAnimationFrame(stepJourneyLoop);
+      if (journeyRaf === null) journeyRaf = window.requestAnimationFrame(tickPhysicsFrame);
     }
+
+    onGlobalAccelPulse = () => kickJourney();
 
     jCards.forEach(card => {
       const goCard = () => {
@@ -8204,6 +8905,7 @@ function attachTrendingShowcase(root, options = {}) {
           driveBtn.setAttribute('aria-pressed', 'false');
           driveBtn.textContent = '▶ Drive Road';
         }
+        accelTarget = Math.max(accelTarget, 0.72);
         targetT = Number(card.dataset.journeyT || 0.06);
         kickJourney();
       };
@@ -8224,14 +8926,22 @@ function attachTrendingShowcase(root, options = {}) {
         driveBtn.textContent = autoDriving ? '⏸ Pause Drive' : '▶ Drive Road';
         if (autoDriving) {
           journeyVisible = true;
+          accelTarget = Math.max(accelTarget, 0.55);
           kickJourney();
         }
       }, { signal });
     }
 
+    if (revBtn) {
+      revBtn.addEventListener('click', () => {
+        accelTarget = 1.0;
+        kickJourney();
+      }, { signal });
+    }
+
     if (reduced.matches || typeof IntersectionObserver === 'undefined') {
       journey.classList.add('is-drawn');
-      applyJourneyState(0.94);
+      applyJourneyState(0.94, 0);
     } else {
       journeyObserver = new IntersectionObserver(entries => {
         for (const entry of entries) {
@@ -8246,10 +8956,10 @@ function attachTrendingShowcase(root, options = {}) {
       window.addEventListener('scroll', () => {
         if (journeyVisible && !autoDriving) {
           manualStop = false;
-          kickJourney();
         }
+        kickJourney();
       }, { signal, passive: true });
-      applyJourneyState(curT);
+      applyJourneyState(curT, 0);
     }
   }
 
@@ -8707,10 +9417,16 @@ function attachTrendingShowcase(root, options = {}) {
   dockAiBtn.textContent = '✦ AI';
   dockAiBtn.setAttribute('aria-label', 'Ask Vhenix AI');
   dockAiBtn.setAttribute('data-ai-open', '');
-  dock.append(dockFindBtn, dockAiBtn);
+  const dockMeterLink = document.createElement('a');
+  dockMeterLink.className = 'hud-dock-meter';
+  dockMeterLink.href = '#profile';
+  dockMeterLink.textContent = '⚡ 36 KM/H · G1';
+  dockMeterLink.setAttribute('aria-label', 'Live scroll speedometer: jump to Analog Chrono Journey');
+  dock.append(dockMeterLink, dockFindBtn, dockAiBtn);
   root.append(dock);
 
   dockRef = dock;
+  dockMeterEl = dockMeterLink;
   dockAnchorsRef = dockAnchors;
   spyTargetsRef = ['#studio-title', '#flow-reel', '#universe', '#selected-work', '#profile', '#projects']
     .map(sel => root.querySelector(sel))
