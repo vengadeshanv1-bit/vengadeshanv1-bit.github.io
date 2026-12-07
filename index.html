@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-9HbPTppIj3+UBcFsFKkqFEtq7B6u4mLbA6tRABBm+M0='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-djfm8qIaX2B3zp94cl+h6QoRtUboO6LcqJi105dtmWA='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -703,6 +703,18 @@
   cursor: zoom-in;
   background: #f4f7fd;
 }
+.art-media-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 22%, #ffffff42 46%, transparent 66%);
+  transform: translateX(-115%);
+  transition: transform .65s cubic-bezier(.22, .85, .28, 1);
+  pointer-events: none;
+}
+.project-card:is(:hover, :focus-within) .art-media-frame::after {
+  transform: translateX(115%);
+}
 .art-media-toolbar {
   position: relative;
   z-index: 4;
@@ -787,7 +799,22 @@
 
 .project-card:is(:hover, :focus-within) .card-arrow { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .card-summary { max-width: 54ch; color: var(--muted); font-size: .92rem; }
-.card-meta .category, .case-head .category { color: var(--accent); font: 700 .69rem/1.4 var(--studio-mono); letter-spacing: .1em; }
+.card-meta .category, .case-head .category {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  color: var(--accent);
+  font: 700 .69rem/1.4 var(--studio-mono);
+  letter-spacing: .1em;
+}
+.card-meta .category::before {
+  content: '';
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2244d6, #e24a34);
+  box-shadow: 0 0 0 3px #2244d61f;
+}
 
 .project-card .tags { margin-top: .4rem; }
 .collection .tag, .case-content .tag {
@@ -1733,6 +1760,27 @@
   .wordmark { font-size: .71rem; }
   .nav-links { gap: .34rem; }
   .nav-links a { font-size: .65rem; }
+}
+
+/* Film chapters form a contact sheet of stills taken from the six scenes. */
+#flow-reel .screening-grid { display: block; }
+#flow-reel .bento-theater { width: 100%; border-radius: 1.15rem; background: #151626; border: 1px solid #363244; }
+#flow-reel .bento-theater::before { display: none; }
+#flow-reel .bento-split-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+#flow-reel .bento-story-panel { padding: clamp(1.4rem, 3.2vw, 3.4rem); }
+#flow-reel .bento-theater-bar { display: block; padding: .9rem; background: #161522; border-top: 1px solid #504455; }
+#flow-reel .bento-clip-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.3rem, 1vw, .8rem); }
+#flow-reel .bento-clip-btn { display: grid; grid-template-rows: auto auto; padding: 0; border: 1px solid #4b4554; border-radius: .45rem; overflow: hidden; background: #22212e; color: #e3dee0; text-align: start; font-size: .77rem; line-height: 1.2; transform: none; min-width: 0; }
+#flow-reel .film-thumbnail { display: block; width: 100%; aspect-ratio: 256 / 130; background: #282334 url('./motion-contact-sheet.webp') var(--film-position) center / 600% 100% no-repeat; opacity: .83; transition: opacity .24s; }
+#flow-reel .film-name { padding: .52rem .63rem; display: block; white-space: normal; }
+#flow-reel .bento-clip-btn[aria-pressed='true'] { background: #f4ad95; border-color: #f4ad95; color: #211821; }
+#flow-reel .bento-clip-btn:is(:hover,:focus-visible,[aria-pressed='true']) .film-thumbnail { opacity: 1; }
+#flow-reel .bento-clip-btn:focus-visible { outline: 2px solid #fff1df; outline-offset: 2px; }
+@media(max-width: 740px) {
+  #flow-reel .bento-split-grid { grid-template-columns: minmax(0,1fr); }
+  #flow-reel .bento-clip-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #flow-reel .bento-theater-bar { padding: .65rem; }
+  #flow-reel .film-name { padding: .42rem .5rem; }
 }
 
 .portrait-opening {
@@ -3880,8 +3928,217 @@
   .hud-dock-item, .hud-dock-cmd { padding: .36rem .46rem; font-size: .63rem; }
   .hud-dock-cmd kbd { display: none; }
 }
+/* Flagship Graphics, Holographic Specular Shaders, Aurora Drift & Rich UI Effects */
+.scroll-progress {
+  height: 3px;
+  background: linear-gradient(90deg, #2244d6 0%, #7c3aed 38%, #e24a34 72%, #14b8a6 100%);
+  box-shadow: 0 2px 12px #7c3aed66;
+}
+.wordmark { position: relative; transition: transform .18s ease; }
+.wordmark:hover { transform: translateY(-1px); }
+.nav-links a[href^='#'] { position: relative; }
+.nav-links a[href^='#']::after {
+  content: '';
+  position: absolute;
+  left: .2rem;
+  right: .2rem;
+  bottom: -.22rem;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2244d6, #e24a34);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s cubic-bezier(.22, .85, .28, 1);
+}
+.nav-links a[href^='#'].is-nav-active::after,
+.nav-links a[href^='#']:hover::after { transform: scaleX(1); }
+
+/* Elevated Hero Volumetric Aurora, Chrome Prism Flow & Glassmorphic Levitating Coins */
+.portrait-opening .portrait-aurora {
+  background:
+    radial-gradient(64% 58% at calc(18% + var(--px, 0) * 14px) calc(22% + var(--py, 0) * 12px), #5b7cff38 0%, transparent 66%),
+    radial-gradient(56% 52% at calc(84% - var(--px, 0) * 18px) calc(18% - var(--py, 0) * 14px), #c084fc30 0%, transparent 64%),
+    radial-gradient(58% 50% at calc(68% + var(--px, 0) * 10px) calc(82% - var(--py, 0) * 10px), #14b8a626 0%, transparent 62%),
+    radial-gradient(48% 44% at 32% 88%, #ff826628 0%, transparent 60%);
+  animation: portrait-aurora-drift 16s ease-in-out infinite alternate;
+}
+.portrait-name-initial {
+  background: linear-gradient(125deg, #2244d6 0%, #7c3aed 35%, #e24a34 68%, #2244d6 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-prism-flow 6.5s linear infinite;
+}
+.portrait-prism-line {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #2244d6, #7c3aed 44%, #e24a34 78%, #14b8a6);
+}
+.portrait-prism-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #ffffffcc, transparent);
+  animation: prism-pulse-slide 3.8s ease-in-out infinite;
+}
+.portrait-chip {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1.5px solid #ffffff;
+  box-shadow:
+    0 12px 28px #141d461f,
+    0 2px 6px color-mix(in srgb, var(--chip-dot, #2244d6) 24%, transparent),
+    inset 0 1px 0 #ffffff;
+  animation: hero-chip-float 5.2s ease-in-out infinite;
+}
+.portrait-chip--2 { animation-delay: -.9s; }
+.portrait-chip--3 { animation-delay: -1.8s; }
+.portrait-chip--4 { animation-delay: -2.7s; }
+.portrait-chip--5 { animation-delay: -3.5s; }
+.portrait-chip--6 { animation-delay: -4.2s; }
+.portrait-chip-icon {
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--chip-dot, #2244d6) 30%, #dbe3f5);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--chip-dot, #2244d6) 22%, transparent);
+}
+.portrait-proof-item {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px #16225210;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.portrait-proof-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #2244d6, #e24a34);
+}
+.portrait-proof-item--coral::before { background: linear-gradient(180deg, #e24a34, #f59e0b); }
+.portrait-proof-item--teal::before { background: linear-gradient(180deg, #0d9488, #38bdf8); }
+.portrait-proof-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px #1622521a;
+}
+
+/* Interactive Specular Spotlight Shimmer Across Tilt & Project Cards */
+.tilt-glare, .project-card {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.tilt-glare::after, .project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    360px circle at var(--gx, 50%) var(--gy, 50%),
+    #ffffff5c 0%,
+    #9cebe01f 34%,
+    transparent 70%
+  );
+  transition: opacity .24s ease;
+}
+.project-card {
+  border-top: 3px solid #2244d6;
+  transition: transform .26s cubic-bezier(.16, 1, .3, 1), border-color .22s ease, box-shadow .26s ease;
+}
+.project-card:nth-child(3n+2) { border-top-color: #7c3aed; }
+.project-card:nth-child(3n) { border-top-color: #e24a34; }
+.project-card:hover {
+  border-color: #2244d666;
+  box-shadow: 0 24px 48px #1723521c, 0 0 0 1px #7c3aed24;
+}
+
+/* Holographic Reactor Ring Core in Creative Stack Universe */
+.universe-core {
+  background:
+    radial-gradient(circle at 32% 28%, #3a5ad6, #162356 64%, #0d1536 100%);
+  box-shadow: 0 0 46px #5ce7d65c, 0 0 88px #7c3aed44, inset 0 0 22px #93c5fd38;
+}
+.universe-core::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1.5px dashed #5ce7d699;
+  animation: universe-core-spin 18s linear infinite;
+  pointer-events: none;
+}
+.universe-core::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1px solid #ff9a8344;
+  animation: universe-core-pulse 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.universe-halo {
+  border: 1.5px solid #ffb474b5;
+  background: radial-gradient(ellipse at center, #5ce7d60c 0%, transparent 70%);
+}
+
+/* Selected Work Pro Window Bezel + Scenic Journey Horizon & Telemetry */
+.studio-stage-visual {
+  border: 1.5px solid #4862b8;
+  box-shadow: 0 24px 56px #121c4738, inset 0 1px 0 #ffffff33;
+}
+.journey-skyline { opacity: .88; pointer-events: none; }
+.journey-telemetry-row {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font: 700 .62rem/1 var(--type-mono);
+  color: #cbd8fb;
+}
+.journey-telemetry-row strong { color: #5ce7d6; }
+.journey-stop-dot.is-lit {
+  filter: drop-shadow(0 0 6px #e24a34cc);
+}
+.concave-item {
+  background: linear-gradient(160deg, #10193df0, #192862f2);
+  border: 1px solid #ffffff38;
+}
+.concave-item:hover {
+  box-shadow: 0 22px 46px #070b1db3, 0 0 0 1px #ff9a8388;
+}
+
+@keyframes portrait-aurora-drift {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.06) translate3d(12px, -10px, 0); }
+}
+@keyframes hero-prism-flow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+@keyframes prism-pulse-slide {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+@keyframes hero-chip-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes universe-core-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes universe-core-pulse {
+  0%, 100% { transform: scale(1); opacity: .7; }
+  50% { transform: scale(1.08); opacity: .25; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .trend-marquee-rail, .concave-floor-rings, .portrait-reel-card::before { animation: none !important; }
+  .trend-marquee-rail, .concave-floor-rings, .portrait-reel-card::before,
+  .portrait-opening .portrait-aurora, .portrait-name-initial, .portrait-prism-line::after,
+  .portrait-chip, .universe-core::before, .universe-core::after { animation: none !important; }
   .trend-marquee-row { mask-image: none; }
   .trend-marquee-track:last-child { display: none; }
   .trend-marquee-track { flex-wrap: wrap; justify-content: center; padding-right: 0; }
@@ -4574,6 +4831,294 @@
   }
 }
 
+.orbit-gallery {
+  --orbit-paper: #fff4e6;
+  --orbit-coral: #ffaf93;
+  --orbit-ink: #100e22;
+  --orbit-stage-height: min(49rem, calc(100svh - var(--header-height, 4rem)));
+  width: 100%; color: var(--orbit-paper); background: var(--orbit-ink);
+  scroll-margin-top: var(--header-height, 4rem);
+}
+.orbit-deck {
+  position: relative; isolation: isolate; overflow: clip; display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto; min-height: clamp(33rem, 49vw, 48rem);
+  border-block: 1px solid #a88b9b44; background: var(--orbit-ink);
+}
+.orbit-art { position: absolute; z-index: -1; inset: 0; overflow: hidden; isolation: isolate; background: #100e22; }
+.orbit-landscape, .orbit-film {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 63% 50%; transform-origin: 70% 49%;
+  transform: translate3d(calc(var(--orbit-camera, 0) * -2.1%), calc(var(--orbit-camera, 0) * 1.5%), 0) scale(calc(1.025 + var(--orbit-camera, 0) * .14));
+}
+.orbit-film { opacity: 0; pointer-events: none; }
+.orbit-show-film .orbit-film { opacity: 1; }
+.orbit-art::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #100e22ee, #100e22b0 29%, #100e2233 51%, transparent 69%),
+    linear-gradient(0deg,#100e22e8,transparent 24%,transparent 82%,#100e2266);
+}
+.orbit-field { position: absolute; z-index: 2; inset: 14% 2% 16% 45%; pointer-events: none; }
+.orbit-track { position: absolute; inset: 18% 12%; border: 1px solid #ffd0b861; border-radius: 50%; transform: rotate(calc(-16deg + var(--orbit-camera, 0) * 9deg)); }
+.orbit-tool {
+  position: absolute; top: 50%; left: 50%; display: inline-flex; gap: .45em; align-items: center; white-space: nowrap;
+  color: #e1d5d4; background: #171425ec; border: 1px solid #a38a956e; border-radius: 2em;
+  padding: .46em .83em; box-shadow: 0 .32rem 1rem #100b1e70; font: 580 clamp(.75rem, 1vw, .91rem)/1.25 var(--type-mono, monospace);
+  transform: translate(-50%, -50%) translate3d(var(--orbit-x, 0px), var(--orbit-y, 0px), 0) scale(var(--orbit-scale, 1));
+}
+.orbit-tool::before { content: ''; width: .34em; height: .34em; flex: 0 0 auto; border-radius: 50%; background: #b1a1b0; }
+.orbit-tool[data-selected='true'] { color: #fff4df; border-color: #ffac8d; background: #3e2632f5; }
+.orbit-tool[data-selected='true']::before { background: #ffad86; box-shadow: 0 0 .6em #ff9869; }
+.orbit-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; align-self: start; padding-top: clamp(1.3rem, 4vw, 3rem); }
+.orbit-heading h2 {
+  display: inline-flex; align-items: center; gap: .75em; margin: 0; color: var(--orbit-coral);
+  font: 650 clamp(.74rem, 1vw, .93rem)/1.3 var(--type-mono, monospace); letter-spacing: .02em;
+}
+.orbit-heading h2::before { content: ''; display: inline-block; width: 2.2em; height: 1px; background: currentColor; }
+.orbit-play { padding: .43rem .75rem; border: 1px solid #c1a4b173; border-radius: 1.4rem; background: #171425dd; color: var(--orbit-paper); font: 550 .77rem/1.3 var(--type-mono, monospace); }
+.orbit-play::before { content: '▶'; font-size: .72em; margin-right: .5em; }
+.orbit-play[aria-pressed='true']::before { content: 'Ⅱ'; }
+.orbit-play:hover, .orbit-play:focus-visible { border-color: var(--orbit-coral); color: var(--orbit-coral); }
+.orbit-text { align-self: center; padding-block: .8rem; }
+.orbit-narrative { max-width: min(44%, 36rem); }
+.orbit-narrative h3 {
+  margin: 0; color: var(--orbit-paper); font: 500 clamp(3.55rem, 6vw, 6.9rem)/.96 'Baskervville', Georgia, serif;
+  letter-spacing: -.069em; text-wrap: balance;
+}
+.orbit-copy { margin: 1.1rem 0 0; max-width: 36ch; color: #e2d8e1; font-size: clamp(1rem, 1.23vw, 1.16rem); line-height: 1.53; }
+.orbit-tool-list { margin: 1.1rem 0 0; color: #ffbba2; font: 580 .78rem/1.45 var(--type-mono, monospace); }
+.orbit-footer { align-self: end; padding-bottom: clamp(1.1rem, 4.2vw, 3.25rem); }
+.orbit-navigation { display: inline-grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .72rem; width: clamp(17rem, 33vw, 30rem); max-width: 100%; }
+.orbit-stop {
+  position: relative; border: 0; padding: .58rem .05rem .73rem; margin: 0; color: #c8b9c5; background: transparent;
+  border-bottom: 1px solid #8a7788; border-radius: 0; text-align: start; font: 600 .87rem/1.35 var(--type-mono, monospace);
+}
+.orbit-stop[aria-pressed='true'] { color: var(--orbit-paper); border-bottom: 3px solid var(--orbit-coral); padding-bottom: calc(.73rem - 2px); }
+.orbit-stop:hover { color: var(--orbit-coral); }
+.orbit-gallery :focus-visible { outline: 2px solid #ffb395; outline-offset: 3px; }
+
+@media (min-width: 751px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (max-width: 750px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .orbit-gallery { min-height: calc(var(--orbit-stage-height) + 96svh); }
+  .orbit-deck { position: sticky; top: var(--header-height, 4rem); height: var(--orbit-stage-height); min-height: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-narrative:not([hidden]) { animation: orbit-read-in .29s cubic-bezier(.2,.7,.2,1) both; }
+  .orbit-film { transition: opacity .4s; }
+  .orbit-tool { transition: background-color .16s, color .16s, border-color .16s; }
+}
+@keyframes orbit-read-in {
+  from { opacity: .5; transform: translateY(.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 750px) {
+  .orbit-deck { grid-template-rows: 45% minmax(0,1fr) auto; min-height: 35.5rem; }
+  .orbit-art { height: 46%; bottom: auto; }
+  .orbit-landscape, .orbit-film { object-position: 74% 50%; }
+  .orbit-art::after { background: linear-gradient(0deg,#100e22 0%, #100e221a 26%, transparent 70%, #100e22aa); }
+  .orbit-field { inset: 10% 4% 3% 11%; }
+  .orbit-heading { padding-top: 1rem; }
+  .orbit-heading h2 { color: #ffd7bd; }
+  .orbit-text { padding-block: .6rem; }
+  .orbit-narrative { max-width: 100%; }
+  .orbit-narrative h3 { font-size: clamp(2.7rem, 9.1vw, 4.2rem); }
+  .orbit-copy { margin-top: .7rem; max-width: 42ch; font-size: .98rem; }
+  .orbit-tool-list { margin-top: .75rem; }
+  .orbit-footer { padding-bottom: 1.25rem; }
+  .orbit-navigation { width: 100%; max-width: 30rem; }
+  .orbit-tool { font-size: clamp(.65rem, 2.5vw, .82rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-landscape, .orbit-film { transform: none; }
+  .orbit-narrative, .orbit-tool, .orbit-film { transition: none; animation: none; }
+}
+
+/* The portrait and the atlas share a single, continuous opening spread. */
+.site-header {
+  background: #101321f2;
+  color: #f8f3e9;
+  border-color: #ffffff21;
+}
+.site-header .wordmark { color: #fcf5e9; }
+.site-header .wordmark::before {
+  background: #fa997e;
+  border-color: transparent;
+  color: #20171d;
+  box-shadow: none;
+}
+.site-header .nav-links a { color: #dbdce4; }
+.site-header .nav-links a:is(:hover, :focus-visible, .is-nav-active) { color: #ffad92; }
+.site-header .scroll-progress { height: 2px; background: #ff9b7e; animation: none; }
+.site-header .nav-ai-btn, .site-header .nav-find-btn {
+  background: #242838;
+  color: #f9efe8;
+  border: 1px solid #756b74;
+  box-shadow: none;
+}
+.site-header .nav-links button:hover { background: #373543; color: white; }
+.site-header :is(a, button):focus-visible { outline: 2px solid #ffb59c; outline-offset: 3px; }
+
+.portrait-opening {
+  --portrait-ink: #fff4e5;
+  --portrait-cobalt: #ffac90;
+  --portrait-coral: #ff987d;
+  color: var(--portrait-ink);
+  background: #101220;
+  min-height: clamp(34rem, calc(89svh - var(--header-height)), 50rem);
+  border-bottom: 1px solid #352d3c;
+}
+.portrait-opening::before {
+  inset: 0;
+  background: linear-gradient(90deg, #101220ed 1%, #111323a6 40%, #17162c26 72%),
+    linear-gradient(0deg, #101220b0, transparent 32%), url('./orbit-atlas.webp') center 52% / cover;
+  mask-image: none;
+  transform: none;
+}
+.portrait-opening .portrait-aurora, .portrait-opening .portrait-curtain,
+.portrait-opening .portrait-prism-line, .portrait-opening .hero-arch-watermark { display: none; }
+.portrait-layout {
+  width: min(calc(100% - clamp(3rem, 10vw, 10rem)), 75rem);
+  grid-template: 'telemetry portrait' auto 'heading portrait' auto 'intro portrait' auto / minmax(0, 1.4fr) minmax(0, .85fr);
+  column-gap: clamp(1.7rem, 4vw, 4rem);
+  align-content: center;
+  padding-block: clamp(3.2rem, 7.5svh, 7.3rem);
+  transform: none;
+}
+.portrait-layout .portrait-location {
+  align-self: end;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 clamp(1.9rem, 4.8svh, 3rem);
+  padding: 0;
+  border: 0;
+  color: #dcd2d0;
+  font: 600 .68rem/1.5 var(--type-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.portrait-location .portrait-telemetry-open { color: #e8dbd6; }
+.portrait-location .portrait-telemetry-open::before { display: none; }
+.portrait-location .portrait-telemetry-status { color: #dfdbd5; }
+.portrait-location .portrait-telemetry-status::before {
+  background: #93ceab;
+  box-shadow: 0 0 0 .2rem #93ceab16;
+}
+.portrait-heading { align-self: end; }
+.portrait-opening .portrait-role {
+  display: block;
+  min-height: auto;
+  margin: 0 0 .83rem;
+  color: #ffb59e;
+  font: 650 clamp(.72rem, 1.12vw, .91rem)/1.5 var(--type-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.portrait-opening .portrait-role::before { display: none; }
+.portrait-opening h1 {
+  margin: 0 0 0 -.045em;
+  color: #fff5e6;
+  font: 400 clamp(3rem, 6.45vw, 6.65rem)/1.02 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.074em;
+  white-space: normal;
+  text-wrap: nowrap;
+}
+.portrait-opening .portrait-name-initial {
+  color: #ffa48a;
+  font-style: italic;
+  background: none;
+  margin-inline-start: -.045em;
+}
+.portrait-opening .portrait-intro { padding-top: clamp(1.2rem, 2vw, 1.85rem); }
+.portrait-opening .portrait-lede {
+  color: #e3dfe6;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  line-height: 1.6;
+}
+.portrait-actions { gap: .6rem 1.3rem; margin-top: clamp(1.3rem, 2.4vw, 2.1rem); }
+.portrait-opening .portrait-primary {
+  color: #231b21;
+  background: #ffa58a;
+  min-height: 3rem;
+  padding-inline: 1.28rem;
+  border: 1px solid #ffad95;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.portrait-opening .portrait-primary:hover { background: #ffc4af; color: #231b21; }
+.portrait-opening .portrait-directory {
+  color: #efe8e4;
+  text-decoration: underline;
+  text-decoration-color: #ad837d;
+  text-underline-offset: .32em;
+  text-decoration-thickness: 1px;
+}
+.portrait-opening .portrait-directory:hover { color: #ffb59e; }
+.portrait-opening :is(a, button):focus-visible { outline: 2px solid #ffbd9f; outline-offset: 4px; }
+
+.portrait-opening .portrait-stage {
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 26rem);
+}
+.portrait-stage-media {
+  aspect-ratio: .84;
+  height: auto;
+  border-radius: 43% 43% .4rem .4rem;
+}
+.portrait-stage-media::before {
+  inset: -.48rem -.65rem .48rem .65rem;
+  border: 1px solid #f8b19c9c;
+  transform: none;
+}
+.portrait-frame {
+  border: 1px solid #f7dacc9e;
+  box-shadow: 0 1.8rem 4rem #08091385;
+  background: #b6ab9c;
+}
+.portrait-stage .portrait-photo {
+  object-position: 50% 18%;
+  transform: none;
+}
+.portrait-opening .portrait-orbit, .portrait-opening .portrait-reticles,
+.portrait-opening .portrait-hud-ring, .portrait-opening .portrait-hud-arc { display: none; }
+
+@media (max-width: 760px) {
+  .portrait-opening { min-height: 0; }
+  .portrait-opening::before { background-position: center, center, 64% 48%; }
+  .portrait-layout {
+    width: min(calc(100% - 2.8rem), 32rem);
+    grid-template: 'telemetry' auto 'heading' auto 'portrait' auto 'intro' auto / minmax(0, 1fr);
+    gap: 0;
+    padding-block: 2.1rem 2.5rem;
+  }
+  .portrait-layout .portrait-location { margin-bottom: 1.25rem; font-size: .64rem; }
+  .portrait-opening .portrait-role { font-size: .72rem; margin-bottom: .45rem; }
+  .portrait-opening h1 { font-size: clamp(2.6rem, 10.4vw, 4.8rem); }
+  .portrait-opening .portrait-stage {
+    justify-self: center;
+    width: min(90%, 22rem);
+    margin-block: 1.55rem .4rem;
+  }
+  .portrait-stage-media {
+    aspect-ratio: 1.21;
+    height: auto;
+    border-radius: 40% 40% .35rem .35rem;
+  }
+  .portrait-frame .portrait-photo { object-position: 50% 18%; }
+  .portrait-opening .portrait-intro { padding-top: 1.02rem; }
+  .portrait-actions { margin-top: 1rem; gap: .3rem 1rem; }
+}
+@media (max-width: 390px) {
+  .portrait-layout { width: calc(100% - 2.2rem); }
+  .portrait-opening .portrait-directory { font-size: .79rem; }
+  .portrait-opening .portrait-primary { min-height: 2.75rem; padding-inline: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-opening *, .portrait-opening *::before { animation: none !important; transition: none !important; }
+  .portrait-opening .portrait-stage { transform: none; }
+}
+
   </style>
 </head>
 <body>
@@ -4583,6 +5128,8 @@
     <div class="shell header-inner">
       <a class="wordmark" href="#">Vengadeshan R</a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-extra" href="#selected-work">Work</a>
+        <a class="nav-extra" href="#ai-toolkit">AI toolkit</a>
         <a class="nav-extra" href="#flow-reel">Showreel</a>
         <a class="nav-extra" href="#universe">Stack</a>
         <a href="#profile">Profile</a>
@@ -4612,6 +5159,7 @@
     const libraryFilters = { query: '', category: '' };
     const bySlug = new Map(projects.map(project => [project.slug, project]));
     let stopStudioMotion = null;
+    let stopOrbitGallery = null;
     let stopWorkflowMotion = null;
     let stopTrendingShowcase = null;
     let stopKuttyCompanion = null;
@@ -4682,9 +5230,15 @@
       return `./apps/${encodeURIComponent(slug)}-${idx + 1}.webp`;
     }
 
+    function closeDrawers() {
+      for (const drawer of document.querySelectorAll('.side-preview-backdrop, .ai-drawer-backdrop')) {
+        drawer.querySelector('.side-preview-close, .ai-drawer-close')?.click();
+        drawer.remove();
+      }
+    }
+
     function openSidePreview(project, initialIdx = 0) {
-      document.querySelector('.side-preview-backdrop')?.remove();
-      document.querySelector('.ai-drawer-backdrop')?.remove();
+      closeDrawers();
       let currentIdx = Math.max(0, Math.min(2, initialIdx || 0));
 
       const backdrop = element('div', {
@@ -4778,8 +5332,7 @@
     window.__openSidePreview = openSidePreview;
 
     function openFlowSidePreview(opts) {
-      document.querySelector('.side-preview-backdrop')?.remove();
-      document.querySelector('.ai-drawer-backdrop')?.remove();
+      closeDrawers();
       const backdrop = element('div', {
         className: 'side-preview-backdrop',
         attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': `${opts.title} Flow preview` }
@@ -5012,15 +5565,27 @@
       });
     }
 
+    function disposeHome() {
+      stopStudioMotion?.();
+      stopStudioMotion = null;
+      stopOrbitGallery?.();
+      stopOrbitGallery = null;
+      stopWorkflowMotion?.();
+      stopWorkflowMotion = null;
+      stopTrendingShowcase?.();
+      stopTrendingShowcase = null;
+      stopKuttyCompanion?.();
+      stopKuttyCompanion = null;
+    }
+
     function renderHome() {
       document.title = portfolioTitle;
-      stopStudioMotion?.();
-      stopWorkflowMotion?.();
-      stopTrendingShowcase?.();
-      stopKuttyCompanion?.();
+      disposeHome();
       const opening = renderStudioPortfolio(projects);
       main.replaceChildren(opening, renderProjectLibrary());
       stopStudioMotion = attachStudioMotion(opening);
+      const toolkit = opening.querySelector('#ai-toolkit');
+      if (toolkit) stopOrbitGallery = attachOrbitGallery(toolkit);
       stopWorkflowMotion = attachWorkflowMotion(opening);
       stopTrendingShowcase = attachTrendingShowcase(main, { projects, isPaused: () => workflowPreviewsPaused });
       stopKuttyCompanion = attachKuttyCompanion(main);
@@ -5683,6 +6248,183 @@ function renderCaseStory(project) {
   return section;
 }
 
+const orbitStages = [
+  {
+    name: 'Plan', title: 'Map the workflow.', tools: ['ChatGPT', 'Gemini'],
+    copy: 'A sales enquiry can pass through a buyer, a supplier, and a team lead. I start by mapping who needs to act next.'
+  },
+  {
+    name: 'Build', title: 'Make it work.', tools: ['Codex', 'Antigravity'],
+    copy: 'A lead needs a next step. A quote needs a price. I turn those decisions into screens the team can use.'
+  },
+  {
+    name: 'Review', title: 'Check the handoff.', tools: ['Claude', 'ChatGPT'],
+    copy: 'I follow the task from one person to the next, checking what the interface asks for and what it carries forward.'
+  }
+];
+
+function renderOrbitGallery(videoPath) {
+  const toolNames = [...new Set(orbitStages.flatMap(stage => stage.tools))];
+  const artwork = element('div', {className: 'orbit-art', attrs: {'aria-hidden': 'true'}});
+  artwork.append(element('img', {className: 'orbit-landscape', attrs: {
+    src: './orbit-atlas.webp', alt: '', width: '1672', height: '941', loading: 'lazy', decoding: 'async'
+  }}));
+  if (videoPath) {
+    const video = element('video', {className: 'orbit-film', attrs: {
+      'data-orbit-src': videoPath, playsinline: '', muted: '', loop: '', preload: 'none', tabindex: '-1'
+    }});
+    video.muted = true;
+    artwork.append(video);
+  }
+  const field = element('div', {className: 'orbit-field', children: [
+    element('div', {className: 'orbit-track'}),
+    ...toolNames.map(name => element('span', {className: 'orbit-tool', text: name}))
+  ]});
+  artwork.append(field);
+  const narratives = orbitStages.map((stage, index) => element('div', {
+    className: 'orbit-narrative', attrs: {id: `orbit-chapter-${index}`, ...(index ? {hidden: ''} : {})}, children: [
+      heading(3, stage.title),
+      element('p', {className: 'orbit-copy', text: stage.copy}),
+      element('p', {className: 'orbit-tool-list', text: stage.tools.join('  +  ')})
+    ]
+  }));
+  const navigation = element('div', {className: 'orbit-navigation', attrs: {role: 'group', 'aria-label': 'Choose a workflow stage'}, children:
+    orbitStages.map((stage, index) => element('button', {className: 'orbit-stop', text: stage.name, attrs: {
+      type: 'button', 'aria-controls': `orbit-chapter-${index}`, 'aria-pressed': String(index === 0)
+    }}))
+  });
+  const header = element('div', {className: 'shell orbit-heading', children: [
+    heading(2, 'My AI toolkit', {id: 'orbit-title'}),
+    ...(videoPath ? [element('button', {className: 'orbit-play', text: 'Play film', attrs: {type: 'button', 'aria-pressed': 'false'}})] : [])
+  ]});
+  return element('section', {className: 'orbit-gallery', attrs: {id: 'ai-toolkit', 'aria-labelledby': 'orbit-title'}, children: [
+    element('div', {className: 'orbit-deck', children: [artwork, header,
+      element('div', {className: 'shell orbit-text', children: narratives}),
+      element('div', {className: 'shell orbit-footer', children: [navigation]})
+    ]})
+  ]});
+}
+
+function attachOrbitGallery(section) {
+  const deck = section.querySelector('.orbit-deck');
+  const field = section.querySelector('.orbit-field');
+  const labels = [...field.querySelectorAll('.orbit-tool')];
+  const chapters = [...section.querySelectorAll('.orbit-narrative')];
+  const buttons = [...section.querySelectorAll('.orbit-stop')];
+  const video = section.querySelector('.orbit-film');
+  const playButton = section.querySelector('.orbit-play');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const events = new AbortController();
+  const options = {signal: events.signal};
+  let frame = 0, active = -1, previousProgress = -1;
+  let pinned = false, stickyTop = 0, travel = 0, fieldWidth = 0, fieldHeight = 0;
+  let visible = true, playbackRequested = false;
+
+  function paint(position) {
+    const progress = Math.max(0, Math.min(1, position));
+    if (progress === previousProgress) return;
+    previousProgress = progress;
+    const index = Math.round(progress * (chapters.length - 1));
+    if (index !== active) {
+      active = index;
+      chapters.forEach((chapter, i) => { chapter.hidden = i !== index; });
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      labels.forEach(label => { label.dataset.selected = String(orbitStages[index].tools.includes(label.textContent)); });
+    }
+    const camera = reduced.matches ? 0 : progress;
+    deck.style.setProperty('--orbit-camera', camera.toFixed(4));
+    labels.forEach((label, i) => {
+      const angle = i * 2 * Math.PI / labels.length - 1.4 + camera * Math.PI * 1.15;
+      const depth = (Math.sin(angle) + 1) / 2;
+      const x = Math.cos(angle) * fieldWidth * .355;
+      const y = (Math.sin(angle) * .315 - Math.cos(angle) * .175) * fieldHeight;
+      label.style.setProperty('--orbit-x', `${x.toFixed(1)}px`);
+      label.style.setProperty('--orbit-y', `${y.toFixed(1)}px`);
+      label.style.setProperty('--orbit-scale', (.84 + .18 * depth).toFixed(3));
+      label.style.zIndex = String(Math.round(depth * 10) + 1);
+    });
+  }
+
+  function readPosition() {
+    frame = 0;
+    if (!visible || !pinned) return;
+    paint((stickyTop - section.getBoundingClientRect().top) / travel);
+  }
+
+  function schedule() {
+    if (!frame && visible && pinned) frame = requestAnimationFrame(readPosition);
+  }
+
+  function measure() {
+    const style = getComputedStyle(deck);
+    stickyTop = parseFloat(style.top) || 0;
+    travel = Math.max(section.offsetHeight - deck.offsetHeight, 1);
+    pinned = style.position === 'sticky' && !reduced.matches && travel > 1;
+    fieldWidth = field.clientWidth;
+    fieldHeight = field.clientHeight;
+    previousProgress = -1;
+    if (pinned) readPosition();
+    else paint(Math.max(active, 0) / (chapters.length - 1));
+  }
+
+  function choose(index) {
+    const progress = index / (chapters.length - 1);
+    if (pinned) {
+      const start = window.scrollY + section.getBoundingClientRect().top - stickyTop;
+      window.scrollTo({top: start + progress * travel, behavior: 'smooth'});
+    } else paint(progress);
+  }
+
+  function setFilmState() {
+    if (!video) return;
+    if (playbackRequested && visible && !document.hidden) {
+      if (!video.hasAttribute('src')) video.src = video.dataset.orbitSrc;
+      video.play().catch(error => {
+        if (error.name === 'AbortError' || events.signal.aborted) return;
+        playbackRequested = false;
+        playButton.textContent = 'Play film';
+        playButton.setAttribute('aria-pressed', 'false');
+        deck.classList.remove('orbit-show-film');
+      });
+    } else video.pause();
+    playButton.textContent = playbackRequested ? 'Pause film' : 'Play film';
+    playButton.setAttribute('aria-pressed', String(playbackRequested));
+  }
+
+  buttons.forEach((button, index) => button.addEventListener('click', () => choose(index), options));
+  if (video) {
+    playButton.addEventListener('click', () => {
+      playbackRequested = !playbackRequested;
+      setFilmState();
+    }, options);
+    video.addEventListener('playing', () => deck.classList.add('orbit-show-film'), options);
+    document.addEventListener('visibilitychange', setFilmState, options);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+    setFilmState();
+  });
+  observer.observe(deck);
+  const sizeObserver = new ResizeObserver(measure);
+  sizeObserver.observe(section);
+  sizeObserver.observe(field);
+  window.addEventListener('scroll', schedule, {...options, passive: true});
+  window.addEventListener('resize', measure, {...options, passive: true});
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) { playbackRequested = false; setFilmState(); }
+    measure();
+  }, options);
+  measure();
+  return () => {
+    events.abort();
+    observer.disconnect();
+    sizeObserver.disconnect();
+    cancelAnimationFrame(frame);
+    video?.pause();
+  };
+}
+
 function renderStudioPortfolio(projects) {
   const chapters = [
     ['revoch-crm', 'Sales workflows', 'From a new lead to a customer quote', '#59e7c2', crmPreview],
@@ -5714,154 +6456,37 @@ function renderStudioPortfolio(projects) {
     return video;
   }
 
-  function svgBadge(kind) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '18');
-    svg.setAttribute('height', '18');
-    svg.setAttribute('aria-hidden', 'true');
-    const shape = (tag, attrs) => {
-      const n = document.createElementNS(ns, tag);
-      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-      svg.append(n);
-    };
-    if (kind === 'python') {
-      shape('path', { d: 'M12 2.5c-3 0-2.8 1.3-2.8 1.3v2.4h3v.9H7.6c-2 0-3.1 1.3-3.1 3.5v2.6c0 1.8 1.1 2.9 2.6 2.9h1.2v-2.1c0-1.6 1.2-2.8 2.9-2.8h4c1.3 0 2.3-1 2.3-2.3V5.4c0-1.7-1.4-2.9-3.5-2.9H12Zm-1.5 1.8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z', fill: '#3776AB' });
-      shape('path', { d: 'M12 21.5c3 0 2.8-1.3 2.8-1.3v-2.4h-3v-.9h4.6c2 0 3.1-1.3 3.1-3.5v-2.6c0-1.8-1.1-2.9-2.6-2.9h-1.2V10c0 1.6-1.2 2.8-2.9 2.8h-4c-1.3 0-2.3 1-2.3 2.3v3.5c0 1.7 1.4 2.9 3.5 2.9H12Zm1.5-1.8a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z', fill: '#FFD43B' });
-    } else if (kind === 'react') {
-      shape('circle', { cx: '12', cy: '12', r: '2.1', fill: '#00D8FF' });
-      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
-      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', transform: 'rotate(60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
-      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', transform: 'rotate(-60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
-    } else if (kind === 'kotlin') {
-      shape('polygon', { points: '3.5,3.5 20.5,3.5 12,12 20.5,20.5 3.5,20.5', fill: '#7F52FF' });
-      shape('polygon', { points: '3.5,3.5 12.6,3.5 3.5,12.6', fill: '#0095D5' });
-      shape('polygon', { points: '3.5,20.5 12,12 20.5,20.5', fill: '#F88909' });
-    } else if (kind === 'sql') {
-      shape('ellipse', { cx: '12', cy: '6.2', rx: '6.8', ry: '2.6', fill: '#0EA5E9' });
-      shape('path', { d: 'M5.2 6.2v11.2c0 1.4 3 2.6 6.8 2.6s6.8-1.2 6.8-2.6V6.2', fill: 'none', stroke: '#0284C7', 'stroke-width': '1.7' });
-      shape('path', { d: 'M5.2 11.7c0 1.4 3 2.6 6.8 2.6s6.8-1.2 6.8-2.6', fill: 'none', stroke: '#38BDF8', 'stroke-width': '1.6' });
-    } else if (kind === 'fastapi') {
-      shape('circle', { cx: '12', cy: '12', r: '9.2', fill: '#05998B' });
-      shape('polygon', { points: '13,5.5 7.5,13 11.8,13 10.8,18.5 16.5,11 12.2,11', fill: '#FFFFFF' });
-    } else {
-      shape('path', { d: 'M12 2.5l2.1 5.1 5.1 2.1-5.1 2.1L12 17l-2.1-5.2L4.8 9.7l5.1-2.1L12 2.5Z', fill: '#A855F7' });
-      shape('path', { d: 'M18.4 14.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.3Z', fill: '#38BDF8' });
-    }
-    return svg;
-  }
-
-  const heroTitle = element('h1', {
-    attrs: { id: 'studio-title', tabindex: '-1', 'aria-label': 'Vengadeshan R' },
-    children: [line('Vengadeshan', 'portrait-name-part'), document.createTextNode(' '), line('R', 'portrait-name-initial')]
-  });
   const hero = element('section', {
     className: 'portrait-opening', attrs: { 'data-studio-intro': '', 'aria-labelledby': 'studio-title' },
     children: [
       panel('portrait-aurora', [], { 'aria-hidden': 'true' }),
-      panel('portrait-curtain', [], { 'aria-hidden': 'true' }),
-      element('span', { className: 'hero-arch-watermark', text: 'CREATIVE SYSTEMS', attrs: { 'aria-hidden': 'true' } }),
       panel('shell portrait-layout', [
-        panel('portrait-telemetry', [
-          line('OPEN FOR SOFTWARE & GEN AI ROLES · COIMBATORE / REMOTE', 'portrait-telemetry-open'),
-          panel('portrait-telemetry-right', [
-            line(`${projects.length} LIVE INTERACTIVE SYSTEMS`, 'portrait-telemetry-status'),
-            element('button', { className: 'portrait-replay-chip', text: '⚡ Replay Floor-Smash Hero', attrs: { type: 'button', 'data-replay-hero': '' } })
-          ])
+        panel('portrait-location portrait-telemetry', [
+          line('Coimbatore, India', 'portrait-telemetry-open'),
+          line('Open to software & AI roles', 'portrait-telemetry-status')
         ]),
         panel('portrait-heading', [
-          element('p', {
-            className: 'portrait-role',
-            attrs: { 'aria-label': 'Software Developer & Designer · Generative AI & DTP Team Lead' },
-            children: [
-              line('', 'portrait-role-type', { 'data-role-type': '' }),
-              line('|', 'portrait-cursor', { 'aria-hidden': 'true' })
-            ]
-          }),
-          heroTitle,
-          panel('portrait-prism-line', [], { 'aria-hidden': 'true' })
+          element('p', { className: 'portrait-role', text: 'Software developer · Generative AI & design lead' }),
+          element('h1', { attrs: { id: 'studio-title', tabindex: '-1' }, children: [
+            line('Vengadeshan', 'portrait-name-part'), document.createTextNode(' '), line('R', 'portrait-name-initial')
+          ] })
         ]),
         panel('portrait-stage', [
           panel('portrait-stage-media', [
-            panel('portrait-hud-ring', [], { 'aria-hidden': 'true' }),
-            panel('portrait-hud-arc', [], { 'aria-hidden': 'true' }),
-            panel('portrait-orbit', [line('', 'portrait-orbit-light')], { 'aria-hidden': 'true' }),
-            panel('portrait-frame', [
-              element('img', { className: 'portrait-photo', attrs: {
-                src: './vengadeshan-portrait.webp', alt: 'Vengadeshan R in a navy suit',
-                width: '1234', height: '1275', fetchpriority: 'high', decoding: 'async'
-              } })
-            ]),
-            panel('portrait-reticles', Array.from({ length: 4 }, () => line('')), { 'aria-hidden': 'true' })
-          ]),
-          panel('portrait-chips', [
-            ['python', 'Python · FastAPI', '#1f5ce6'],
-            ['react', 'React · Next.js', '#0284c7'],
-            ['kotlin', 'Kotlin · Compose', '#7c3aed'],
-            ['ai', 'Gen AI · Doc Q&A', '#e24a34'],
-            ['sql', 'Zoho CRM · Deluge', '#0d9488'],
-            ['fastapi', 'DTP · Product Design', '#d97706']
-          ].map(([icon, label, dotColor], idx) => {
-            const chip = element('span', { className: `portrait-chip portrait-chip--${idx + 1}`, children: [
-              element('span', { className: 'portrait-chip-icon', children: [svgBadge(icon)] }),
-              line(label)
-            ] });
-            chip.style.setProperty('--chip-dot', dotColor);
-            return chip;
-          }), { 'aria-hidden': 'true' })
+            panel('portrait-frame', [element('img', { className: 'portrait-photo', attrs: {
+              src: './vengadeshan-portrait.webp', alt: 'Portrait of Vengadeshan R',
+              width: '1234', height: '1275', fetchpriority: 'high', decoding: 'async'
+            } })])
+          ])
         ]),
         panel('portrait-intro', [
-          element('p', { className: 'portrait-lede', text: 'I build CRM platforms, workflow automation, websites, and Android applications for business operations. I lead Generative AI and Desktop Publishing work, bringing software, product design, and print production together.' }),
-          panel('portrait-proof-strip', [
-            element('a', { className: 'portrait-proof-item portrait-proof-item--cobalt', attrs: { href: '#projects' }, children: [element('strong', { text: String(projects.length), attrs: { 'data-count-to': String(projects.length) } }), line('Interactive software demos')] }),
-            element('a', { className: 'portrait-proof-item portrait-proof-item--coral', attrs: { href: '#flow-reel' }, children: [element('strong', { text: '9', attrs: { 'data-count-to': '9' } }), line('Google Flow scenes')] }),
-            element('a', { className: 'portrait-proof-item portrait-proof-item--teal', attrs: { href: '#profile' }, children: [element('strong', { text: '8 Suites', attrs: { 'data-count-to': '8', 'data-count-suffix': ' Suites' } }), line('CRM · AI · Web · Print')] })
-          ]),
+          element('p', { className: 'portrait-lede', text: 'I built the CRM my colleagues use to turn enquiries into quotes. I also make Android tools that understand Tamil, English, and Thanglish.' }),
           panel('portrait-actions', [
-            element('button', { className: 'studio-button portrait-primary magnetic-cta', attrs: { type: 'button', 'data-studio-enter': '', 'aria-controls': 'selected-work' }, children: [line('Explore selected work'), line('↓', 'studio-arrow')] }),
-            element('button', { className: 'studio-button portrait-ai-cta magnetic-cta', text: '✦ Ask Vhenix AI', attrs: { type: 'button', 'data-ai-open': '' } }),
-            link(`All ${projects.length} projects →`, '#projects', 'portrait-directory'),
-            link('Experience ↓', '#profile', 'portrait-directory')
-          ]),
-          element('button', {
-            className: 'portrait-reel-card magnetic-cta',
-            attrs: { type: 'button', 'data-studio-enter-reel': '', 'aria-label': 'Jump to interactive Google Flow side-by-side showcase' },
-            children: [
-              panel('portrait-reel-glyph', [line('▶')], { 'aria-hidden': 'true' }),
-              panel('portrait-reel-copy', [
-                line('GOOGLE FLOW · MATCHED MOTION SUITE', 'portrait-reel-kicker'),
-                element('strong', { text: 'Explore Flow Videos Side-by-Side' }),
-                line('Coding laptop, AI holograms, coupe stance & scroll bike ↓', 'portrait-reel-hint')
-              ])
-            ]
-          })
+            link('Explore selected work ↓', '#selected-work', 'studio-button portrait-primary'),
+            link(`All ${projects.length} projects ↗`, '#projects', 'portrait-directory'),
+            link('Watch the films', '#flow-reel', 'portrait-directory')
+          ])
         ])
-      ])
-    ]
-  });
-
-  function marqueeTrack(items, hidden = false) {
-    return panel('trend-marquee-track', items.map(text => element('span', { className: 'trend-marquee-chip', text })), hidden ? { 'aria-hidden': 'true' } : {});
-  }
-  const marqueeTop = [
-    `${projects.length} Interactive Systems`, 'Google Flow Showreel', 'REVOCH CRM',
-    'VHENIX AI · Tamil & English', 'Market Ultra Pro', 'Document Evidence Lab',
-    'Zoho CRM & Deluge', 'IndiaMART APIs'
-  ];
-  const marqueeBottom = [
-    'Python · Flask · FastAPI', 'React · Next.js · TypeScript', 'Kotlin Multiplatform · Compose',
-    'PostgreSQL · SQLite', 'Generative AI Team Lead', 'DTP & Print Production', 'Coimbatore · Tamil Nadu'
-  ];
-  const ticker = element('div', {
-    className: 'trend-marquee-band',
-    attrs: { 'aria-label': 'Capabilities and portfolio highlights' },
-    children: [
-      panel('trend-marquee-row trend-marquee-row--royal', [
-        panel('trend-marquee-rail trend-marquee-rail--fwd', [marqueeTrack(marqueeTop, false), marqueeTrack(marqueeTop, true)])
-      ]),
-      panel('trend-marquee-row', [
-        panel('trend-marquee-rail trend-marquee-rail--rev', [marqueeTrack(marqueeBottom, false), marqueeTrack(marqueeBottom, true)])
       ])
     ]
   });
@@ -5869,11 +6494,11 @@ function renderStudioPortfolio(projects) {
   function buildBentoShowreel() {
     const flowClips = [
       {
-        tab: '01 Coding',
+        tab: 'Coding',
         badge: 'FLOW 01 // FULL-STACK ARCHITECTURE',
         src: './flow-coding.mp4',
         portrait: true,
-        title: 'Full-Stack Coding & CRM Delivery',
+        title: 'From enquiry to quote',
         desc: 'Architecting offline-capable CRM workflows, FastAPI services, and responsive web catalogues across 35 production-inspired walkthroughs.',
         bullets: ['Python, Flask, FastAPI & TypeScript stacks', 'Zero-login browser synthetic demos', 'Custom internal lead & billing engines'],
         tags: ['Python', 'React', 'Next.js', 'SQLite'],
@@ -5881,11 +6506,11 @@ function renderStudioPortfolio(projects) {
         href: '#selected-work'
       },
       {
-        tab: '02 AI Studio',
+        tab: 'AI studio',
         badge: 'FLOW 02 // GEN AI & DTP TEAM LEAD',
         src: './flow-studio-lead.mp4',
         portrait: false,
-        title: 'Holographic AI & Design Leadership',
+        title: 'Inside the AI studio',
         desc: 'Leading Generative AI and Desktop Publishing teams in Coimbatore since Feb 2024—uniting AI specs, video production, and brand catalogues.',
         bullets: ['ChatGPT, Gemini, Claude & Codex flows', 'CorelDRAW, Photoshop, Illustrator & Filmora', 'Brochures, catalogues & export content'],
         tags: ['Gen AI Lead', 'CorelDRAW', 'Filmora'],
@@ -5893,7 +6518,7 @@ function renderStudioPortfolio(projects) {
         href: '#ai-concierge'
       },
       {
-        tab: '03 Tech Orbs',
+        tab: 'Tech orbs',
         badge: 'FLOW 03 // INTEGRATIONS & AUTOMATION',
         src: './flow-orbs.mp4',
         portrait: true,
@@ -5901,11 +6526,11 @@ function renderStudioPortfolio(projects) {
         desc: 'Connecting supplier price discovery, automated lead callbacks, and marketplace listings into transparent multi-team pipelines.',
         bullets: ['Zoho CRM workflows & custom Deluge scripts', 'IndiaMART product catalogues & API bridging', 'Google Apps Script & real-time quote sync'],
         tags: ['Zoho CRM', 'Deluge', 'IndiaMART API'],
-        cta: 'Inspect 3D Stack Galaxy ↓',
+        cta: 'Explore the tools ↓',
         href: '#universe'
       },
       {
-        tab: '04 Executive',
+        tab: 'Executive',
         badge: 'FLOW 04 // PROVEN BUSINESS IMPACT',
         src: './flow-car-stance.mp4',
         portrait: false,
@@ -5913,11 +6538,11 @@ function renderStudioPortfolio(projects) {
         desc: 'Grounded in real manufacturing and print-house delivery across Classsic Cards & Sealand Knit Wears before scaling full-stack software.',
         bullets: ['99% inventory & GRN record accuracy', '30% faster purchase bill processing', '20% lower store & operational costs'],
         tags: ['ERP Ops', '99% GRN', 'BBA 2018-21'],
-        cta: 'Read Full Résumé ↓',
+        cta: 'Explore my experience ↓',
         href: '#profile'
       },
       {
-        tab: '05 Bike Stop',
+        tab: 'Arrival',
         badge: 'FLOW 05 // SPEED & EXECUTION',
         src: './flow-bike-arrive.mp4',
         portrait: false,
@@ -5929,13 +6554,13 @@ function renderStudioPortfolio(projects) {
         href: projectPath('revoch-crm')
       },
       {
-        tab: '06 Bike Scrub',
+        tab: 'The ride',
         badge: 'FLOW 06 // INTERACTIVE TIMELINE SCRUB',
         src: './flow-bike-ride.mp4',
         portrait: false,
         scrub: true,
-        title: 'Boulevard Cruise (Interactive Scrubber)',
-        desc: 'Smooth keyframe stream built for instant forward and reverse motion control—drag the timeline slider or enable Scroll-Sync below to steer frame-by-frame.',
+        title: 'A ride through the boulevard',
+        desc: 'Turn on scroll sync and move down the page to ride forward. Scroll up to retrace the route.',
         bullets: ['Instant bidirectional frame scrubbing', 'Scroll-Sync toggle drives bike as you scroll', 'Click stage anytime for expanded side preview'],
         tags: ['Interactive Scrub', 'Scroll-Sync', '16:9 Flow'],
         cta: 'Browse 35 App Previews ↓',
@@ -5981,7 +6606,7 @@ function renderStudioPortfolio(projects) {
     sideCta.setAttribute('data-theater-link', '');
     const sidePopBtn = element('button', {
       className: 'bento-pop-btn',
-      text: 'Side Preview ⤢',
+      text: 'Expand preview ↗',
       attrs: { type: 'button', 'data-theater-pop': '' }
     });
     const narrativeCol = panel('bento-story-panel', [
@@ -6000,7 +6625,7 @@ function renderStudioPortfolio(projects) {
         panel('bento-theater-bar', [
           panel('bento-clip-tabs', flowClips.map((clip, idx) => element('button', {
             className: 'bento-clip-btn',
-            text: clip.tab,
+            children: [line('', 'film-thumbnail', { 'aria-hidden': 'true', style: `--film-position:${idx * 20}%` }), line(clip.tab, 'film-name')],
             attrs: {
               type: 'button',
               'aria-pressed': String(idx === 0),
@@ -6012,90 +6637,21 @@ function renderStudioPortfolio(projects) {
     });
     theaterCard.__flowClips = flowClips;
 
-    const catCounts = new Map();
-    for (const p of projects) catCounts.set(p.category, (catCounts.get(p.category) || 0) + 1);
-    const topCats = [...catCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
-
-    const sideCol = panel('bento-side-col', [
-      element('article', {
-        className: 'bento-tile bento-spotlight-card tilt-glare',
-        attrs: { 'data-reveal': '' },
-        children: [
-          element('span', { className: 'profile-badge', text: 'FEBRUARY 2024 – PRESENT · TEAM LEAD' }),
-          heading(3, 'Engineering Meets Generative AI & Print'),
-          element('p', { text: 'Leading Generative AI and Desktop Publishing in Coimbatore alongside catalogue websites, internal CRM tools, Android callbacks, Zoho/Deluge workflows, and IndiaMART integrations.' }),
-          panel('bento-chip-cloud', ['Zoho CRM', 'Deluge', 'IndiaMART APIs', 'Gen AI Lead', 'DTP & Brochures'].map(t => element('span', { text: t }))),
-          link('Career timeline & full stack ↓', '#profile', 'portrait-directory')
-        ]
-      }),
-      element('article', {
-        className: 'bento-tile bento-stats-card tilt-glare',
-        attrs: { 'data-reveal': '' },
-        children: [
-          panel('bento-stats-top', [
-            element('span', { className: 'bento-stats-num', text: String(projects.length) }),
-            element('span', { className: 'profile-badge', text: 'SYNTHETIC DEMOS · ZERO BACKEND' })
-          ]),
-          panel('bento-bars', topCats.map(([cat, total]) => {
-            const row = panel('bento-bar-row', [
-              element('span', { text: cat }),
-              panel('bento-bar-track', [Object.assign(document.createElement('div'), { className: 'bento-bar-fill' })]),
-              element('span', { text: String(total) })
-            ]);
-            row.querySelector('.bento-bar-fill').style.width = `${Math.round((total / projects.length) * 100)}%`;
-            return row;
-          })),
-          link(`Search all ${projects.length} interactive workflows →`, '#projects', 'portrait-directory')
-        ]
-      })
-    ]);
-
-    const miniShowcases = [
-      ['revoch-crm', 'SIDE-BY-SIDE // CODING', './flow-coding.mp4', 'Full-Stack Software Systems', 'Python, React & SQLite workflows alongside live CRM sales & quote UIs.', 'revoch-crm'],
-      ['vhenix-ai', 'SIDE-BY-SIDE // AI STUDIO', './flow-studio-lead.mp4', 'Generative AI & Voice UX', 'Holographic analytics, Tamil/Thanglish/English voice AI & document QA.', 'vhenix-ai'],
-      ['profile', 'SIDE-BY-SIDE // OPERATIONS', './flow-car-stance.mp4', '99% ERP & Print Leadership', '3+ years design, GRN inventory accuracy, billing & DTP campaign execution.', null]
-    ].map(([slug, tag, src, title, copy, projSlug]) => {
-      const isPortraitClip = src.includes('flow-coding');
-      const card = element('article', {
-        className: 'bento-tile bento-clip-card bento-clip-card--clean tilt-glare',
-        attrs: { 'data-reveal': '' },
-        children: [
-          panel(`bento-clip-media${isPortraitClip ? ' is-portrait-clip' : ''}`, [
-            loopVideo(src),
-            element('span', { className: 'bento-clip-tag', text: tag })
-          ]),
-          panel('bento-clip-body', [
-            element('h3', { text: title }),
-            element('p', { text: copy }),
-            panel('bento-clip-actions', [
-              element('button', {
-                className: 'bento-mini-preview-btn',
-                text: 'Side Preview ⤢',
-                attrs: { type: 'button', 'data-open-flow': src, 'data-open-title': title, 'data-open-badge': tag, 'data-open-desc': copy, 'data-open-href': projSlug ? projectPath(projSlug) : '#profile' }
-              }),
-              link(projSlug ? 'Open App ↗' : 'View Résumé ↓', projSlug ? projectPath(projSlug) : '#profile', 'bento-mini-link')
-            ])
-          ])
-        ]
-      });
-      return card;
-    });
-
     return element('section', {
       className: 'shell bento-reel-section',
       attrs: { id: 'flow-reel', 'aria-labelledby': 'bento-reel-heading' },
       children: [
         panel('bento-head', [
           element('div', { children: [
-            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'GOOGLE FLOW · SIDE-BY-SIDE SHOWCASE' })] }),
-            heading(2, 'Matched motion beside every discipline', { id: 'bento-reel-heading', tabindex: '-1' })
+            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'Motion design' })] }),
+            heading(2, 'The screening room', { id: 'bento-reel-heading', tabindex: '-1' })
           ] }),
           panel('bento-head-right', [
-            element('p', { className: 'bento-head-note', text: 'Each verified Google Flow scene sits cleanly beside its matching story—zero distracting video backgrounds behind text.' }),
+            element('p', { className: 'bento-head-note', text: 'Pick a scene. Drag its timeline or let your scroll move the camera.' }),
             panel('', [], { 'data-global-playback-slot': '' })
           ])
         ]),
-        panel('bento-grid', [theaterCard, sideCol, ...miniShowcases])
+        panel('bento-grid screening-grid', [theaterCard])
       ]
     });
   }
@@ -6116,8 +6672,8 @@ function renderStudioPortfolio(projects) {
         panel('shell', [
           panel('universe-header', [
             element('div', { children: [
-              element('p', { className: 'universe-kicker', text: 'CREATIVE UNIVERSE · 3D ORBIT' }),
-              heading(2, 'Tools orbiting one workflow', { id: 'universe-heading', tabindex: '-1' })
+              element('p', { className: 'universe-kicker', text: 'Skills and projects' }),
+              heading(2, 'Explore my technical stack', { id: 'universe-heading', tabindex: '-1' })
             ] }),
             panel('universe-controls', [
               ...focusOptions.map(([key, label], idx) => element('button', {
@@ -6144,7 +6700,7 @@ function renderStudioPortfolio(projects) {
           panel('universe-readout', [
             element('p', {
               className: 'universe-caption',
-              text: 'Full workflow: software engineering, CRM/API integrations, Generative AI leadership, and Desktop Publishing delivery. Click any orbiting badge to inspect related apps.',
+              text: 'Select a tool to see the projects where I used it.',
               attrs: { 'data-universe-caption': '', role: 'status', 'aria-live': 'polite' }
             }),
             panel('universe-matches', [], { 'data-universe-matches': '' })
@@ -6154,7 +6710,7 @@ function renderStudioPortfolio(projects) {
     });
   }
 
-  const opening = panel('studio-opening', [hero, ticker, buildBentoShowreel(), buildStackUniverse()]);
+  const opening = panel('studio-opening', [hero, renderOrbitGallery('./flow-orbs.mp4')]);
   if (!chapters.length) {
     hero.querySelector('[data-studio-enter]').hidden = true;
     return opening;
@@ -6162,7 +6718,7 @@ function renderStudioPortfolio(projects) {
 
   const number = index => String(index + 1).padStart(2, '0');
   const scenes = chapters.map((chapter, index) => {
-    const scene = panel('studio-scene', [makeVisual(chapter), element('p', { className: 'studio-scene-caption', children: [line(`MOD.${number(index)} // ${chapter.project.name}`), line('Interactive module')] })], { 'data-studio-scene': '' });
+    const scene = panel('studio-scene', [makeVisual(chapter), element('p', { className: 'studio-scene-caption', children: [line(chapter.project.name), line(chapter.discipline)] })], { 'data-studio-scene': '' });
     scene.dataset.studioActive = String(index === 0);
     scene.style.setProperty('--scene-accent', chapter.accent);
     return scene;
@@ -6180,7 +6736,7 @@ function renderStudioPortfolio(projects) {
         element('ul', { className: 'studio-stack', attrs: { 'aria-label': 'Technologies' }, children: project.stack.map(text => element('li', { text })) }),
         panel('studio-step-links', [
           element('a', { className: 'studio-case-link', attrs: { href: projectPath(project.slug), 'aria-label': `Open case study for ${project.name}` }, children: [line('Case study & demo'), line('↗', 'studio-arrow')] }),
-          element('button', { className: 'studio-preview-btn', text: 'Side Preview ⤢', attrs: { type: 'button', 'data-open-slug': project.slug } })
+          element('button', { className: 'studio-preview-btn', text: 'Expand preview ↗', attrs: { type: 'button', 'data-open-slug': project.slug } })
         ])
       ]), panel('studio-inline-scene', [makeVisual(chapter)], { 'aria-hidden': 'true' })]
     });
@@ -6208,7 +6764,7 @@ function renderStudioPortfolio(projects) {
       panel('studio-index-link', [link(`Browse all ${projects.length} projects ↗`, '#projects', 'studio-button studio-outline')])
     ]
   });
-  opening.append(showcase, renderProfileSection(projects));
+  opening.append(showcase, buildBentoShowreel(), buildStackUniverse(), renderProfileSection(projects));
   return opening;
 
   function renderProfileSection(allProjects) {
@@ -6350,6 +6906,17 @@ function renderStudioPortfolio(projects) {
     beamGrad.append(mkSvg('stop', { offset: '100%', 'stop-color': '#fef08a', 'stop-opacity': '0' }));
     defs.append(grad, beamGrad);
 
+    const skylineGroup = mkSvg('g', { class: 'journey-skyline' });
+    skylineGroup.append(
+      mkSvg('path', { d: 'M18 96 Q75 44 138 92 Q180 62 232 95', fill: '#3b82f618', stroke: '#3b82f636', 'stroke-width': '1.2' }),
+      mkSvg('path', { d: 'M315 88 L334 62 L352 78 L372 58 L392 78 L412 62 L430 88 Z', fill: '#f9731618', stroke: '#f9731638', 'stroke-width': '1.1' }),
+      mkSvg('path', { d: 'M625 78 L644 38 L663 78 M635 66 L653 66', fill: '#a855f71c', stroke: '#a855f744', 'stroke-width': '1.2' }),
+      mkSvg('rect', { x: '868', y: '34', width: '16', height: '42', rx: '2', fill: '#0d94881a', stroke: '#0d948844', 'stroke-width': '1.1' }),
+      mkSvg('rect', { x: '890', y: '22', width: '20', height: '54', rx: '2', fill: '#2244d620', stroke: '#2244d652', 'stroke-width': '1.2' }),
+      mkSvg('rect', { x: '916', y: '38', width: '15', height: '38', rx: '2', fill: '#0d94881a', stroke: '#0d948844', 'stroke-width': '1.1' })
+    );
+
+    const roadShadow = mkSvg('path', { d: roadD, fill: 'none', stroke: '#2244d624', 'stroke-width': '34', 'stroke-linecap': 'round' });
     const roadBase = mkSvg('path', { class: 'journey-road-base', d: roadD });
     const roadDash = mkSvg('path', { class: 'journey-road-dash', d: roadD });
     const arcPath = mkSvg('path', { class: 'journey-path', d: roadD });
@@ -6379,7 +6946,7 @@ function renderStudioPortfolio(projects) {
       carGroup.append(wheel);
     }
 
-    arcSvg.append(defs, roadBase, roadDash, arcPath, stopsLayer, carGroup);
+    arcSvg.append(defs, skylineGroup, roadShadow, roadBase, roadDash, arcPath, stopsLayer, carGroup);
 
     const dialSvg = mkSvg('svg', { class: 'journey-dial-svg', viewBox: '0 0 120 120', 'aria-hidden': 'true' });
     dialSvg.append(
@@ -6419,9 +6986,15 @@ function renderStudioPortfolio(projects) {
     const analogHud = panel('journey-analog-hud', [
       panel('journey-dial-box', [dialSvg]),
       panel('journey-odometer-copy', [
-        element('span', { className: 'journey-odo-kicker', text: 'ANALOG CHRONO // ODOMETER' }),
+        element('span', { className: 'journey-odo-kicker', text: 'GT CHRONO // ODOMETER' }),
         element('strong', { className: 'journey-odo-year', text: '2018', attrs: { 'data-journey-year': '' } }),
         element('span', { className: 'journey-odo-mode', text: '2018 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } }),
+        panel('journey-telemetry-row', [
+          element('span', { text: 'GEAR' }),
+          element('strong', { text: 'G1', attrs: { 'data-journey-gear': '' } }),
+          element('span', { text: 'SPEED' }),
+          element('strong', { text: '32 KM/H', attrs: { 'data-journey-speed': '' } })
+        ]),
         driveBtn
       ])
     ]);
@@ -6482,7 +7055,7 @@ function renderStudioPortfolio(projects) {
           element('span', { className: 'concave-cat', text: proj.category }),
           element('strong', { text: proj.name }),
           element('p', { text: proj.summary }),
-          element('span', { className: 'concave-go', text: 'Click screenshot for Side Preview ⤢' })
+          element('span', { className: 'concave-go', text: 'Preview screens ↗' })
         ]
       })] : [];
     });
@@ -6493,10 +7066,10 @@ function renderStudioPortfolio(projects) {
       children: [
         panel('concave-wall-head', [
           element('div', { children: [
-            element('span', { className: 'profile-badge', text: 'FEATURED 08 CASE STUDIES · CURVED 3D WALL', attrs: { style: 'color:#9cebe0;' } }),
-            heading(3, 'Featured interactive case wall', { id: 'spotlight-wall-heading' })
+            element('span', { className: 'profile-badge', text: 'Project gallery', attrs: { style: 'color:#9cebe0;' } }),
+            heading(3, 'Inside the applications', { id: 'spotlight-wall-heading' })
           ] }),
-          element('p', { text: 'Click any tile screenshot to slide open its 3-screen Side Preview Box, or inspect the interactive case study directly.' }),
+          element('p', { text: 'Select a project for a walkthrough of three screens.' }),
           element('button', { className: 'concave-mode-btn', text: 'Flat Grid View', attrs: { type: 'button', 'data-concave-toggle': '', 'aria-pressed': 'false' } })
         ]),
         panel('concave-stage', [panel('concave-grid', spotlightCards)]),
@@ -6524,10 +7097,10 @@ function renderStudioPortfolio(projects) {
       children: [
         panel('profile-head', [
           element('div', { children: [
-            element('p', { className: 'profile-eyebrow', text: 'COMPLETE PROFILE · EXPERIENCE & CRAFT' }),
-            heading(2, 'Experience, stack & production', { id: 'profile-heading', tabindex: '-1' })
+            element('p', { className: 'profile-eyebrow', text: 'Professional background' }),
+            heading(2, 'From print to software', { id: 'profile-heading', tabindex: '-1' })
           ] }),
-          element('p', { className: 'profile-head-note', text: 'Grounded in real instrumentation-industry delivery, software engineering, and print production—kept distinct from fictionalized browser demos.' })
+          element('p', { className: 'profile-head-note', text: 'My work in purchasing, print production, and ERP records shapes how I build software for the people who use it.' })
         ]),
         hireGrid,
         execBanner,
@@ -6546,7 +7119,7 @@ function renderStudioPortfolio(projects) {
                 className: 'profile-bullets',
                 children: currentHighlights.map(item => element('li', { text: item }))
               }),
-              element('p', { className: 'profile-privacy-note', text: 'Employer branding, internal CRM records, customer/supplier details, phone numbers, and private email remain omitted on this public portfolio.' })
+              link('Explore the CRM demo ↗', projectPath('revoch-crm'), 'portrait-directory')
             ]
           }),
           panel('profile-side-stack', [
@@ -7416,6 +7989,8 @@ function attachTrendingShowcase(root, options = {}) {
     const dialArcEl = journey.querySelector('.journey-dial-arc');
     const odoYearEl = journey.querySelector('[data-journey-year]');
     const odoModeEl = journey.querySelector('[data-journey-mode]');
+    const odoGearEl = journey.querySelector('[data-journey-gear]');
+    const odoSpeedEl = journey.querySelector('[data-journey-speed]');
     const driveBtn = journey.querySelector('[data-journey-drive]');
     const jCards = [...journey.querySelectorAll('[data-journey-idx]')];
 
@@ -7507,6 +8082,11 @@ function attachTrendingShowcase(root, options = {}) {
         }
       });
       if (odoModeEl && stopsData[nearestIdx]) odoModeEl.textContent = stopsData[nearestIdx].tag;
+      if (odoGearEl) odoGearEl.textContent = `G${nearestIdx + 1}`;
+      if (odoSpeedEl) {
+        const kmh = Math.round(32 + u * 96 + (autoDriving ? 14 : 0));
+        odoSpeedEl.textContent = `${kmh} KM/H`;
+      }
       jCards.forEach((c, idx) => c.classList.toggle('is-active-stop', idx === nearestIdx));
       stopDots.forEach((dot, idx) => dot.ring.classList.toggle('is-lit', u >= dot.t - 0.03 || idx === nearestIdx));
     }
@@ -7808,6 +8388,12 @@ function attachTrendingShowcase(root, options = {}) {
       canvas.width = width;
       canvas.height = height;
     }
+    if (stage && coreEl) {
+      const cRect = canvas.getBoundingClientRect();
+      const kRect = coreEl.getBoundingClientRect();
+      canvas._coreX = kRect.left - cRect.left + kRect.width * 0.5;
+      canvas._coreY = kRect.top - cRect.top + kRect.height * 0.5;
+    }
   }
 
   function layoutOrbit(stepDelta) {
@@ -7880,12 +8466,16 @@ function attachTrendingShowcase(root, options = {}) {
     for (const n of nodes) {
       const depth = (Math.sin(n.a) + 1) / 2;
       const scale = compact ? (0.88 + depth * 0.12) : (0.88 + depth * 0.16);
+      n.item._cx = n.x;
+      n.item._cy = n.y;
+      n.item._depth = depth;
       n.item.el.style.transform = `translate(-50%, -50%) translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       n.item.el.style.opacity = (0.91 + depth * 0.09).toFixed(2);
       n.item.el.style.zIndex = depth > 0.5 ? '4' : '2';
     }
   }
 
+  let tetherPulse = 0;
   function drawConstellation(move) {
     if (!ctx || !canvas) return;
     const w = canvas.width;
@@ -7893,6 +8483,38 @@ function attachTrendingShowcase(root, options = {}) {
     ctx.clearRect(0, 0, w, h);
     const speedFactor = 1 + Math.min(scrollVelocity * 0.08, 3.2);
     scrollVelocity *= 0.9;
+    if (move) tetherPulse = (tetherPulse + 0.025 * speedFactor) % 1;
+
+    if (tiles.length) {
+      if (canvas._coreX === undefined) resizeCanvas();
+      const cx = canvas._coreX ?? w * 0.62;
+      const cy = canvas._coreY ?? h * 0.52;
+      for (const item of tiles) {
+        if (item._cx === undefined || item.el.classList.contains('is-dimmed')) continue;
+        const tx = cx + item._cx;
+        const ty = cy + item._cy;
+        const highlighted = item.el.classList.contains('is-highlighted') || item.el.getAttribute('aria-pressed') === 'true';
+        const alpha = highlighted ? 0.42 : (0.07 + (item._depth || 0.5) * 0.11);
+        ctx.strokeStyle = highlighted ? `rgba(255, 154, 131, ${alpha})` : `rgba(92, 231, 214, ${alpha})`;
+        ctx.lineWidth = highlighted ? 1.55 : 0.85;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        const mx = (cx + tx) * 0.5;
+        const my = (cy + ty) * 0.5 - 16;
+        ctx.quadraticCurveTo(mx, my, tx, ty);
+        ctx.stroke();
+        if (highlighted || (item._depth || 0) > 0.72) {
+          const u = tetherPulse;
+          const inv = 1 - u;
+          const px = inv * inv * cx + 2 * inv * u * mx + u * u * tx;
+          const py = inv * inv * cy + 2 * inv * u * my + u * u * ty;
+          ctx.fillStyle = highlighted ? '#ff9a83' : '#9cebe0';
+          ctx.beginPath();
+          ctx.arc(px, py, highlighted ? 2.4 : 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
 
     const coords = [];
     for (const d of dots) {
@@ -9286,14 +9908,9 @@ function attachKuttyCompanion(root) {
     introTimer = window.setTimeout(finishIntro, 4700);
   }
 
-  const shouldPlayIntro = !reduced.matches && window.scrollY < 90 && (!location.hash || location.hash === '#studio-title');
-  if (shouldPlayIntro) {
-    launchIntroStage();
-  } else {
-    companion.classList.add('is-visible');
-    if (!reduced.matches && !window.workflowPreviewsPaused) {
-      miniVideo.play().catch(() => {});
-    }
+  companion.classList.add('is-visible');
+  if (!reduced.matches && !window.workflowPreviewsPaused) {
+    miniVideo.play().catch(() => {});
   }
 
   let popTimer = null;
@@ -9498,14 +10115,7 @@ function attachKuttyCompanion(root) {
     }
 
     function renderCase(project) {
-      stopStudioMotion?.();
-      stopStudioMotion = null;
-      stopWorkflowMotion?.();
-      stopWorkflowMotion = null;
-      stopTrendingShowcase?.();
-      stopTrendingShowcase = null;
-      stopKuttyCompanion?.();
-      stopKuttyCompanion = null;
+      disposeHome();
       document.title = `${project.name} | ${portfolioTitle}`;
       const parent = bySlug.get(project.parent);
       const related = (project.related || []).map(slug => bySlug.get(slug)).filter(Boolean);
@@ -9553,24 +10163,34 @@ function attachKuttyCompanion(root) {
       main.replaceChildren(...sections);
     }
 
-    const sectionHashes = ['#studio-title', '#flow-reel', '#universe', '#selected-work', '#profile', '#spotlight-wall', '#projects'];
+    const sectionAliases = new Map([
+      ['#home', 'studio-title'], ['#cinema-title', 'studio-title'],
+      ['#work', 'selected-work'], ['#cinema-work-title', 'selected-work'],
+      ['#showreel', 'flow-reel'], ['#stack', 'universe'],
+      ['#about', 'profile'], ['#experience', 'profile'], ['#contact', 'finale-credits']
+    ]);
 
-    function focusSection(selector) {
+    function sectionTarget(hash) {
+      if (!hash.startsWith('#') || hash.startsWith('#project/')) return null;
+      return document.getElementById(hash.slice(1)) ?? document.getElementById(sectionAliases.get(hash) || '');
+    }
+
+    function focusSection(target) {
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-      if (selector === '#studio-title') {
-        document.querySelector('#studio-title')?.focus({ preventScroll: true });
+      if (target.id === 'studio-title') {
+        target.focus({ preventScroll: true });
         window.scrollTo({ top: 0, behavior });
         return;
       }
-      const target = document.querySelector(selector);
-      if (!target) return;
-      target.querySelector('h2[tabindex], h3[tabindex]')?.focus({ preventScroll: true });
+      const heading = document.getElementById(target.getAttribute('aria-labelledby') || '') ||
+        target.querySelector('h2, h3') || target;
+      if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'start', behavior });
     }
 
     function renderRoute({ change = false } = {}) {
-      document.querySelector('.side-preview-backdrop')?.remove();
-      document.querySelector('.ai-drawer-backdrop')?.remove();
+      closeDrawers();
       const hash = location.hash;
       let project;
       if (hash.startsWith('#project/')) {
@@ -9581,9 +10201,12 @@ function attachKuttyCompanion(root) {
       if (project) renderCase(project);
       else if (!stopStudioMotion) renderHome();
 
-      if (sectionHashes.includes(hash)) {
+      const section = sectionTarget(hash);
+      if (hash === '#ai-concierge') {
+        document.querySelector('.nav-ai-btn').click();
+      } else if (section) {
         requestAnimationFrame(() => {
-          if (location.hash === hash) focusSection(hash);
+          if (location.hash === hash) focusSection(section);
         });
       } else {
         if (change) main.querySelector('h1').focus({ preventScroll: true });
@@ -9595,28 +10218,26 @@ function attachKuttyCompanion(root) {
       event.preventDefault();
       main.focus();
     });
-    for (const targetHash of ['#flow-reel', '#universe', '#profile', '#projects']) {
-      document.querySelector(`.nav-links a[href="${targetHash}"]`)?.addEventListener('click', event => {
-        if (location.hash === targetHash) {
-          event.preventDefault();
-          focusSection(targetHash);
-        }
-      });
-    }
-    main.addEventListener('click', event => {
-      const linkEl = event.target?.closest?.('.hud-dock a[href^="#"], .bento-open-case[href^="#"], .portrait-directory[href^="#"], .finale-btn[href^="#"]');
-      if (!linkEl) return;
-      const targetHash = linkEl.getAttribute('href');
-      if (sectionHashes.includes(targetHash) && location.hash === targetHash) {
+    document.querySelector('.nav-ai-btn').addEventListener('click', () => {
+      if (!stopStudioMotion) location.hash = '#ai-concierge';
+    });
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const targetHash = event.target.closest?.('a[href^="#"]')?.getAttribute('href');
+      if (!targetHash || targetHash !== location.hash) return;
+      const target = sectionTarget(targetHash);
+      if (target) {
         event.preventDefault();
-        focusSection(targetHash);
+        focusSection(target);
+      } else if (targetHash === '#ai-concierge') {
+        event.preventDefault();
+        document.querySelector('.nav-ai-btn').click();
       }
     });
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('pageshow', () => {
-      if (sectionHashes.includes(location.hash)) {
-        requestAnimationFrame(() => focusSection(location.hash));
-      }
+      const target = sectionTarget(location.hash);
+      if (target) requestAnimationFrame(() => focusSection(target));
     });
     window.addEventListener('hashchange', () => renderRoute({ change: true }));
     renderRoute();
