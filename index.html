@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-28fw0uFxuKk/f5Ork6ZZZhSzsKy+kI0fqt9BTOy5xAY='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-9HbPTppIj3+UBcFsFKkqFEtq7B6u4mLbA6tRABBm+M0='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -2401,7 +2401,7 @@
     gap: var(--wf-column-gap);
   }
   .wf-scene .studio-crm-lane {
-    min-height: clamp(8.2rem, 13vw, 10.6rem);
+    padding-bottom: clamp(4.8rem, 8.8vw, 6.4rem);
   }
   .wf-scene .studio-lead-0 {
     position: relative;
@@ -7707,7 +7707,7 @@ function attachTrendingShowcase(root, options = {}) {
   }
 
   let tiles = [];
-  const coreEl = stage?.querySelector('#universeCore') || null;
+  const coreEl = stage?.querySelector('.universe-core') || null;
   if (stage) {
     if (coreEl && !coreEl.querySelector('.universe-core-emblem')) {
       const crest = createTechLogo('ai');
@@ -7825,8 +7825,8 @@ function attachTrendingShowcase(root, options = {}) {
       const ry = item.ring === 0
         ? (compact ? Math.min(height * 0.41, 158) : Math.min(height * 0.41, 158))
         : (compact ? Math.min(height * 0.24, 92) : Math.min(height * 0.26, 102));
-      const w = item.el.offsetWidth || 104;
-      const h = item.el.offsetHeight || 28;
+      const w = (item.el.offsetWidth || 104) * 1.12;
+      const h = (item.el.offsetHeight || 28) * 1.14;
       return {
         item,
         a,
@@ -7837,7 +7837,7 @@ function attachTrendingShowcase(root, options = {}) {
       };
     });
 
-    for (let pass = 0; pass < 4; pass++) {
+    for (let pass = 0; pass < 6; pass++) {
       for (const n of nodes) {
         const minX = -(width * 0.5 - n.w * 0.5 - 6);
         const maxX = width * 0.5 - n.w * 0.5 - 6;
