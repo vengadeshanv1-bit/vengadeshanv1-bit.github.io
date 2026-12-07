@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-U1f0G9N1zzNWKg84R60LkUBZdcjUNM94SHF8xV4UDPU='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-28fw0uFxuKk/f5Ork6ZZZhSzsKy+kI0fqt9BTOy5xAY='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -1286,7 +1286,7 @@
 .studio-assistant-art { position: relative; width: min(94%, 27rem); display: grid; justify-items: center; }
 .studio-phone {
   width: min(62%, 13.25rem); min-width: 8.5rem; border: .27rem solid #4c5375; border-radius: 1.45rem; padding: .16rem;
-  background: #141838; box-shadow: 0 .8rem 2rem #06081cb9, 0 0 3rem #a994ff66; transform: rotate(-7deg) translateX(-14%);
+  background: #141838; box-shadow: 0 .8rem 2rem #06081cb9, 0 0 3rem #a994ff66; transform: rotate(-5deg) translateX(-18%);
 }
 .studio-phone-bar, .studio-phone-body { padding-inline: .6rem; }
 .studio-phone-bar { display: flex; align-items: center; justify-content: space-between; min-height: 1.58rem; color: #e2dbff; border-bottom: 1px solid #3c3a62; font: 700 .61rem/1 var(--type-mono); }
@@ -1340,7 +1340,7 @@
 
 @media (min-width: 900px) and (min-height: 535px) and (prefers-reduced-motion: no-preference) {
   .studio-sequence { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(1.9rem, 5vw, 5.2rem); align-items: start; }
-  .studio-step { display: grid; align-content: center; min-height: max(29rem, 78svh); }
+  .studio-step { display: grid; align-content: center; min-height: clamp(19.5rem, 44svh, 25rem); }
   .studio-step:last-child { border-bottom: 0; }
   .studio-story-copy { transform: translateY(var(--studio-reveal-shift, 0px)); }
   .studio-inline-scene { display: none; }
@@ -2400,9 +2400,8 @@
     --wf-column-gap: clamp(.25rem, .75vw, .62rem);
     gap: var(--wf-column-gap);
   }
-  .wf-scene .studio-crm-lane:has(.studio-lead-0),
-  .wf-scene .studio-crm-lane:has(.studio-lead-1) {
-    padding-bottom: clamp(4.2rem, 8.6vw, 6.2rem);
+  .wf-scene .studio-crm-lane {
+    min-height: clamp(8.2rem, 13vw, 10.6rem);
   }
   .wf-scene .studio-lead-0 {
     position: relative;
@@ -2798,6 +2797,7 @@
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
+  cursor: zoom-in;
   background: radial-gradient(circle at 50% 42%, #1d2b5c, #0a1026);
   overflow: clip;
 }
@@ -2844,6 +2844,19 @@
   accent-color: #e24a34;
   cursor: grab;
 }
+.bento-scrub-btn {
+  flex: none;
+  padding: .24rem .56rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff38;
+  background: #1b285c;
+  color: #e4ebff;
+  font: 700 .62rem/1.1 var(--type-mono);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.bento-scrub-btn:hover { background-color: #2244d6; border-color: #9cebe0; }
+.bento-scrub-btn[aria-pressed='true'] { background-color: #e24a34; border-color: #ff9a83; color: #ffffff; }
 .bento-scrub-readout {
   color: #9cebe0;
   font: 700 .64rem/1 var(--type-mono);
@@ -3176,29 +3189,49 @@
   box-shadow: 0 0 48px #5ce7d655;
   z-index: 3;
 }
-.universe-core strong { display: block; font: 700 .78rem/1.2 var(--type-mono); color: #ffffff; }
-.universe-core span { display: block; margin-top: .18rem; font: 600 .62rem/1 var(--type-mono); color: #9cebe0; }
+.universe-core strong { display: block; font: 700 .76rem/1.2 var(--type-mono); color: #ffffff; }
+.universe-core span:not(.universe-core-emblem) { display: block; margin-top: .14rem; font: 600 .6rem/1 var(--type-mono); color: #9cebe0; }
+.universe-core-emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-bottom: .25rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 12px #070b1a66;
+}
 .orbit-tile {
   position: absolute;
   left: 50%;
   top: 50%;
   display: inline-flex;
   align-items: center;
-  gap: .42rem;
-  padding: .46rem .84rem;
+  gap: .46rem;
+  padding: .36rem .78rem .36rem .38rem;
   border-radius: 99px;
-  background: #10193af0;
-  border: 1px solid #ffffff46;
+  background: #121c47fa;
+  border: 1.5px solid color-mix(in srgb, var(--tile-dot, #5ce7d6) 55%, #ffffff40);
   color: #ffffff;
-  font: 650 .75rem/1 var(--type-mono);
+  font: 700 .75rem/1 var(--type-mono);
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 12px 26px #070b1aa6;
+  box-shadow: 0 12px 26px #070b1aa6, inset 0 1px 0 #ffffff22;
   will-change: transform, opacity;
   transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-.orbit-tile:hover { border-color: #9cebe0; background: #1c2c66; }
-.orbit-tile i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--tile-dot, #5ce7d6); }
+.orbit-tile:hover { border-color: #9cebe0; background: #1e2f70; }
+.orbit-logo {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.48rem;
+  height: 1.48rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px #050a1e4d;
+}
+.orbit-logo svg { display: block; width: 1rem; height: 1rem; }
 .orbit-tile.is-dimmed { filter: opacity(.38); }
 .orbit-tile.is-highlighted, .orbit-tile[aria-pressed='true'] {
   border-color: #ff9a83;
@@ -3232,7 +3265,7 @@
 }
 .universe-match-link:hover { background: #e24a34; border-color: #e24a34; color: #ffffff; }
 
-/* Curved SVG Career Journey Arc */
+/* Interactive Highway Car + Analog Chrono Gauge Career Journey */
 .journey-arc-block {
   position: relative;
   isolation: isolate;
@@ -3246,27 +3279,80 @@
     #ffffff;
   overflow: clip;
 }
-.journey-arc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.2rem; }
-.journey-arc-head h3 { font-size: clamp(1.3rem, 2.3vw, 1.8rem); color: var(--text); }
-.journey-svg-wrap { position: relative; margin-top: .85rem; }
-.journey-svg { display: block; width: 100%; height: 4.8rem; }
+.journey-arc-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+.journey-arc-head h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); color: var(--text); margin-bottom: .32rem; }
+.journey-analog-hud {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .62rem .95rem .62rem .72rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #131d47, #1d2b68);
+  border: 1px solid #3c54a8;
+  color: #f6f8ff;
+  box-shadow: 0 14px 30px #121c472e;
+}
+.journey-dial-box { width: 5.2rem; height: 5.2rem; flex: none; }
+.journey-dial-svg { display: block; width: 100%; height: 100%; }
+.journey-dial-needle { transition: transform .12s linear; }
+.journey-odometer-copy { display: grid; gap: .18rem; min-width: 0; }
+.journey-odo-kicker { color: #9cebe0; font: 700 .58rem/1.1 var(--type-mono); letter-spacing: .08em; }
+.journey-odo-year {
+  font: 800 1.45rem/1 var(--type-mono);
+  color: #ffffff;
+  letter-spacing: .05em;
+}
+.journey-odo-mode { color: #ffba82; font: 700 .64rem/1.2 var(--type-mono); white-space: nowrap; }
+.journey-drive-btn {
+  margin-top: .22rem;
+  justify-self: start;
+  padding: .28rem .68rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff44;
+  background: #e24a34;
+  color: #ffffff;
+  font: 700 .64rem/1 var(--type-mono);
+  cursor: pointer;
+  transition: background-color .16s ease, transform .16s ease;
+}
+.journey-drive-btn:hover { background: #2244d6; transform: translateY(-1px); }
+.journey-drive-btn[aria-pressed='true'] { background: #0d9488; border-color: #9cebe0; }
+
+.journey-svg-wrap { position: relative; margin-top: 1rem; }
+.journey-svg { display: block; width: 100%; height: clamp(5rem, 9.5vw, 7.6rem); overflow: visible; }
+.journey-road-base { fill: none; stroke: #151e42; stroke-width: 24; stroke-linecap: round; }
+.journey-road-dash { fill: none; stroke: #fbbf24b8; stroke-width: 2; stroke-dasharray: 12 10; }
 .journey-path {
   fill: none;
   stroke: url(#journeyGrad);
-  stroke-width: 3.5;
+  stroke-width: 4.5;
   stroke-linecap: round;
-  stroke-dasharray: 1050;
-  stroke-dashoffset: 1050;
-  transition: stroke-dashoffset 1.8s cubic-bezier(.22, .85, .28, 1);
+  opacity: .9;
 }
-.journey-arc-block.is-drawn .journey-path { stroke-dashoffset: 0; }
-.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: -.45rem; }
+.journey-stop-dot { fill: #1c295c; stroke: #93c5fd; stroke-width: 2.2; transition: fill .22s ease, r .22s ease; }
+.journey-stop-dot.is-lit { fill: #e24a34; stroke: #ffffff; r: 8.5; }
+.journey-stop-label { fill: #25335c; font: 700 12px/1 var(--type-mono); letter-spacing: .05em; }
+.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: .45rem; }
 .journey-card {
   padding: .95rem 1rem;
   border-radius: .82rem;
   background: #ffffff;
-  border: 1px solid #dfd8ca;
+  border: 1.5px solid #dfd8ca;
   box-shadow: 0 10px 24px #1723520f;
+  cursor: pointer;
+  transition: border-color .22s ease, box-shadow .22s ease, transform .2s ease;
+}
+.journey-card:hover { border-color: #2244d6; transform: translateY(-2px); }
+.journey-card.is-active-stop {
+  border-color: #2244d6;
+  background: linear-gradient(155deg, #ffffff, #eff4ff);
+  box-shadow: 0 16px 32px #2244d622;
 }
 .journey-year { display: inline-block; color: #e24a34; font: 700 .71rem/1.2 var(--type-mono); letter-spacing: .06em; }
 .journey-card h4 { margin: .32rem 0 0; font-size: 1rem; color: var(--text); }
@@ -3776,13 +3862,18 @@
   .bento-clip-card { grid-column: 1 / -1; }
   .bento-bar-row { grid-template-columns: 6.2rem 1fr auto; }
   .journey-milestones { grid-template-columns: 1fr; }
-  .journey-svg { height: 2.6rem; }
   .concave-grid { grid-template-columns: 1fr; }
   .universe-stage { height: 24.5rem; }
-  .universe-core { width: 5.2rem; }
+  .universe-core { width: 5.5rem; }
+  .universe-core-emblem { width: 1.3rem; height: 1.3rem; margin-bottom: .1rem; }
+  .universe-core-emblem svg { width: .85rem; height: .85rem; }
   .universe-core strong { font-size: .62rem; }
-  .universe-core span { font-size: .53rem; white-space: nowrap; }
-  .orbit-tile { font-size: .61rem; padding: .3rem .52rem; gap: .3rem; }
+  .universe-core span:not(.universe-core-emblem) { font-size: .52rem; white-space: nowrap; }
+  .orbit-tile { font-size: .61rem; padding: .28rem .52rem .28rem .28rem; gap: .32rem; }
+  .orbit-logo { width: 1.24rem; height: 1.24rem; }
+  .orbit-logo svg { width: .84rem; height: .84rem; }
+  .journey-analog-hud { width: 100%; justify-content: flex-start; }
+  .journey-svg { height: 4.3rem; }
   .bento-theater-stage--clean.is-portrait-fit .bento-theater-video { max-height: 16rem; }
   .hud-dock { bottom: .65rem; padding: .24rem .34rem; gap: .12rem; }
   .hud-dock-item[data-hide-sm] { display: none; }
@@ -5627,26 +5718,36 @@ function renderStudioPortfolio(projects) {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('width', '16');
-    svg.setAttribute('height', '16');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
     svg.setAttribute('aria-hidden', 'true');
-    const paths = {
-      python: ['M8 8a4 4 0 0 1 8 0v2H8V8Z', 'M16 16a4 4 0 0 1-8 0v-2h8v2Z', 'M10 7h.01', 'M14 17h.01'],
-      react: ['M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0', 'M4.5 9.5c3-5.2 12-5.2 15 0s-3 10.2-15 0', 'M4.5 14.5c3 5.2 12 5.2 15 0s-3-10.2-15 0'],
-      kotlin: ['M4 4h16l-8 8l8 8H4V4Z'],
-      fastapi: ['M13 2L4 14h7l-1 8l9-12h-7l1-8Z'],
-      ai: ['M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z', 'M18 16l.8 1.9L20.7 18.7l-1.9.8L18 21.4l-.8-1.9l-1.9-.8l1.9-.8L18 16Z'],
-      sql: ['M5 7c0-1.7 3.1-3 7-3s7 1.3 7 3v10c0 1.7-3.1 3-7 3s-7-1.3-7-3V7Z', 'M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3']
+    const shape = (tag, attrs) => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      svg.append(n);
     };
-    for (const d of (paths[kind] || paths.ai)) {
-      const p = document.createElementNS(ns, 'path');
-      p.setAttribute('d', d);
-      svg.append(p);
+    if (kind === 'python') {
+      shape('path', { d: 'M12 2.5c-3 0-2.8 1.3-2.8 1.3v2.4h3v.9H7.6c-2 0-3.1 1.3-3.1 3.5v2.6c0 1.8 1.1 2.9 2.6 2.9h1.2v-2.1c0-1.6 1.2-2.8 2.9-2.8h4c1.3 0 2.3-1 2.3-2.3V5.4c0-1.7-1.4-2.9-3.5-2.9H12Zm-1.5 1.8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z', fill: '#3776AB' });
+      shape('path', { d: 'M12 21.5c3 0 2.8-1.3 2.8-1.3v-2.4h-3v-.9h4.6c2 0 3.1-1.3 3.1-3.5v-2.6c0-1.8-1.1-2.9-2.6-2.9h-1.2V10c0 1.6-1.2 2.8-2.9 2.8h-4c-1.3 0-2.3 1-2.3 2.3v3.5c0 1.7 1.4 2.9 3.5 2.9H12Zm1.5-1.8a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z', fill: '#FFD43B' });
+    } else if (kind === 'react') {
+      shape('circle', { cx: '12', cy: '12', r: '2.1', fill: '#00D8FF' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', transform: 'rotate(60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
+      shape('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.8', transform: 'rotate(-60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.5' });
+    } else if (kind === 'kotlin') {
+      shape('polygon', { points: '3.5,3.5 20.5,3.5 12,12 20.5,20.5 3.5,20.5', fill: '#7F52FF' });
+      shape('polygon', { points: '3.5,3.5 12.6,3.5 3.5,12.6', fill: '#0095D5' });
+      shape('polygon', { points: '3.5,20.5 12,12 20.5,20.5', fill: '#F88909' });
+    } else if (kind === 'sql') {
+      shape('ellipse', { cx: '12', cy: '6.2', rx: '6.8', ry: '2.6', fill: '#0EA5E9' });
+      shape('path', { d: 'M5.2 6.2v11.2c0 1.4 3 2.6 6.8 2.6s6.8-1.2 6.8-2.6V6.2', fill: 'none', stroke: '#0284C7', 'stroke-width': '1.7' });
+      shape('path', { d: 'M5.2 11.7c0 1.4 3 2.6 6.8 2.6s6.8-1.2 6.8-2.6', fill: 'none', stroke: '#38BDF8', 'stroke-width': '1.6' });
+    } else if (kind === 'fastapi') {
+      shape('circle', { cx: '12', cy: '12', r: '9.2', fill: '#05998B' });
+      shape('polygon', { points: '13,5.5 7.5,13 11.8,13 10.8,18.5 16.5,11 12.2,11', fill: '#FFFFFF' });
+    } else {
+      shape('path', { d: 'M12 2.5l2.1 5.1 5.1 2.1-5.1 2.1L12 17l-2.1-5.2L4.8 9.7l5.1-2.1L12 2.5Z', fill: '#A855F7' });
+      shape('path', { d: 'M18.4 14.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.3Z', fill: '#38BDF8' });
     }
     return svg;
   }
@@ -5834,9 +5935,9 @@ function renderStudioPortfolio(projects) {
         portrait: false,
         scrub: true,
         title: 'Boulevard Cruise (Interactive Scrubber)',
-        desc: 'Encoded with all-intra keyframes (`-g 1`) for instant bi-directional frame scrubbing—drag the timeline slider below to control motion frame-by-frame.',
-        bullets: ['All-intra keyframe H.264 stream', 'Zero stutter forward & reverse drag', 'Verified frame-by-frame anatomy clarity'],
-        tags: ['60fps Scrub', 'FFmpeg All-Intra', '16:9 Flow'],
+        desc: 'Smooth keyframe stream built for instant forward and reverse motion control—drag the timeline slider or enable Scroll-Sync below to steer frame-by-frame.',
+        bullets: ['Instant bidirectional frame scrubbing', 'Scroll-Sync toggle drives bike as you scroll', 'Click stage anytime for expanded side preview'],
+        tags: ['Interactive Scrub', 'Scroll-Sync', '16:9 Flow'],
         cta: 'Browse 35 App Previews ↓',
         href: '#projects'
       }
@@ -5844,9 +5945,14 @@ function renderStudioPortfolio(projects) {
 
     const primaryClip = flowClips[0];
     const sideVideo = Object.assign(loopVideo(primaryClip.src), { className: 'bento-theater-video' });
-    const stageWrap = panel('bento-theater-stage bento-theater-stage--clean', [sideVideo]);
+    const stageWrap = panel('bento-theater-stage bento-theater-stage--clean', [sideVideo], { title: 'Click video to open side preview' });
     if (primaryClip.portrait) stageWrap.classList.add('is-portrait-fit');
 
+    const scrubPlayBtn = element('button', {
+      className: 'bento-scrub-btn',
+      text: '⏸',
+      attrs: { type: 'button', 'aria-label': 'Pause or play current Flow video', 'data-scrub-play': '' }
+    });
     const scrubSlider = document.createElement('input');
     scrubSlider.type = 'range';
     scrubSlider.min = '0';
@@ -5854,8 +5960,13 @@ function renderStudioPortfolio(projects) {
     scrubSlider.value = '0';
     scrubSlider.className = 'bento-scrub-range';
     scrubSlider.setAttribute('aria-label', 'Interactive Flow timeline scrubber');
-    const scrubTime = element('span', { className: 'bento-scrub-readout', text: 'AUTO PLAYING · MOVE SLIDER TO SCRUB' });
-    const scrubWrap = panel('bento-scrub-bar', [scrubSlider, scrubTime]);
+    const scrubSyncBtn = element('button', {
+      className: 'bento-scrub-btn',
+      text: 'Scroll-Sync',
+      attrs: { type: 'button', 'aria-pressed': 'false', 'data-scrub-sync': '' }
+    });
+    const scrubTime = element('span', { className: 'bento-scrub-readout', text: 'LIVE · DRAG SLIDER' });
+    const scrubWrap = panel('bento-scrub-bar', [scrubPlayBtn, scrubSlider, scrubSyncBtn, scrubTime]);
 
     const sideBadge = element('span', { className: 'profile-badge', text: primaryClip.badge, attrs: { 'data-theater-tag': '' } });
     const sideTitle = heading(3, primaryClip.title, { 'data-theater-title': '' });
@@ -6214,47 +6325,131 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const journeyMilestones = [
-      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.'],
-      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.'],
-      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.'],
-      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.']
+      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', '2018 · CLASSIC BBA', 2018, 0.06],
+      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', '2021 · TURBO ERP', 2021, 0.36],
+      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', '2023 · PRINT GT', 2023, 0.67],
+      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', '2026 · AI HYPER', 2026, 0.94]
     ];
 
     const svgNS = 'http://www.w3.org/2000/svg';
-    const arcSvg = document.createElementNS(svgNS, 'svg');
-    arcSvg.setAttribute('class', 'journey-svg');
-    arcSvg.setAttribute('viewBox', '0 0 1000 90');
-    arcSvg.setAttribute('preserveAspectRatio', 'none');
-    arcSvg.setAttribute('aria-hidden', 'true');
-    const defs = document.createElementNS(svgNS, 'defs');
-    const grad = document.createElementNS(svgNS, 'linearGradient');
-    grad.setAttribute('id', 'journeyGrad');
-    grad.setAttribute('x1', '0%');
-    grad.setAttribute('x2', '100%');
-    for (const [offset, color] of [['0%', '#2244d6'], ['52%', '#e24a34'], ['100%', '#0d9488']]) {
-      const stop = document.createElementNS(svgNS, 'stop');
-      stop.setAttribute('offset', offset);
-      stop.setAttribute('stop-color', color);
-      grad.append(stop);
+    const mkSvg = (tag, attrs = {}) => {
+      const n = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      return n;
+    };
+
+    const roadD = 'M 34 86 C 230 16, 395 104, 528 46 C 686 -4, 835 84, 966 38';
+    const arcSvg = mkSvg('svg', { class: 'journey-svg', viewBox: '0 0 1000 124', preserveAspectRatio: 'xMidYMid meet', 'aria-hidden': 'true' });
+    const defs = mkSvg('defs');
+    const grad = mkSvg('linearGradient', { id: 'journeyGrad', x1: '0%', x2: '100%' });
+    for (const [offset, color] of [['0%', '#38bdf8'], ['50%', '#e24a34'], ['100%', '#10b981']]) {
+      grad.append(mkSvg('stop', { offset, 'stop-color': color }));
     }
-    defs.append(grad);
-    const arcPath = document.createElementNS(svgNS, 'path');
-    arcPath.setAttribute('class', 'journey-path');
-    arcPath.setAttribute('d', 'M 24 72 Q 500 6 976 62');
-    arcSvg.append(defs, arcPath);
+    const beamGrad = mkSvg('linearGradient', { id: 'journeyHeadlightGrad', x1: '0%', x2: '100%' });
+    beamGrad.append(mkSvg('stop', { offset: '0%', 'stop-color': '#fef08a', 'stop-opacity': '0.78' }));
+    beamGrad.append(mkSvg('stop', { offset: '100%', 'stop-color': '#fef08a', 'stop-opacity': '0' }));
+    defs.append(grad, beamGrad);
+
+    const roadBase = mkSvg('path', { class: 'journey-road-base', d: roadD });
+    const roadDash = mkSvg('path', { class: 'journey-road-dash', d: roadD });
+    const arcPath = mkSvg('path', { class: 'journey-path', d: roadD });
+    const stopsLayer = mkSvg('g', { class: 'journey-stops-layer' });
+
+    const carGroup = mkSvg('g', { class: 'journey-car', transform: 'translate(60, 80)' });
+    carGroup.append(
+      mkSvg('polygon', { points: '24,-3 78,-19 78,12 24,2', fill: 'url(#journeyHeadlightGrad)' }),
+      mkSvg('rect', { x: '-26', y: '-6', width: '50', height: '13', rx: '4.5', fill: '#1e3a8a', stroke: '#93c5fd', 'stroke-width': '1' }),
+      mkSvg('path', { d: 'M-15,-6 L-6,-14 L9,-14 L18,-6 Z', fill: '#3b82f6' }),
+      mkSvg('path', { d: 'M-12,-6.5 L-5,-12.5 L7.5,-12.5 L14.5,-6.5 Z', fill: '#dbeafe', opacity: '0.88' }),
+      mkSvg('rect', { x: '-24', y: '-2', width: '46', height: '2.5', rx: '1.2', fill: '#f97316' }),
+      mkSvg('circle', { cx: '23', cy: '-1.5', r: '2.3', fill: '#fef08a' }),
+      mkSvg('circle', { cx: '-25', cy: '-1', r: '2', fill: '#ef4444' })
+    );
+    for (const wx of [-14, 14]) {
+      const wheel = mkSvg('g', { transform: `translate(${wx}, 7)` });
+      wheel.append(
+        mkSvg('circle', { cx: '0', cy: '0', r: '6', fill: '#0f172a', stroke: '#e2e8f0', 'stroke-width': '1.2' }),
+        mkSvg('g', { class: 'journey-wheel-spoke', children: [] })
+      );
+      const spokeGroup = wheel.querySelector('.journey-wheel-spoke');
+      spokeGroup.append(
+        mkSvg('line', { x1: '-3.5', y1: '0', x2: '3.5', y2: '0', stroke: '#94a3b8', 'stroke-width': '1.2' }),
+        mkSvg('line', { x1: '0', y1: '-3.5', x2: '0', y2: '3.5', stroke: '#94a3b8', 'stroke-width': '1.2' })
+      );
+      carGroup.append(wheel);
+    }
+
+    arcSvg.append(defs, roadBase, roadDash, arcPath, stopsLayer, carGroup);
+
+    const dialSvg = mkSvg('svg', { class: 'journey-dial-svg', viewBox: '0 0 120 120', 'aria-hidden': 'true' });
+    dialSvg.append(
+      mkSvg('circle', { cx: '60', cy: '60', r: '54', fill: '#0e1636', stroke: '#93c5fd44', 'stroke-width': '2' }),
+      mkSvg('path', { d: 'M 22 86 A 44 44 0 1 1 98 86', fill: 'none', stroke: '#1e295b', 'stroke-width': '6', 'stroke-linecap': 'round' }),
+      mkSvg('path', { class: 'journey-dial-arc', d: 'M 22 86 A 44 44 0 1 1 98 86', fill: 'none', stroke: 'url(#journeyGrad)', 'stroke-width': '6', 'stroke-linecap': 'round' })
+    );
+    for (let deg = -120; deg <= 120; deg += 30) {
+      const rad = (deg - 90) * Math.PI / 180;
+      const x1 = 60 + Math.cos(rad) * 38;
+      const y1 = 60 + Math.sin(rad) * 38;
+      const x2 = 60 + Math.cos(rad) * 47;
+      const y2 = 60 + Math.sin(rad) * 47;
+      dialSvg.append(mkSvg('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: deg % 60 === 0 ? '#ffffff' : '#94a3b888', 'stroke-width': deg % 60 === 0 ? '2' : '1.2', 'stroke-linecap': 'round' }));
+    }
+    const dialLabels = [[-112, "'18"], [-42, "'21"], [42, "'23"], [112, "'26"]];
+    for (const [deg, lbl] of dialLabels) {
+      const rad = (deg - 90) * Math.PI / 180;
+      const tx = 60 + Math.cos(rad) * 29;
+      const ty = 60 + Math.sin(rad) * 29 + 3;
+      const txt = mkSvg('text', { x: tx.toFixed(1), y: ty.toFixed(1), 'text-anchor': 'middle', fill: '#cbd5f5', 'font-size': '8.5', 'font-weight': '700', 'font-family': 'monospace' });
+      txt.textContent = lbl;
+      dialSvg.append(txt);
+    }
+    const dialNeedle = mkSvg('g', { class: 'journey-dial-needle', transform: 'rotate(-110 60 60)' });
+    dialNeedle.append(
+      mkSvg('polygon', { points: '57.5,64 62.5,64 60,21', fill: '#e24a34' }),
+      mkSvg('circle', { cx: '60', cy: '60', r: '5.5', fill: '#ffffff', stroke: '#172352', 'stroke-width': '2' })
+    );
+    dialSvg.append(dialNeedle);
+
+    const driveBtn = element('button', {
+      className: 'journey-drive-btn',
+      text: '▶ Drive Road',
+      attrs: { type: 'button', 'data-journey-drive': '', 'aria-pressed': 'false' }
+    });
+    const analogHud = panel('journey-analog-hud', [
+      panel('journey-dial-box', [dialSvg]),
+      panel('journey-odometer-copy', [
+        element('span', { className: 'journey-odo-kicker', text: 'ANALOG CHRONO // ODOMETER' }),
+        element('strong', { className: 'journey-odo-year', text: '2018', attrs: { 'data-journey-year': '' } }),
+        element('span', { className: 'journey-odo-mode', text: '2018 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } }),
+        driveBtn
+      ])
+    ]);
 
     const journeyBlock = element('div', {
       className: 'journey-arc-block',
       children: [
         panel('journey-arc-head', [
-          heading(3, 'A journey through time'),
-          element('span', { className: 'profile-badge', text: '2018 – PRESENT · VERIFIED MILESTONES' })
+          element('div', { children: [
+            heading(3, 'A journey through time'),
+            element('span', { className: 'profile-badge', text: '2018 – PRESENT · VERIFIED MILESTONES' })
+          ] }),
+          analogHud
         ]),
         panel('journey-svg-wrap', [
           arcSvg,
-          panel('journey-milestones', journeyMilestones.map(([year, title, summary]) => element('article', {
-            className: 'journey-card tilt-glare',
-            attrs: { 'data-reveal': '' },
+          panel('journey-milestones', journeyMilestones.map(([year, title, summary, tag, yNum, stopT], idx) => element('article', {
+            className: `journey-card tilt-glare${idx === 0 ? ' is-active-stop' : ''}`,
+            attrs: {
+              'data-reveal': '',
+              'data-journey-idx': String(idx),
+              'data-journey-t': String(stopT),
+              'data-journey-y': String(yNum),
+              'data-journey-tag': tag,
+              tabindex: '0',
+              role: 'button',
+              'aria-label': `Drive timeline car to ${year}: ${title}`
+            },
             children: [
               element('span', { className: 'journey-year', text: year }),
               heading(4, title),
@@ -6941,11 +7136,42 @@ function attachTrendingShowcase(root, options = {}) {
     const tagsEl = theater.querySelector('[data-theater-tags]');
     const linkEl = theater.querySelector('[data-theater-link]');
     const popBtn = theater.querySelector('[data-theater-pop]');
+    const scrubPlayBtn = theater.querySelector('[data-scrub-play]');
+    const scrubSyncBtn = theater.querySelector('[data-scrub-sync]');
     const scrubSlider = theater.querySelector('.bento-scrub-range');
     const scrubReadout = theater.querySelector('.bento-scrub-readout');
     const buttons = [...theater.querySelectorAll('[data-theater-idx]')];
 
     let userScrubbing = false;
+    let scrollSyncActive = false;
+    let pendingSeekPct = null;
+
+    function applyVideoPct(pct) {
+      if (!videoEl || !Number.isFinite(videoEl.duration) || videoEl.duration <= 0.1) return;
+      const clamped = Math.max(0.01, Math.min(0.99, pct));
+      const targetT = clamped * videoEl.duration;
+      if (videoEl.seeking) {
+        pendingSeekPct = clamped;
+      } else {
+        videoEl.currentTime = targetT;
+      }
+      if (scrubSlider) scrubSlider.value = String(Math.round(clamped * 1000));
+      if (scrubReadout) scrubReadout.textContent = `${scrollSyncActive ? 'SCROLL' : 'SCRUB'} ${Math.round(clamped * 100)}%`;
+    }
+
+    if (videoEl) {
+      videoEl.addEventListener('seeked', () => {
+        if (pendingSeekPct !== null) {
+          const next = pendingSeekPct;
+          pendingSeekPct = null;
+          applyVideoPct(next);
+        }
+      }, { signal });
+    }
+
+    const syncPlayIcon = () => {
+      if (scrubPlayBtn && videoEl) scrubPlayBtn.textContent = videoEl.paused ? '▶' : '⏸';
+    };
 
     const selectFlowClip = idx => {
       const clip = flowClips[idx];
@@ -6978,16 +7204,24 @@ function attachTrendingShowcase(root, options = {}) {
         linkEl.textContent = clip.cta;
       }
       if (stageWrap) stageWrap.classList.toggle('is-portrait-fit', Boolean(clip.portrait));
+      scrollSyncActive = Boolean(clip.scrub);
+      userScrubbing = Boolean(clip.scrub);
+      if (scrubSyncBtn) scrubSyncBtn.setAttribute('aria-pressed', String(scrollSyncActive));
       if (videoEl && videoEl.getAttribute('src') !== clip.src) {
-        userScrubbing = false;
+        pendingSeekPct = null;
         if (!videoEl.paused) videoEl.pause();
         videoEl.setAttribute('src', clip.src);
         videoEl.muted = true;
         videoEl.load();
-        if (!isPaused()) videoEl.play().catch(() => {});
+      }
+      if (videoEl && !clip.scrub && !isPaused()) {
+        videoEl.play().catch(() => {});
+      } else if (videoEl && clip.scrub) {
+        videoEl.pause();
       }
       if (scrubSlider) scrubSlider.value = '0';
-      if (scrubReadout) scrubReadout.textContent = clip.scrub ? 'READY TO SCRUB · DRAG SLIDER' : 'PLAYING · DRAG SLIDER TO SCRUB';
+      if (scrubReadout) scrubReadout.textContent = clip.scrub ? 'SCROLL / DRAG SLIDER' : 'LIVE · DRAG SLIDER';
+      syncPlayIcon();
     };
 
     buttons.forEach(btn => {
@@ -6998,41 +7232,73 @@ function attachTrendingShowcase(root, options = {}) {
       linkEl.addEventListener('click', ev => openAiHrefCheck(linkEl.getAttribute('href'), ev), { signal });
     }
 
-    if (popBtn && typeof window.__openFlowSidePreview === 'function') {
-      popBtn.addEventListener('click', () => {
-        const c = flowClips[activeClipIdx] || flowClips[0];
-        window.__openFlowSidePreview({
-          src: c.src, badge: c.badge, title: c.title, desc: c.desc,
-          tags: c.tags, cta: c.cta, href: c.href
-        });
+    const openActiveFlowModal = () => {
+      if (typeof window.__openFlowSidePreview !== 'function') return;
+      const c = flowClips[activeClipIdx] || flowClips[0];
+      window.__openFlowSidePreview({
+        src: c.src, badge: c.badge, title: c.title, desc: c.desc,
+        tags: c.tags, cta: c.cta, href: c.href
+      });
+    };
+
+    if (popBtn) popBtn.addEventListener('click', openActiveFlowModal, { signal });
+    if (stageWrap) stageWrap.addEventListener('click', openActiveFlowModal, { signal });
+
+    if (scrubPlayBtn && videoEl) {
+      scrubPlayBtn.addEventListener('click', () => {
+        scrollSyncActive = false;
+        if (scrubSyncBtn) scrubSyncBtn.setAttribute('aria-pressed', 'false');
+        if (videoEl.paused) {
+          userScrubbing = false;
+          videoEl.play().catch(() => {});
+        } else {
+          userScrubbing = true;
+          videoEl.pause();
+        }
+        syncPlayIcon();
+      }, { signal });
+    }
+
+    if (scrubSyncBtn && videoEl) {
+      scrubSyncBtn.addEventListener('click', () => {
+        scrollSyncActive = !scrollSyncActive;
+        scrubSyncBtn.setAttribute('aria-pressed', String(scrollSyncActive));
+        if (scrollSyncActive) {
+          userScrubbing = true;
+          videoEl.pause();
+          scrubReadout.textContent = 'SCROLL-SYNC ON';
+        } else {
+          userScrubbing = false;
+          if (!isPaused()) videoEl.play().catch(() => {});
+        }
+        syncPlayIcon();
       }, { signal });
     }
 
     if (videoEl && scrubSlider && scrubReadout) {
       scrubSlider.addEventListener('input', () => {
         userScrubbing = true;
-        const pct = Number(scrubSlider.value) / 1000;
-        if (Number.isFinite(videoEl.duration) && videoEl.duration > 0.1) {
-          if (!videoEl.paused) videoEl.pause();
-          const targetT = Math.min(videoEl.duration - 0.04, Math.max(0.02, pct * videoEl.duration));
-          if (!videoEl.seeking) videoEl.currentTime = targetT;
-          scrubReadout.textContent = `SCRUB ${Math.round(pct * 100)}% · ${targetT.toFixed(1)}s`;
-        }
-      }, { signal });
-
-      scrubSlider.addEventListener('dblclick', () => {
-        userScrubbing = false;
-        if (!isPaused()) videoEl.play().catch(() => {});
-        scrubReadout.textContent = 'AUTO PLAYING';
+        scrollSyncActive = false;
+        if (scrubSyncBtn) scrubSyncBtn.setAttribute('aria-pressed', 'false');
+        if (!videoEl.paused) videoEl.pause();
+        applyVideoPct(Number(scrubSlider.value) / 1000);
+        syncPlayIcon();
       }, { signal });
 
       videoEl.addEventListener('timeupdate', () => {
-        if (userScrubbing || !Number.isFinite(videoEl.duration) || videoEl.duration <= 0) return;
+        if (userScrubbing || scrollSyncActive || !Number.isFinite(videoEl.duration) || videoEl.duration <= 0) return;
         const pct = Math.max(0, Math.min(1, videoEl.currentTime / videoEl.duration));
         scrubSlider.value = String(Math.round(pct * 1000));
-        scrubReadout.textContent = `LIVE ${videoEl.currentTime.toFixed(1)}s / ${videoEl.duration.toFixed(1)}s`;
+        scrubReadout.textContent = `LIVE ${videoEl.currentTime.toFixed(1)}s`;
       }, { signal });
+
+      videoEl.addEventListener('play', syncPlayIcon, { signal });
+      videoEl.addEventListener('pause', syncPlayIcon, { signal });
     }
+
+    theater.__syncScrollPct = pct => {
+      if (scrollSyncActive) applyVideoPct(pct);
+    };
   }
 
   // Click-to-open Side Preview Box handlers for Flow Mini-Cards, Selected Work & Concave Wall Screenshots
@@ -7124,6 +7390,7 @@ function attachTrendingShowcase(root, options = {}) {
     const raw = (vh * 0.96 - rect.top) / (vh * 0.62);
     const clamped = Math.max(0, Math.min(1, raw));
     theater.style.setProperty('--flow-scrub', clamped.toFixed(3));
+    if (typeof theater.__syncScrollPct === 'function') theater.__syncScrollPct(clamped);
   }
 
   window.addEventListener('scroll', () => {
@@ -7136,22 +7403,197 @@ function attachTrendingShowcase(root, options = {}) {
   }, { signal, passive: true });
   if (theater && reduced.matches) theater.style.setProperty('--flow-scrub', '1');
 
-  // 4. Curved SVG Journey Arc Reveal
+  // 4. Interactive Analog Chrono Dial & Highway Driving Car Journey
   const journey = root.querySelector('.journey-arc-block');
   let journeyObserver = null;
+  let journeyRaf = null;
   if (journey) {
+    const roadPath = journey.querySelector('.journey-path');
+    const stopsLayer = journey.querySelector('.journey-stops-layer');
+    const carEl = journey.querySelector('.journey-car');
+    const wheelSpokes = [...journey.querySelectorAll('.journey-wheel-spoke')];
+    const needleEl = journey.querySelector('.journey-dial-needle');
+    const dialArcEl = journey.querySelector('.journey-dial-arc');
+    const odoYearEl = journey.querySelector('[data-journey-year]');
+    const odoModeEl = journey.querySelector('[data-journey-mode]');
+    const driveBtn = journey.querySelector('[data-journey-drive]');
+    const jCards = [...journey.querySelectorAll('[data-journey-idx]')];
+
+    let totalLen = 1000;
+    try { totalLen = roadPath?.getTotalLength?.() || 1000; } catch {}
+    if (roadPath) {
+      roadPath.style.strokeDasharray = `${totalLen.toFixed(1)}`;
+    }
+    const dialArcLen = 185;
+    if (dialArcEl) {
+      dialArcEl.style.strokeDasharray = String(dialArcLen);
+    }
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const stopDots = [];
+    if (stopsLayer && roadPath) {
+      stopsLayer.replaceChildren();
+      jCards.forEach(card => {
+        const stopT = Number(card.dataset.journeyT || 0);
+        const yLabel = String(card.dataset.journeyY || '2018');
+        let pt = { x: 40 + stopT * 920, y: 65 };
+        try { pt = roadPath.getPointAtLength(stopT * totalLen); } catch {}
+        const g = document.createElementNS(svgNS, 'g');
+        const ring = document.createElementNS(svgNS, 'circle');
+        ring.setAttribute('cx', pt.x.toFixed(1));
+        ring.setAttribute('cy', pt.y.toFixed(1));
+        ring.setAttribute('r', '7.5');
+        ring.setAttribute('class', 'journey-stop-dot');
+        const txt = document.createElementNS(svgNS, 'text');
+        txt.setAttribute('x', pt.x.toFixed(1));
+        txt.setAttribute('y', (pt.y + 22).toFixed(1));
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('class', 'journey-stop-label');
+        txt.textContent = yLabel === '2026' ? 'NOW' : yLabel;
+        g.append(ring, txt);
+        stopsLayer.append(g);
+        stopDots.push({ ring, t: stopT });
+      });
+    }
+
+    let curT = 0.06;
+    let targetT = 0.06;
+    let manualStop = false;
+    let autoDriving = false;
+    let autoDir = 1;
+    let journeyVisible = false;
+
+    const stopsData = jCards.map(c => ({
+      t: Number(c.dataset.journeyT || 0),
+      y: Number(c.dataset.journeyY || 2018),
+      tag: c.dataset.journeyTag || ''
+    }));
+
+    function applyJourneyState(t) {
+      const u = Math.max(0.02, Math.min(0.98, t));
+      if (roadPath) {
+        roadPath.style.strokeDashoffset = `${(totalLen * (1 - u)).toFixed(1)}`;
+        if (carEl) {
+          try {
+            const p = roadPath.getPointAtLength(u * totalLen);
+            const p1 = roadPath.getPointAtLength(Math.max(0, u * totalLen - 6));
+            const p2 = roadPath.getPointAtLength(Math.min(totalLen, u * totalLen + 6));
+            const rawDeg = (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI;
+            const clampDeg = Math.max(-28, Math.min(28, rawDeg));
+            carEl.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${clampDeg.toFixed(1)})`);
+          } catch {}
+        }
+      }
+      const wheelRot = (u * 1800) % 360;
+      for (const w of wheelSpokes) {
+        w.setAttribute('transform', `rotate(${wheelRot.toFixed(1)})`);
+      }
+      if (needleEl) {
+        const needleDeg = -110 + u * 220;
+        needleEl.setAttribute('transform', `rotate(${needleDeg.toFixed(1)} 60 60)`);
+      }
+      if (dialArcEl) {
+        dialArcEl.style.strokeDashoffset = `${(dialArcLen * (1 - u)).toFixed(1)}`;
+      }
+      const yearNum = Math.round(2018 + u * 8);
+      if (odoYearEl) odoYearEl.textContent = String(yearNum);
+      let nearestIdx = 0;
+      let nearestDist = 99;
+      stopsData.forEach((s, idx) => {
+        const d = Math.abs(s.t - u);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearestIdx = idx;
+        }
+      });
+      if (odoModeEl && stopsData[nearestIdx]) odoModeEl.textContent = stopsData[nearestIdx].tag;
+      jCards.forEach((c, idx) => c.classList.toggle('is-active-stop', idx === nearestIdx));
+      stopDots.forEach((dot, idx) => dot.ring.classList.toggle('is-lit', u >= dot.t - 0.03 || idx === nearestIdx));
+    }
+
+    function stepJourneyLoop() {
+      journeyRaf = null;
+      if (!journeyVisible || reduced.matches) return;
+      if (autoDriving) {
+        targetT += autoDir * 0.0038;
+        if (targetT >= 0.96) { targetT = 0.96; autoDir = -1; }
+        else if (targetT <= 0.05) { targetT = 0.05; autoDir = 1; }
+      } else if (!manualStop) {
+        const rect = journey.getBoundingClientRect();
+        const vh = Math.max(window.innerHeight, 1);
+        const raw = (vh * 0.86 - rect.top) / Math.max(rect.height + vh * 0.25, 1);
+        targetT = Math.max(0.06, Math.min(0.94, raw));
+      }
+      const diff = targetT - curT;
+      if (Math.abs(diff) > 0.0012 || autoDriving) {
+        curT += diff * 0.14;
+        applyJourneyState(curT);
+        journeyRaf = window.requestAnimationFrame(stepJourneyLoop);
+      }
+    }
+
+    function kickJourney() {
+      if (reduced.matches) {
+        applyJourneyState(targetT);
+        return;
+      }
+      if (journeyRaf === null && journeyVisible) journeyRaf = window.requestAnimationFrame(stepJourneyLoop);
+    }
+
+    jCards.forEach(card => {
+      const goCard = () => {
+        autoDriving = false;
+        manualStop = true;
+        if (driveBtn) {
+          driveBtn.setAttribute('aria-pressed', 'false');
+          driveBtn.textContent = '▶ Drive Road';
+        }
+        targetT = Number(card.dataset.journeyT || 0.06);
+        kickJourney();
+      };
+      card.addEventListener('click', goCard, { signal });
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          goCard();
+        }
+      }, { signal });
+    });
+
+    if (driveBtn) {
+      driveBtn.addEventListener('click', () => {
+        autoDriving = !autoDriving;
+        manualStop = false;
+        driveBtn.setAttribute('aria-pressed', String(autoDriving));
+        driveBtn.textContent = autoDriving ? '⏸ Pause Drive' : '▶ Drive Road';
+        if (autoDriving) {
+          journeyVisible = true;
+          kickJourney();
+        }
+      }, { signal });
+    }
+
     if (reduced.matches || typeof IntersectionObserver === 'undefined') {
       journey.classList.add('is-drawn');
+      applyJourneyState(0.94);
     } else {
       journeyObserver = new IntersectionObserver(entries => {
         for (const entry of entries) {
+          journeyVisible = entry.isIntersecting;
           if (entry.isIntersecting) {
             journey.classList.add('is-drawn');
-            journeyObserver.disconnect();
+            kickJourney();
           }
         }
-      }, { threshold: 0.18 });
+      }, { threshold: 0.05 });
       journeyObserver.observe(journey);
+      window.addEventListener('scroll', () => {
+        if (journeyVisible && !autoDriving) {
+          manualStop = false;
+          kickJourney();
+        }
+      }, { signal, passive: true });
+      applyJourneyState(curT);
     }
   }
 
@@ -7169,17 +7611,75 @@ function attachTrendingShowcase(root, options = {}) {
   let pointerPos = null;
 
   const toolNodes = [
-    ['Python', 'software', '#5ce7d6', ['python'], 'Python backends, Flask/FastAPI APIs, SQLite/pandas processing & automation scripts.'],
-    ['FastAPI · Flask', 'software', '#60a5fa', ['fastapi', 'flask'], 'FastAPI and Flask web services powering CRM pipelines, quote lookups & triage desks.'],
-    ['React · Next.js', 'software', '#38bdf8', ['react', 'next.js', 'typescript'], 'Interactive storefront catalogues, 3D showcase pages & document review interfaces.'],
-    ['Kotlin · Compose', 'software', '#a78bfa', ['kotlin', 'compose'], 'Android companion apps and VHENIX multilingual assistant workflows in Kotlin Multiplatform.'],
-    ['SQL · SQLite', 'software', '#34d399', ['sql', 'sqlite', 'postgresql'], 'Structured local SQLite and PostgreSQL storage for CRM leads, audit logs & stock ledgers.'],
-    ['Zoho CRM', 'crm', '#fb923c', ['zoho', 'crm'], 'Zoho CRM configuration, sales pipelines, dashboards & automated follow-up workflows.'],
-    ['Deluge Scripts', 'crm', '#fbbf24', ['deluge', 'apps script'], 'Custom Deluge & Google Apps Script automations syncing lead callbacks and sheets.'],
-    ['IndiaMART APIs', 'crm', '#f87171', ['indiamart', 'supplier', 'quote'], 'Catalogue listings, API integrations & lead-purchase guard workflows for procurement.'],
-    ['Generative AI', 'ai', '#c084fc', ['ai', 'tamil', 'research'], 'Generative AI team lead work using ChatGPT, Gemini, Claude, Codex & Antigravity.'],
-    ['DTP & Print', 'design', '#f472b6', ['design', '3d', 'storyboard'], 'Desktop Publishing deliverables: brochures, brochure books, banners, stickers & UI assets.']
+    ['Python', 'software', '#5ce7d6', ['python'], 'Python backends, Flask/FastAPI APIs, SQLite/pandas processing & automation scripts.', 'python'],
+    ['FastAPI · Flask', 'software', '#14b8a6', ['fastapi', 'flask'], 'FastAPI and Flask web services powering CRM pipelines, quote lookups & triage desks.', 'fastapi'],
+    ['React · Next.js', 'software', '#38bdf8', ['react', 'next.js', 'typescript'], 'Interactive storefront catalogues, 3D showcase pages & document review interfaces.', 'react'],
+    ['Kotlin · Compose', 'software', '#a78bfa', ['kotlin', 'compose'], 'Android companion apps and VHENIX multilingual assistant workflows in Kotlin Multiplatform.', 'kotlin'],
+    ['SQL · SQLite', 'software', '#34d399', ['sql', 'sqlite', 'postgresql'], 'Structured local SQLite and PostgreSQL storage for CRM leads, audit logs & stock ledgers.', 'sql'],
+    ['Zoho CRM', 'crm', '#fb923c', ['zoho', 'crm'], 'Zoho CRM configuration, sales pipelines, dashboards & automated follow-up workflows.', 'zoho'],
+    ['Deluge Scripts', 'crm', '#fbbf24', ['deluge', 'apps script'], 'Custom Deluge & Google Apps Script automations syncing lead callbacks and sheets.', 'deluge'],
+    ['IndiaMART APIs', 'crm', '#f87171', ['indiamart', 'supplier', 'quote'], 'Catalogue listings, API integrations & lead-purchase guard workflows for procurement.', 'indiamart'],
+    ['Generative AI', 'ai', '#c084fc', ['ai', 'tamil', 'research'], 'Generative AI team lead work using ChatGPT, Gemini, Claude, Codex & Antigravity.', 'ai'],
+    ['DTP & Print', 'design', '#f472b6', ['design', '3d', 'storyboard'], 'Desktop Publishing deliverables: brochures, brochure books, banners, stickers & UI assets.', 'design']
   ];
+
+  function createTechLogo(kind) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const wrap = document.createElement('span');
+    wrap.className = 'orbit-logo';
+    wrap.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    const add = (tag, attrs) => {
+      const el = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      svg.append(el);
+    };
+    if (kind === 'python') {
+      add('path', { d: 'M12 2.5c-3 0-2.8 1.3-2.8 1.3v2.4h3v.9H7.6c-2 0-3.1 1.3-3.1 3.5v2.6c0 1.8 1.1 2.9 2.6 2.9h1.2v-2.1c0-1.6 1.2-2.8 2.9-2.8h4c1.3 0 2.3-1 2.3-2.3V5.4c0-1.7-1.4-2.9-3.5-2.9H12Zm-1.5 1.8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5Z', fill: '#3776AB' });
+      add('path', { d: 'M12 21.5c3 0 2.8-1.3 2.8-1.3v-2.4h-3v-.9h4.6c2 0 3.1-1.3 3.1-3.5v-2.6c0-1.8-1.1-2.9-2.6-2.9h-1.2V10c0 1.6-1.2 2.8-2.9 2.8h-4c-1.3 0-2.3 1-2.3 2.3v3.5c0 1.7 1.4 2.9 3.5 2.9H12Zm1.5-1.8a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z', fill: '#FFD43B' });
+    } else if (kind === 'fastapi') {
+      add('circle', { cx: '12', cy: '12', r: '9.5', fill: '#05998B' });
+      add('polygon', { points: '13,5.2 7.5,13 11.8,13 10.8,18.8 16.5,11 12.2,11', fill: '#FFFFFF' });
+    } else if (kind === 'react') {
+      add('circle', { cx: '12', cy: '12', r: '2.2', fill: '#00D8FF' });
+      add('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.7', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.6' });
+      add('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.7', transform: 'rotate(60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.6' });
+      add('ellipse', { cx: '12', cy: '12', rx: '9.5', ry: '3.7', transform: 'rotate(-60 12 12)', fill: 'none', stroke: '#00D8FF', 'stroke-width': '1.6' });
+    } else if (kind === 'kotlin') {
+      add('polygon', { points: '3.5,3.5 20.5,3.5 12,12 20.5,20.5 3.5,20.5', fill: '#7F52FF' });
+      add('polygon', { points: '3.5,3.5 12.6,3.5 3.5,12.6', fill: '#0095D5' });
+      add('polygon', { points: '3.5,20.5 12,12 20.5,20.5', fill: '#F88909' });
+    } else if (kind === 'sql') {
+      add('ellipse', { cx: '12', cy: '6', rx: '7', ry: '2.6', fill: '#0EA5E9' });
+      add('path', { d: 'M5 6v11.5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6', fill: 'none', stroke: '#0284C7', 'stroke-width': '1.8' });
+      add('path', { d: 'M5 11.7c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6', fill: 'none', stroke: '#38BDF8', 'stroke-width': '1.7' });
+    } else if (kind === 'zoho') {
+      add('rect', { x: '3', y: '4', width: '8', height: '7', rx: '1.6', transform: 'rotate(-8 7 7.5)', fill: '#E42527' });
+      add('rect', { x: '13', y: '3.8', width: '8', height: '7', rx: '1.6', transform: 'rotate(7 17 7.3)', fill: '#279E4C' });
+      add('rect', { x: '3.2', y: '13', width: '8', height: '7', rx: '1.6', transform: 'rotate(6 7.2 16.5)', fill: '#226DB4' });
+      add('rect', { x: '12.8', y: '12.8', width: '8', height: '7', rx: '1.6', transform: 'rotate(-6 16.8 16.3)', fill: '#F7B500' });
+    } else if (kind === 'deluge') {
+      add('rect', { x: '3', y: '3', width: '18', height: '18', rx: '5', fill: '#F59E0B' });
+      add('path', { d: 'M9 7.5c-1.5 0-2 .8-2 2v1.3c0 .8-.8 1.2-1.4 1.2.6 0 1.4.4 1.4 1.2v1.3c0 1.2.5 2 2 2m6-9c1.5 0 2 .8 2 2v1.3c0 .8.8 1.2 1.4 1.2-.6 0-1.4.4-1.4 1.2v1.3c0 1.2-.5 2-2 2', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '1.7', 'stroke-linecap': 'round' });
+      add('polygon', { points: '12.8,7.2 9.8,12.2 12,12.2 11.2,16.8 14.4,11.6 12.1,11.6', fill: '#FFFFFF' });
+    } else if (kind === 'indiamart') {
+      add('rect', { x: '3', y: '3', width: '18', height: '18', rx: '5', fill: '#E11D48' });
+      add('path', { d: 'M7 16.5V9.2l5 3.3 5-3.3v7.3', fill: 'none', stroke: '#FFFFFF', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      add('circle', { cx: '12', cy: '7.5', r: '1.6', fill: '#FDE047' });
+    } else if (kind === 'design') {
+      add('path', { d: 'M12 3l6.5 9.5-3.2 4.8H8.7L5.5 12.5 12 3Z', fill: '#EC4899' });
+      add('circle', { cx: '12', cy: '11.2', r: '1.5', fill: '#FFFFFF' });
+      add('rect', { x: '8.2', y: '18', width: '7.6', height: '2.8', rx: '1', fill: '#FACC15' });
+    } else {
+      add('path', { d: 'M12 2.5l2.1 5.1 5.1 2.1-5.1 2.1L12 17l-2.1-5.2L4.8 9.7l5.1-2.1L12 2.5Z', fill: '#A855F7' });
+      add('path', { d: 'M18.4 14.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1 1-2.3Z', fill: '#38BDF8' });
+    }
+    wrap.append(svg);
+    return wrap;
+  }
 
   const domainSummaries = {
     all: 'Full workflow: software engineering, CRM/API integrations, Generative AI leadership, and Desktop Publishing delivery. Click any orbiting badge to inspect related apps.',
@@ -7209,16 +7709,19 @@ function attachTrendingShowcase(root, options = {}) {
   let tiles = [];
   const coreEl = stage?.querySelector('#universeCore') || null;
   if (stage) {
-    tiles = toolNodes.map(([label, domain, dot, keywords, note], index) => {
+    if (coreEl && !coreEl.querySelector('.universe-core-emblem')) {
+      const crest = createTechLogo('ai');
+      crest.className = 'universe-core-emblem';
+      coreEl.querySelector('div')?.prepend(crest);
+    }
+    tiles = toolNodes.map(([label, domain, dot, keywords, note, iconKind], index) => {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'orbit-tile';
       el.dataset.domain = domain;
       el.setAttribute('aria-pressed', 'false');
       el.style.setProperty('--tile-dot', dot);
-      const dotEl = document.createElement('i');
-      dotEl.setAttribute('aria-hidden', 'true');
-      el.append(dotEl, document.createTextNode(label));
+      el.append(createTechLogo(iconKind), document.createTextNode(label));
       el.addEventListener('click', () => {
         for (const t of tiles) t.el.setAttribute('aria-pressed', String(t.el === el));
         for (const t of tiles) {
@@ -7376,9 +7879,9 @@ function attachTrendingShowcase(root, options = {}) {
 
     for (const n of nodes) {
       const depth = (Math.sin(n.a) + 1) / 2;
-      const scale = compact ? (0.86 + depth * 0.14) : (0.84 + depth * 0.22);
+      const scale = compact ? (0.88 + depth * 0.12) : (0.88 + depth * 0.16);
       n.item.el.style.transform = `translate(-50%, -50%) translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      n.item.el.style.opacity = (0.72 + depth * 0.28).toFixed(2);
+      n.item.el.style.opacity = (0.91 + depth * 0.09).toFixed(2);
       n.item.el.style.zIndex = depth > 0.5 ? '4' : '2';
     }
   }
@@ -8118,6 +8621,7 @@ function attachTrendingShowcase(root, options = {}) {
     universeObserver?.disconnect();
     resizeObserver?.disconnect();
     for (const stopKeyed of keyedControllers) stopKeyed();
+    if (journeyRaf !== null) window.cancelAnimationFrame(journeyRaf);
     if (rafId !== null) window.cancelAnimationFrame(rafId);
     if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
     dock.remove();
