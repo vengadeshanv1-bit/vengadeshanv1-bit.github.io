@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-zQACYPL0IPTso2WueWyojzzvuvDtJe1Qh26+T4PPYcg='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-2CR15d7WlKB3gi+vCorpMTnMgOGSfkJMs+84Xm6Xdgk='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -3298,13 +3298,13 @@
 }
 .universe-match-link:hover { background: #e24a34; border-color: #e24a34; color: #ffffff; }
 
-/* Interactive Twin Analog Speedo/RPM Cluster + Accelerated Highway Career Journey */
+/* Interactive Grand Analog Meter (Scroll Selects Inside-Meter Content 1-by-1 + Speed/RPM Accel) */
 .journey-arc-block {
   position: relative;
   isolation: isolate;
   margin-top: 1.55rem;
   padding: clamp(1.25rem, 2.8vw, 2.1rem);
-  border-radius: 1.15rem;
+  border-radius: 1.2rem;
   border: 1px solid #bfd0f5;
   background:
     radial-gradient(ellipse at 92% 10%, #ffd8cc8c 0, transparent 50%),
@@ -3314,80 +3314,139 @@
   overflow: clip;
 }
 .journey-arc-head {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
-  align-items: center;
-  gap: 1.15rem 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .75rem 1.8rem;
+  margin-bottom: 1.1rem;
 }
 .journey-arc-title-wrap { min-width: 0; }
-.journey-arc-head h3 { font-size: clamp(1.42rem, 2.5vw, 2.05rem); color: var(--text); margin: .24rem 0 .35rem; letter-spacing: -.04em; }
+.journey-arc-head h3 { font-size: clamp(1.42rem, 2.5vw, 2.05rem); color: var(--text); margin: .24rem 0 0; letter-spacing: -.04em; }
 .journey-sub-hint {
   color: #465578;
   font-size: .88rem;
   line-height: 1.48;
-  max-width: 34ch;
+  max-width: 44ch;
+  margin: 0;
 }
 .journey-analog-hud {
+  --stop-accent: #38bdf8;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .85rem 1.05rem;
-  padding: .85rem 1rem;
-  border-radius: 1.15rem;
+  grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.25rem 1.55rem;
+  padding: clamp(1.05rem, 2.4vw, 1.65rem);
+  border-radius: 1.35rem;
   background:
-    radial-gradient(circle at 18% 20%, #2244d638 0, transparent 52%),
-    radial-gradient(circle at 82% 80%, #e24a3428 0, transparent 50%),
-    linear-gradient(148deg, #0b1230 0%, #162252 60%, #10193c 100%);
-  border: 1.5px solid #415dbb;
+    radial-gradient(circle at 22% 35%, color-mix(in srgb, var(--stop-accent) 22%, transparent) 0, transparent 54%),
+    radial-gradient(circle at 86% 24%, #7c3aed24 0, transparent 52%),
+    linear-gradient(148deg, #080f28 0%, #111c48 56%, #0b1332 100%);
+  border: 2px solid color-mix(in srgb, var(--stop-accent) 55%, #3c54a8);
   color: #f6f8ff;
-  box-shadow: 0 18px 40px #0b123045, inset 0 1px 0 #ffffff24;
-  transition: border-color .22s ease, box-shadow .22s ease;
+  box-shadow:
+    0 24px 56px #070c224d,
+    0 0 34px color-mix(in srgb, var(--stop-accent) 18%, transparent),
+    inset 0 1px 0 #ffffff24;
+  transition: border-color .26s ease, box-shadow .26s ease;
 }
 .journey-analog-hud.is-accelerating {
   border-color: #38bdf8;
-  box-shadow: 0 20px 48px #2244d652, 0 0 24px #38bdf833, inset 0 1px 0 #ffffff38;
+  box-shadow: 0 26px 60px #2244d652, 0 0 30px #38bdf838, inset 0 1px 0 #ffffff38;
 }
 .journey-analog-hud.is-redline {
   border-color: #ef4444;
-  box-shadow: 0 20px 52px #ef444455, 0 0 28px #f9731644, inset 0 1px 0 #ffffff38;
+  box-shadow: 0 26px 64px #ef444455, 0 0 34px #f9731648, inset 0 1px 0 #ffffff38;
 }
-.journey-gauge-pod {
+.journey-master-dial-col {
   display: grid;
   justify-items: center;
-  gap: .28rem;
+  align-content: space-between;
+  gap: .72rem;
+  padding: .85rem .8rem;
+  border-radius: 1.05rem;
+  background: #060b20cc;
+  border: 1px solid #2d438f99;
+  box-shadow: inset 0 0 28px #020617;
 }
-.journey-dial-box {
-  width: clamp(5.6rem, 9.5vw, 7.1rem);
-  height: clamp(5.6rem, 9.5vw, 7.1rem);
-  flex: none;
-  filter: drop-shadow(0 8px 16px #03071288);
+.journey-master-dial-frame {
+  width: min(100%, 19.5rem);
+  aspect-ratio: 1 / 1;
+  filter: drop-shadow(0 12px 26px #020617b3);
 }
-.journey-dial-svg { display: block; width: 100%; height: 100%; }
+.journey-master-dial-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.journey-dial-node { cursor: pointer; }
+.journey-dial-node:focus-visible { outline: 2px solid #9cebe0; outline-offset: 2px; }
+.journey-dial-node-halo { transition: opacity .24s ease; }
+.journey-dial-node-dot { transition: transform .2s ease, stroke-width .2s ease; }
+.journey-dial-node.is-active-node .journey-dial-node-dot { stroke-width: 3.4; }
 .journey-dial-needle {
-  transition: transform .08s linear;
-  filter: drop-shadow(0 0 4px #ffffff88);
+  transition: transform .09s linear;
+  filter: drop-shadow(0 0 6px #ffffff88);
 }
-.journey-gauge-label {
-  color: #93c5fd;
-  font: 700 .56rem/1 var(--type-mono);
-  letter-spacing: .1em;
+.journey-dial-controls-box {
+  width: 100%;
+  display: grid;
+  gap: .55rem;
 }
-.journey-odometer-copy { display: grid; gap: .38rem; min-width: 0; }
+.journey-dial-scrub {
+  width: 100%;
+  accent-color: var(--stop-accent, #38bdf8);
+  cursor: pointer;
+}
+.journey-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .36rem;
+}
+.journey-drive-btn, .journey-rev-btn, .journey-step-arrow {
+  padding: .36rem .64rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff3d;
+  color: #ffffff;
+  font: 700 .62rem/1 var(--type-mono);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .16s ease, transform .16s ease, border-color .16s ease;
+}
+.journey-step-arrow { background: #17255a; border-color: #4f6bd188; }
+.journey-step-arrow:hover { background: #2244d6; border-color: #93c5fd; transform: translateY(-1px); }
+.journey-drive-btn { background: #e24a34; }
+.journey-drive-btn:hover { background: #2244d6; transform: translateY(-1px); }
+.journey-drive-btn[aria-pressed='true'] { background: #0d9488; border-color: #9cebe0; }
+.journey-rev-btn { background: #2244d6; border-color: #93c5fd66; }
+.journey-rev-btn:hover { background: #f97316; border-color: #fed7aa; transform: translateY(-1px); }
+
+/* In-Meter Content Viewport (Inside the Analog Meter Casing) */
+.journey-meter-screen {
+  display: grid;
+  align-content: space-between;
+  gap: .78rem;
+  min-width: 0;
+  padding: .95rem 1.05rem;
+  border-radius: 1.05rem;
+  background:
+    radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--stop-accent) 16%, transparent) 0, transparent 58%),
+    #070d24e8;
+  border: 1px solid color-mix(in srgb, var(--stop-accent) 44%, #2d438f);
+  box-shadow: inset 0 1px 0 #ffffff1c, inset 0 0 36px #03071299;
+}
 .journey-odo-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .35rem .5rem;
+  gap: .35rem .6rem;
 }
-.journey-odo-kicker { color: #9cebe0; font: 700 .56rem/1.1 var(--type-mono); letter-spacing: .08em; }
+.journey-odo-kicker { color: #9cebe0; font: 700 .58rem/1.1 var(--type-mono); letter-spacing: .08em; }
 .journey-turbo-led {
-  padding: .16rem .46rem;
+  padding: .18rem .52rem;
   border-radius: 99px;
   background: #ffffff18;
   border: 1px solid #ffffff30;
   color: #cbd5f5;
-  font: 700 .55rem/1 var(--type-mono);
+  font: 700 .56rem/1 var(--type-mono);
   letter-spacing: .07em;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
@@ -3401,57 +3460,191 @@
   border-color: #fecaca;
   color: #ffffff;
 }
-.journey-era-row {
+.journey-meter-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .42rem;
+}
+.journey-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .36rem;
+  padding: .42rem .52rem;
+  border-radius: .65rem;
+  background: #0d163c;
+  border: 1px solid #2b3f86;
+  color: #cbd5f5;
+  cursor: pointer;
+  min-width: 0;
+  transition: background .2s ease, border-color .2s ease, transform .18s ease, color .2s ease, box-shadow .2s ease;
+}
+.journey-card:hover { border-color: var(--stop-accent, #38bdf8); color: #ffffff; transform: translateY(-1px); }
+.journey-card.is-active-stop {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--stop-accent, #38bdf8) 28%, #101b48), #142258);
+  border-color: var(--stop-accent, #38bdf8);
+  color: #ffffff;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--stop-accent, #38bdf8) 38%, transparent);
+}
+.journey-card-num {
+  padding: .14rem .36rem;
+  border-radius: 99px;
+  background: #17255a;
+  color: #93c5fd;
+  font: 800 .58rem/1 var(--type-mono);
+}
+.journey-card.is-active-stop .journey-card-num {
+  background: var(--stop-accent, #38bdf8);
+  color: #060b20;
+}
+.journey-card-short {
+  font: 700 .66rem/1.1 var(--type-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.journey-screen-body {
+  padding: .9rem 1rem;
+  border-radius: .86rem;
+  background: linear-gradient(155deg, #0d163ccc, #131f52cc);
+  border: 1px solid color-mix(in srgb, var(--stop-accent, #38bdf8) 42%, #314796);
+  display: grid;
+  gap: .52rem;
+}
+@keyframes meter-screen-switch {
+  0% { opacity: .35; transform: translateY(8px) scale(.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.journey-screen-body.is-switching {
+  animation: meter-screen-switch .32s cubic-bezier(.22, .85, .28, 1);
+}
+.journey-screen-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .65rem;
+}
+.journey-screen-step {
+  color: var(--stop-accent, #38bdf8);
+  font: 700 .64rem/1.2 var(--type-mono);
+  letter-spacing: .06em;
+}
+.journey-screen-gear-pill {
+  padding: .16rem .48rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--stop-accent, #38bdf8) 20%, #09102e);
+  border: 1px solid color-mix(in srgb, var(--stop-accent, #38bdf8) 52%, transparent);
+  color: #ffffff;
+  font: 700 .58rem/1 var(--type-mono);
+}
+.journey-screen-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.18rem, 2.1vw, 1.56rem);
+  letter-spacing: -.03em;
+}
+.journey-screen-loc {
+  margin: 0;
+  color: #93c5fd;
+  font: 600 .72rem/1.3 var(--type-mono);
+}
+.journey-screen-summary {
+  margin: .1rem 0 0;
+  color: #dce6ff;
+  font-size: .88rem;
+  line-height: 1.54;
+}
+.journey-screen-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+  list-style: none;
+  margin: .18rem 0 0;
+  padding: 0;
+}
+.journey-screen-highlights li {
+  padding: .24rem .58rem;
+  border-radius: 99px;
+  background: #080e28;
+  border: 1px solid color-mix(in srgb, var(--stop-accent, #38bdf8) 45%, #2f438a);
+  color: #9cebe0;
+  font: 600 .67rem/1.2 var(--type-mono);
+}
+.journey-screen-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem .9rem;
+  margin-top: .25rem;
+  padding-top: .55rem;
+  border-top: 1px solid #ffffff1a;
+}
+.journey-screen-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: .4rem .82rem;
+  border-radius: 99px;
+  background: var(--stop-accent, #38bdf8);
+  color: #060b20;
+  font: 800 .71rem/1 var(--type-mono);
+  text-decoration: none;
+  transition: transform .16s ease, filter .16s ease;
+}
+.journey-screen-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.journey-screen-era-chip {
+  display: inline-flex;
   align-items: baseline;
-  gap: .28rem .6rem;
+  gap: .45rem;
 }
 .journey-odo-year {
-  font: 800 clamp(1.35rem, 2.2vw, 1.72rem)/1 var(--type-mono);
+  font: 800 1.25rem/1 var(--type-mono);
   color: #ffffff;
   letter-spacing: .04em;
 }
-.journey-odo-mode { color: #ffba82; font: 700 .66rem/1.2 var(--type-mono); white-space: nowrap; }
+.journey-odo-mode { color: #ffba82; font: 700 .64rem/1.2 var(--type-mono); white-space: nowrap; }
+
 .journey-telemetry-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .35rem;
+  gap: .42rem;
 }
 .journey-stat-cell {
   display: grid;
   gap: .14rem;
-  padding: .32rem .42rem;
-  border-radius: .46rem;
-  background: #070d24b3;
+  padding: .36rem .48rem;
+  border-radius: .52rem;
+  background: #0a1130;
   border: 1px solid #3c54a880;
 }
 .journey-stat-cell span {
   color: #94a3b8;
-  font: 700 .52rem/1 var(--type-mono);
+  font: 700 .54rem/1 var(--type-mono);
   letter-spacing: .06em;
 }
 .journey-stat-cell strong {
   color: #5ce7d6;
-  font: 800 .68rem/1.1 var(--type-mono);
+  font: 800 .74rem/1.1 var(--type-mono);
   white-space: nowrap;
 }
 .journey-boost-row {
   display: flex;
   align-items: center;
-  gap: .45rem;
+  gap: .5rem;
 }
 .journey-boost-label {
   color: #cbd5f5;
-  font: 700 .54rem/1 var(--type-mono);
+  font: 700 .56rem/1 var(--type-mono);
   white-space: nowrap;
 }
 .journey-boost-track {
   flex: 1;
   min-width: 3rem;
-  height: .42rem;
+  height: .46rem;
   border-radius: 99px;
-  background: #070d24;
+  background: #040819;
   border: 1px solid #3c54a875;
   overflow: hidden;
 }
@@ -3465,77 +3658,29 @@
 }
 .journey-boost-pct {
   color: #ffba82;
-  font: 700 .6rem/1 var(--type-mono);
-  min-width: 2.1rem;
+  font: 700 .64rem/1 var(--type-mono);
+  min-width: 2.2rem;
   text-align: right;
 }
-.journey-hud-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin-top: .12rem;
-}
-.journey-drive-btn, .journey-rev-btn {
-  padding: .34rem .72rem;
-  border-radius: 99px;
-  border: 1px solid #ffffff44;
-  color: #ffffff;
-  font: 700 .64rem/1 var(--type-mono);
-  cursor: pointer;
-  transition: background-color .16s ease, transform .16s ease, border-color .16s ease;
-}
-.journey-drive-btn { background: #e24a34; }
-.journey-drive-btn:hover { background: #2244d6; transform: translateY(-1px); }
-.journey-drive-btn[aria-pressed='true'] { background: #0d9488; border-color: #9cebe0; }
-.journey-rev-btn { background: #2244d6; border-color: #93c5fd66; }
-.journey-rev-btn:hover { background: #f97316; border-color: #fed7aa; transform: translateY(-1px); }
 
-.journey-svg-wrap { position: relative; margin-top: 1.15rem; }
-.journey-svg { display: block; width: 100%; height: clamp(5.4rem, 10vw, 8.1rem); overflow: visible; }
-.journey-road-base { fill: none; stroke: #151e42; stroke-width: 24; stroke-linecap: round; }
+.journey-road-footer {
+  grid-column: 1 / -1;
+  padding-top: .25rem;
+  border-top: 1px solid #ffffff1a;
+}
+.journey-svg { display: block; width: 100%; height: clamp(4.8rem, 8.6vw, 7.2rem); overflow: visible; }
+.journey-road-base { fill: none; stroke: #050919; stroke-width: 24; stroke-linecap: round; }
 .journey-road-dash { fill: none; stroke: #fbbf24b8; stroke-width: 2; stroke-dasharray: 12 10; }
 .journey-path {
   fill: none;
   stroke: url(#journeyGrad);
   stroke-width: 4.5;
   stroke-linecap: round;
-  opacity: .92;
+  opacity: .94;
 }
-.journey-stop-dot { fill: #1c295c; stroke: #93c5fd; stroke-width: 2.2; transition: fill .22s ease, r .22s ease; }
+.journey-stop-dot { fill: #101b48; stroke: #93c5fd; stroke-width: 2.2; transition: fill .22s ease, r .22s ease; }
 .journey-stop-dot.is-lit { fill: #e24a34; stroke: #ffffff; r: 8.5; }
-.journey-stop-label { fill: #25335c; font: 700 12px/1 var(--type-mono); letter-spacing: .05em; }
-.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .88rem; margin-top: .55rem; }
-.journey-card {
-  position: relative;
-  overflow: hidden;
-  padding: 1.02rem 1rem 1.08rem;
-  border-radius: .92rem;
-  background: #ffffffeb;
-  border: 1.5px solid #d5dff4;
-  border-top: 3.5px solid var(--stop-accent, #2244d6);
-  box-shadow: 0 10px 26px #1723520e;
-  cursor: pointer;
-  transition: border-color .22s ease, box-shadow .22s ease, transform .2s ease, background .22s ease;
-}
-.journey-card:hover { border-color: var(--stop-accent, #2244d6); transform: translateY(-3px); box-shadow: 0 18px 34px #17235218; }
-.journey-card.is-active-stop {
-  border-color: var(--stop-accent, #2244d6);
-  background: linear-gradient(155deg, #ffffff 0%, #eef3ff 100%);
-  box-shadow: 0 20px 38px #2244d626, inset 0 1px 0 #ffffff;
-}
-.journey-year { display: inline-block; color: #e24a34; font: 700 .71rem/1.2 var(--type-mono); letter-spacing: .06em; }
-.journey-card-gear {
-  display: inline-block;
-  margin-top: .34rem;
-  padding: .16rem .46rem;
-  border-radius: .34rem;
-  background: color-mix(in srgb, var(--stop-accent, #2244d6) 13%, #ffffff);
-  color: #172352;
-  font: 700 .6rem/1.1 var(--type-mono);
-  letter-spacing: .05em;
-}
-.journey-card h4 { margin: .38rem 0 0; font-size: 1.02rem; color: var(--text); }
-.journey-card p { margin-top: .3rem; color: var(--muted); font-size: .84rem; line-height: 1.48; }
+.journey-stop-label { fill: #cbd5f5; font: 700 12px/1 var(--type-mono); letter-spacing: .05em; }
 
 /* Curved 3D Concave Showcase Wall + Ambient Flow Ribbons Backdrop */
 .concave-wall-card {
@@ -4038,15 +4183,15 @@
   .bento-theater, .bento-side-col { grid-column: 1 / -1; }
   .bento-side-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-clip-card { grid-column: span 6; }
-  .journey-arc-head { grid-template-columns: 1fr; }
-  .journey-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-analog-hud { grid-template-columns: 1fr; }
+  .journey-master-dial-frame { width: min(100%, 17.5rem); }
   .concave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 42rem) {
   .bento-side-col { grid-template-columns: 1fr; }
   .bento-clip-card { grid-column: 1 / -1; }
   .bento-bar-row { grid-template-columns: 6.2rem 1fr auto; }
-  .journey-milestones { grid-template-columns: 1fr; }
+  .journey-meter-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .concave-grid { grid-template-columns: 1fr; }
   .universe-stage { height: 24.5rem; }
   .universe-core { width: 5.5rem; }
@@ -4057,10 +4202,9 @@
   .orbit-tile { font-size: .61rem; padding: .28rem .52rem .28rem .28rem; gap: .32rem; }
   .orbit-logo { width: 1.24rem; height: 1.24rem; }
   .orbit-logo svg { width: .84rem; height: .84rem; }
-  .journey-analog-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journey-odometer-copy { grid-column: 1 / -1; order: -1; }
+  .journey-master-dial-frame { width: min(100%, 15.5rem); }
   .journey-telemetry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .journey-svg { height: 4.5rem; }
+  .journey-svg { height: 4.3rem; }
   .role-impact-grid, .kpi-strip { grid-template-columns: 1fr; }
   .bento-theater-stage--clean.is-portrait-fit .bento-theater-video { max-height: 16rem; }
   .hud-dock { bottom: .65rem; padding: .24rem .34rem; gap: .12rem; }
@@ -7426,10 +7570,66 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const journeyMilestones = [
-      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', '2018 · CLASSIC BBA', 2018, 0.06, '#38bdf8', 'GEAR 01 // FOUNDATION'],
-      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', '2021 · TURBO ERP', 2021, 0.36, '#14b8a6', 'GEAR 02 // 99% ERP'],
-      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', '2023 · PRINT GT', 2023, 0.67, '#f59e0b', 'GEAR 03 // DESIGN + GRN'],
-      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', '2026 · AI HYPER', 2026, 0.94, '#e24a34', 'GEAR 04 // FULL-STACK + AI']
+      {
+        dates: 'MAY 2018 – MAY 2021',
+        shortLabel: "'18 BBA",
+        title: 'BBA Foundation',
+        location: 'Bodinayakanur, Tamil Nadu · Academic Core',
+        summary: 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.',
+        tag: '2018 · CLASSIC BBA',
+        year: 2018,
+        stopT: 0.06,
+        color: '#38bdf8',
+        gear: 'GEAR 01 // FOUNDATION',
+        highlights: ['BBA Degree (2018–2021)', 'Analytical Problem-Solving', 'Team Leadership Projects', 'Lakshmi Bajaj Showroom Study'],
+        ctaLabel: 'Jump to Education Details ↓',
+        ctaHref: '#profile-education'
+      },
+      {
+        dates: 'AUG 2021 – DEC 2022',
+        shortLabel: "'21 ERP",
+        title: 'ERP Executive · Sealand Knit Wears',
+        location: 'Tiruppur, Tamil Nadu · Apparel Operations',
+        summary: 'Streamlined ERP records across GRN, inventory, production & dispatch for 99% inventory accuracy, 30% purchase bill processing efficiency gain, and 20% operational cost savings.',
+        tag: '2021 · TURBO ERP',
+        year: 2021,
+        stopT: 0.36,
+        color: '#14b8a6',
+        gear: 'GEAR 02 // 99% ERP',
+        highlights: ['99% Inventory & GRN Accuracy', '+30% Bill Processing Speed', '-20% Operational Costs', 'Production & Dispatch QA'],
+        ctaLabel: 'Explore Operations Hub ↗',
+        ctaHref: projectPath('operations-hub')
+      },
+      {
+        dates: 'JAN 2023 – JAN 2024',
+        shortLabel: "'23 DTP",
+        title: 'Graphic Designer · Classsic Cards',
+        location: 'Coimbatore, Tamil Nadu · Creative & Store ERP',
+        summary: 'Designed greeting cards, brochures & custom brand logos alongside 99% GRN inventory accuracy, quality production checks, 30% faster billing, and 20% store cost savings.',
+        tag: '2023 · PRINT GT',
+        year: 2023,
+        stopT: 0.67,
+        color: '#f59e0b',
+        gear: 'GEAR 03 // DESIGN + GRN',
+        highlights: ['Greeting Cards & Brochures', 'Custom Brand Logos', '99% GRN Store Accuracy', '-20% Production Store Cost'],
+        ctaLabel: 'Explore Scene Studio ↗',
+        ctaHref: projectPath('scene-studio')
+      },
+      {
+        dates: 'FEB 2024 – PRESENT',
+        shortLabel: "'26 LEAD",
+        title: 'Dev, Gen AI & DTP Lead',
+        location: 'Coimbatore, Tamil Nadu · Instrumentation Industry',
+        summary: 'Leading full-stack public showcase website, custom internal CRM + Android companion, Zoho/Deluge/IndiaMART API bridges, Generative AI workflows, and Desktop Publishing (DTP) teams.',
+        tag: '2026 · AI HYPER',
+        year: 2026,
+        stopT: 0.94,
+        color: '#e24a34',
+        gear: 'GEAR 04 // FULL-STACK + AI',
+        highlights: ['Public Product Catalogue Site', 'Custom CRM + Android App', 'Zoho · Deluge · IndiaMART APIs', 'Gen AI & DTP Production Lead'],
+        ctaLabel: 'Explore REVOCH CRM ↗',
+        ctaHref: projectPath('revoch-crm')
+      }
     ];
 
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -7463,15 +7663,15 @@ function renderStudioPortfolio(projects) {
 
     const skylineGroup = mkSvg('g', { class: 'journey-skyline' });
     skylineGroup.append(
-      mkSvg('path', { d: 'M18 96 Q75 44 138 92 Q180 62 232 95', fill: '#3b82f618', stroke: '#3b82f636', 'stroke-width': '1.2' }),
-      mkSvg('path', { d: 'M315 88 L334 62 L352 78 L372 58 L392 78 L412 62 L430 88 Z', fill: '#f9731618', stroke: '#f9731638', 'stroke-width': '1.1' }),
-      mkSvg('path', { d: 'M625 78 L644 38 L663 78 M635 66 L653 66', fill: '#a855f71c', stroke: '#a855f744', 'stroke-width': '1.2' }),
-      mkSvg('rect', { x: '868', y: '34', width: '16', height: '42', rx: '2', fill: '#0d94881a', stroke: '#0d948844', 'stroke-width': '1.1' }),
-      mkSvg('rect', { x: '890', y: '22', width: '20', height: '54', rx: '2', fill: '#2244d620', stroke: '#2244d652', 'stroke-width': '1.2' }),
-      mkSvg('rect', { x: '916', y: '38', width: '15', height: '38', rx: '2', fill: '#0d94881a', stroke: '#0d948844', 'stroke-width': '1.1' })
+      mkSvg('path', { d: 'M18 96 Q75 44 138 92 Q180 62 232 95', fill: '#3b82f626', stroke: '#38bdf866', 'stroke-width': '1.2' }),
+      mkSvg('path', { d: 'M315 88 L334 62 L352 78 L372 58 L392 78 L412 62 L430 88 Z', fill: '#f9731626', stroke: '#fb923c66', 'stroke-width': '1.1' }),
+      mkSvg('path', { d: 'M625 78 L644 38 L663 78 M635 66 L653 66', fill: '#a855f72a', stroke: '#c084fc66', 'stroke-width': '1.2' }),
+      mkSvg('rect', { x: '868', y: '34', width: '16', height: '42', rx: '2', fill: '#0d948828', stroke: '#5ce7d666', 'stroke-width': '1.1' }),
+      mkSvg('rect', { x: '890', y: '22', width: '20', height: '54', rx: '2', fill: '#2244d632', stroke: '#93c5fd77', 'stroke-width': '1.2' }),
+      mkSvg('rect', { x: '916', y: '38', width: '15', height: '38', rx: '2', fill: '#0d948828', stroke: '#5ce7d666', 'stroke-width': '1.1' })
     );
 
-    const roadShadow = mkSvg('path', { d: roadD, fill: 'none', stroke: '#2244d624', 'stroke-width': '34', 'stroke-linecap': 'round' });
+    const roadShadow = mkSvg('path', { d: roadD, fill: 'none', stroke: '#38bdf822', 'stroke-width': '34', 'stroke-linecap': 'round' });
     const roadBase = mkSvg('path', { class: 'journey-road-base', d: roadD });
     const roadDash = mkSvg('path', { class: 'journey-road-dash', d: roadD });
     const arcPath = mkSvg('path', { class: 'journey-path', d: roadD });
@@ -7510,93 +7710,124 @@ function renderStudioPortfolio(projects) {
 
     arcSvg.append(defs, skylineGroup, roadShadow, roadBase, roadDash, arcPath, stopsLayer, carGroup);
 
-    const buildGaugeDial = ({ kind, unit, maxLabel, redlineFrom }) => {
-      const svg = mkSvg('svg', { class: `journey-dial-svg journey-dial-svg--${kind}`, viewBox: '0 0 120 120', 'aria-hidden': 'true' });
-      svg.append(
-        mkSvg('circle', { cx: '60', cy: '60', r: '56', fill: '#0b1332', stroke: '#3b57b8', 'stroke-width': '1.8' }),
-        mkSvg('circle', { cx: '60', cy: '60', r: '50', fill: '#080e26', stroke: '#93c5fd29', 'stroke-width': '1' }),
-        mkSvg('path', { d: 'M 22 88 A 45 45 0 1 1 98 88', fill: 'none', stroke: '#1b2654', 'stroke-width': '6', 'stroke-linecap': 'round' })
-      );
-      if (redlineFrom !== undefined) {
-        svg.append(mkSvg('path', { d: 'M 94 28 A 45 45 0 0 1 98 88', fill: 'none', stroke: '#ef444455', 'stroke-width': '7', 'stroke-linecap': 'round' }));
-      }
-      svg.append(mkSvg('path', {
-        class: kind === 'speed' ? 'journey-dial-arc journey-speed-arc' : 'journey-rpm-arc',
-        d: 'M 22 88 A 45 45 0 1 1 98 88',
-        fill: 'none',
-        stroke: kind === 'speed' ? 'url(#journeyGrad)' : 'url(#journeyRpmGrad)',
-        'stroke-width': '6',
+    // Master Dual-Needle Analog Meter Dial (Career Selector Needle + Scroll Acceleration Needle)
+    const masterDialSvg = mkSvg('svg', { class: 'journey-master-dial-svg', viewBox: '0 0 320 320', role: 'img', 'aria-label': 'Interactive analog timeline speedometer dial' });
+    masterDialSvg.append(
+      mkSvg('circle', { cx: '160', cy: '160', r: '150', fill: '#070d25', stroke: '#3c54a8', 'stroke-width': '2.4' }),
+      mkSvg('circle', { cx: '160', cy: '160', r: '138', fill: 'none', stroke: '#93c5fd26', 'stroke-width': '1.2' }),
+      mkSvg('path', { d: 'M 56 248 A 126 126 0 1 1 264 248', fill: 'none', stroke: '#162354', 'stroke-width': '12', 'stroke-linecap': 'round' }),
+      mkSvg('path', { d: 'M 244 74 A 126 126 0 0 1 264 248', fill: 'none', stroke: '#ef44444a', 'stroke-width': '12', 'stroke-linecap': 'round' }),
+      mkSvg('path', { class: 'journey-speed-arc', d: 'M 56 248 A 126 126 0 1 1 264 248', fill: 'none', stroke: 'url(#journeyGrad)', 'stroke-width': '12', 'stroke-linecap': 'round' }),
+      mkSvg('path', { d: 'M 80 232 A 100 100 0 1 1 240 232', fill: 'none', stroke: '#131d47', 'stroke-width': '6', 'stroke-linecap': 'round' }),
+      mkSvg('path', { class: 'journey-rpm-arc', d: 'M 80 232 A 100 100 0 1 1 240 232', fill: 'none', stroke: 'url(#journeyRpmGrad)', 'stroke-width': '6', 'stroke-linecap': 'round' })
+    );
+
+    for (let i = 0; i <= 40; i++) {
+      const frac = i / 40;
+      const deg = -135 + frac * 270;
+      const rad = (deg - 90) * Math.PI / 180;
+      const major = i % 5 === 0;
+      const rIn = major ? 110 : 117;
+      const rOut = 128;
+      masterDialSvg.append(mkSvg('line', {
+        x1: (160 + Math.cos(rad) * rIn).toFixed(1),
+        y1: (160 + Math.sin(rad) * rIn).toFixed(1),
+        x2: (160 + Math.cos(rad) * rOut).toFixed(1),
+        y2: (160 + Math.sin(rad) * rOut).toFixed(1),
+        stroke: frac >= 0.78 ? '#ef4444' : (major ? '#f8fafc' : '#64748b88'),
+        'stroke-width': major ? '2.2' : '1.1',
         'stroke-linecap': 'round'
       }));
-      const steps = kind === 'speed' ? 12 : 9;
-      for (let i = 0; i <= steps * 2; i++) {
-        const frac = i / (steps * 2);
-        const deg = -132 + frac * 264;
-        const rad = (deg - 90) * Math.PI / 180;
-        const major = i % 2 === 0;
-        const rIn = major ? 37 : 41;
-        const rOut = 47;
-        const isRed = redlineFrom !== undefined && frac >= redlineFrom;
-        svg.append(mkSvg('line', {
-          x1: (60 + Math.cos(rad) * rIn).toFixed(1),
-          y1: (60 + Math.sin(rad) * rIn).toFixed(1),
-          x2: (60 + Math.cos(rad) * rOut).toFixed(1),
-          y2: (60 + Math.sin(rad) * rOut).toFixed(1),
-          stroke: isRed ? '#ef4444' : (major ? '#f8fafc' : '#64748b'),
-          'stroke-width': major ? '1.8' : '1',
-          'stroke-linecap': 'round'
-        }));
-      }
-      const numTicks = kind === 'speed'
-        ? [[0, '0'], [0.333, '80'], [0.667, '160'], [1, '240']]
-        : [[0, '0'], [0.333, '3'], [0.667, '6'], [1, '9']];
-      for (const [frac, txtLabel] of numTicks) {
-        const deg = -132 + frac * 264;
-        const rad = (deg - 90) * Math.PI / 180;
-        const nTxt = mkSvg('text', {
-          x: (60 + Math.cos(rad) * 28).toFixed(1),
-          y: (60 + Math.sin(rad) * 28 + 3).toFixed(1),
-          'text-anchor': 'middle',
-          fill: frac > 0.78 && kind === 'rpm' ? '#fca5a5' : '#cbd5f5',
-          'font-size': '7.5',
-          'font-weight': '700',
-          'font-family': 'monospace'
-        });
-        nTxt.textContent = txtLabel;
-        svg.append(nTxt);
-      }
-      const capText = mkSvg('text', {
-        x: '60',
-        y: '95',
-        'text-anchor': 'middle',
-        fill: '#9cebe0',
-        'font-size': '7',
-        'font-weight': '700',
-        'font-family': 'monospace',
-        'letter-spacing': '0.8'
-      });
-      capText.textContent = maxLabel || unit;
-      svg.append(capText);
+    }
 
-      const needle = mkSvg('g', {
-        class: kind === 'speed' ? 'journey-dial-needle journey-speed-needle' : 'journey-dial-needle journey-rpm-needle',
-        transform: 'rotate(-132 60 60)'
+    const dialNodeAngles = [-108, -36, 36, 108];
+    const dialStopEls = journeyMilestones.map((ms, idx) => {
+      const deg = dialNodeAngles[idx];
+      const rad = (deg - 90) * Math.PI / 180;
+      const nx = 160 + Math.cos(rad) * 104;
+      const ny = 160 + Math.sin(rad) * 104;
+      const tx = 160 + Math.cos(rad) * 78;
+      const ty = 160 + Math.sin(rad) * 78 + 3;
+      const g = mkSvg('g', {
+        class: `journey-dial-node${idx === 0 ? ' is-active-node' : ''}`,
+        'data-dial-stop': String(idx),
+        tabindex: '0',
+        role: 'button',
+        'aria-label': `Select ${ms.year}: ${ms.title}`
       });
-      needle.append(
-        mkSvg('polygon', { points: '57.6,66 62.4,66 60,18', fill: kind === 'speed' ? '#38bdf8' : '#e24a34' }),
-        mkSvg('circle', { cx: '60', cy: '60', r: '6', fill: '#ffffff', stroke: '#172352', 'stroke-width': '2.2' }),
-        mkSvg('circle', { cx: '60', cy: '60', r: '2.2', fill: '#0b1332' })
+      g.append(
+        mkSvg('circle', { class: 'journey-dial-node-halo', cx: nx.toFixed(1), cy: ny.toFixed(1), r: '14', fill: ms.color, opacity: idx === 0 ? '0.28' : '0' }),
+        mkSvg('circle', { class: 'journey-dial-node-dot', cx: nx.toFixed(1), cy: ny.toFixed(1), r: '9.5', fill: '#0f173c', stroke: ms.color, 'stroke-width': '2.6' })
       );
-      svg.append(needle);
-      return svg;
-    };
+      const numLbl = mkSvg('text', {
+        x: nx.toFixed(1),
+        y: (ny + 3.4).toFixed(1),
+        'text-anchor': 'middle',
+        fill: '#ffffff',
+        'font-size': '8.5',
+        'font-weight': '800',
+        'font-family': 'monospace'
+      });
+      numLbl.textContent = `0${idx + 1}`;
+      const yrLbl = mkSvg('text', {
+        x: tx.toFixed(1),
+        y: ty.toFixed(1),
+        'text-anchor': 'middle',
+        fill: ms.color,
+        'font-size': '9.5',
+        'font-weight': '800',
+        'font-family': 'monospace'
+      });
+      yrLbl.textContent = `'${String(ms.year).slice(-2)}`;
+      g.append(numLbl, yrLbl);
+      masterDialSvg.append(g);
+      return g;
+    });
 
-    const speedDialSvg = buildGaugeDial({ kind: 'speed', unit: 'KM/H', maxLabel: 'KM/H' });
-    const rpmDialSvg = buildGaugeDial({ kind: 'rpm', unit: 'RPM', maxLabel: 'x1000 RPM', redlineFrom: 0.77 });
+    // Secondary Scroll-Velocity RPM/Boost Needle
+    const rpmNeedle = mkSvg('g', { class: 'journey-dial-needle journey-rpm-needle', transform: 'rotate(-135 160 160)' });
+    rpmNeedle.append(
+      mkSvg('polygon', { points: '157.8,166 162.2,166 160,64', fill: '#38bdf8', opacity: '0.88' })
+    );
+    // Primary Milestone Selector + Progress Needle
+    const speedNeedle = mkSvg('g', { class: 'journey-dial-needle journey-speed-needle', transform: 'rotate(-108 160 160)' });
+    speedNeedle.append(
+      mkSvg('polygon', { points: '156.4,172 163.6,172 160,44', fill: '#e24a34' }),
+      mkSvg('polygon', { points: '158.8,172 161.2,172 160,52', fill: '#ffffff', opacity: '0.9' })
+    );
+    const dialHub = mkSvg('g', { class: 'journey-dial-hub' });
+    const hubStepTxt = mkSvg('text', { x: '160', y: '149', 'text-anchor': 'middle', fill: '#9cebe0', 'font-size': '9', 'font-weight': '800', 'font-family': 'monospace', 'data-hub-step': '' });
+    hubStepTxt.textContent = 'STEP 01/04';
+    const hubKmhTxt = mkSvg('text', { x: '160', y: '170', 'text-anchor': 'middle', fill: '#ffffff', 'font-size': '21', 'font-weight': '800', 'font-family': 'monospace', 'data-hub-kmh': '' });
+    hubKmhTxt.textContent = '42';
+    const hubUnitTxt = mkSvg('text', { x: '160', y: '185', 'text-anchor': 'middle', fill: '#93c5fd', 'font-size': '8.5', 'font-weight': '700', 'font-family': 'monospace' });
+    hubUnitTxt.textContent = 'KM/H · SCROLL';
+    dialHub.append(
+      mkSvg('circle', { cx: '160', cy: '160', r: '44', fill: '#0b1230', stroke: '#3c54a8', 'stroke-width': '2.4' }),
+      mkSvg('circle', { cx: '160', cy: '160', r: '39', fill: 'none', stroke: '#5ce7d644', 'stroke-width': '1' }),
+      hubStepTxt,
+      hubKmhTxt,
+      hubUnitTxt
+    );
+    masterDialSvg.append(rpmNeedle, speedNeedle, dialHub);
 
+    const dialScrubInput = element('input', {
+      className: 'journey-dial-scrub',
+      attrs: { type: 'range', min: '0', max: '1000', value: '60', 'data-journey-scrub': '', 'aria-label': 'Scrub analog career meter dial' }
+    });
+    const prevBtn = element('button', {
+      className: 'journey-step-arrow',
+      text: '◀ Prev',
+      attrs: { type: 'button', 'data-journey-prev': '', 'aria-label': 'Previous milestone on analog dial' }
+    });
+    const nextBtn = element('button', {
+      className: 'journey-step-arrow',
+      text: 'Next ▶',
+      attrs: { type: 'button', 'data-journey-next': '', 'aria-label': 'Next milestone on analog dial' }
+    });
     const driveBtn = element('button', {
       className: 'journey-drive-btn',
-      text: '▶ Drive Road',
+      text: '▶ Auto Cruise',
       attrs: { type: 'button', 'data-journey-drive': '', 'aria-pressed': 'false' }
     });
     const revBtn = element('button', {
@@ -7607,28 +7838,85 @@ function renderStudioPortfolio(projects) {
     const boostFill = element('span', { className: 'journey-boost-fill', attrs: { 'data-journey-boost-bar': '' } });
     const boostTrack = panel('journey-boost-track', [boostFill]);
 
-    const analogHud = panel('journey-analog-hud', [
-      panel('journey-gauge-pod', [
-        panel('journey-dial-box', [speedDialSvg]),
-        element('span', { className: 'journey-gauge-label', text: 'ANALOG SPEEDO' })
+    // Selector Tabs Inside the Analog Meter Viewport (highlights one by one as scroll needle moves)
+    const meterStepPills = panel('journey-meter-tabs', journeyMilestones.map((ms, idx) => {
+      const btn = element('button', {
+        className: `journey-card${idx === 0 ? ' is-active-stop' : ''}`,
+        attrs: {
+          type: 'button',
+          'data-journey-idx': String(idx),
+          'data-journey-t': String(ms.stopT),
+          'data-journey-y': String(ms.year),
+          'data-journey-tag': ms.tag,
+          'data-journey-gear-lbl': ms.gear,
+          'data-journey-dates': ms.dates,
+          'data-journey-title': ms.title,
+          'data-journey-loc': ms.location,
+          'data-journey-summary': ms.summary,
+          'data-journey-highlights': ms.highlights.join('|'),
+          'data-journey-cta-lbl': ms.ctaLabel,
+          'data-journey-cta-href': ms.ctaHref,
+          'aria-pressed': String(idx === 0)
+        },
+        children: [
+          element('span', { className: 'journey-card-num', text: `0${idx + 1}` }),
+          element('span', { className: 'journey-card-short', text: ms.shortLabel })
+        ]
+      });
+      btn.style.setProperty('--stop-accent', ms.color);
+      return btn;
+    }), { role: 'group', 'aria-label': 'Milestones inside analog meter' });
+
+    const firstMs = journeyMilestones[0];
+    const meterScreenBody = panel('journey-screen-body', [
+      panel('journey-screen-meta', [
+        element('span', { className: 'journey-screen-step', text: `STEP 01 OF 04 · ${firstMs.dates}`, attrs: { 'data-screen-step': '' } }),
+        element('span', { className: 'journey-screen-gear-pill', text: firstMs.gear, attrs: { 'data-screen-gear': '' } })
       ]),
-      panel('journey-odometer-copy', [
+      element('h4', { className: 'journey-screen-title', text: firstMs.title, attrs: { 'data-screen-title': '' } }),
+      element('p', { className: 'journey-screen-loc', text: firstMs.location, attrs: { 'data-screen-loc': '' } }),
+      element('p', { className: 'journey-screen-summary', text: firstMs.summary, attrs: { 'data-screen-summary': '' } }),
+      element('ul', {
+        className: 'journey-screen-highlights',
+        attrs: { 'data-screen-highlights': '' },
+        children: firstMs.highlights.map(item => element('li', { text: item }))
+      }),
+      panel('journey-screen-cta-row', [
+        element('a', {
+          className: 'journey-screen-cta',
+          text: firstMs.ctaLabel,
+          attrs: { href: firstMs.ctaHref, 'data-screen-cta': '' }
+        }),
+        panel('journey-screen-era-chip', [
+          element('strong', { className: 'journey-odo-year', text: String(firstMs.year), attrs: { 'data-journey-year': '' } }),
+          element('span', { className: 'journey-odo-mode', text: firstMs.tag, attrs: { 'data-journey-mode': '' } })
+        ])
+      ])
+    ], { 'data-screen-body': '' });
+
+    const analogHud = panel('journey-analog-hud', [
+      panel('journey-master-dial-col', [
+        panel('journey-master-dial-frame', [masterDialSvg]),
+        panel('journey-dial-controls-box', [
+          dialScrubInput,
+          panel('journey-hud-actions', [prevBtn, driveBtn, revBtn, nextBtn])
+        ])
+      ]),
+      panel('journey-meter-screen', [
         panel('journey-odo-top', [
-          element('span', { className: 'journey-odo-kicker', text: 'ANALOG TELEMETRY // SCROLL ACCEL' }),
-          element('span', { className: 'journey-turbo-led', text: 'TURBO IDLE', attrs: { 'data-journey-turbo': '' } })
+          element('span', { className: 'journey-odo-kicker', text: 'IN-METER STORY VIEWPORT // SCROLL SELECTS 1 BY 1' }),
+          element('span', { className: 'journey-turbo-led', text: 'SCROLL READY', attrs: { 'data-journey-turbo': '' } })
         ]),
-        panel('journey-era-row', [
-          element('strong', { className: 'journey-odo-year', text: '2018', attrs: { 'data-journey-year': '' } }),
-          element('span', { className: 'journey-odo-mode', text: '2018 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } })
-        ]),
+        meterStepPills,
+        meterScreenBody,
         panel('journey-telemetry-grid', [
           panel('journey-stat-cell', [
             element('span', { text: 'SPEED' }),
-            element('strong', { text: '32 KM/H', attrs: { 'data-journey-speed': '' } })
+            element('strong', { text: '42 KM/H', attrs: { 'data-journey-speed': '' } })
           ]),
           panel('journey-stat-cell', [
-            element('span', { text: 'TACHOMETER' }),
-            element('strong', { text: '1,200 RPM', attrs: { 'data-journey-rpm': '' } })
+            element('span', { text: 'ANALOG RPM' }),
+            element('strong', { text: '1,350 RPM', attrs: { 'data-journey-rpm': '' } })
           ]),
           panel('journey-stat-cell', [
             element('span', { text: 'GEAR' }),
@@ -7639,13 +7927,9 @@ function renderStudioPortfolio(projects) {
           element('span', { className: 'journey-boost-label', text: 'SCROLL ACCEL' }),
           boostTrack,
           element('strong', { className: 'journey-boost-pct', text: '0%', attrs: { 'data-journey-boost-pct': '' } })
-        ]),
-        panel('journey-hud-actions', [driveBtn, revBtn])
+        ])
       ]),
-      panel('journey-gauge-pod', [
-        panel('journey-dial-box', [rpmDialSvg]),
-        element('span', { className: 'journey-gauge-label', text: 'ANALOG RPM' })
-      ])
+      panel('journey-road-footer', [arcSvg])
     ]);
 
     const journeyBlock = element('div', {
@@ -7654,40 +7938,11 @@ function renderStudioPortfolio(projects) {
         panel('journey-arc-head', [
           element('div', { className: 'journey-arc-title-wrap', children: [
             element('span', { className: 'profile-badge', text: '2018 – PRESENT · VERIFIED MILESTONES' }),
-            heading(3, 'A journey through time'),
-            element('p', { className: 'journey-sub-hint', text: 'Scroll faster anywhere on the page to accelerate the analog gauges & turbo coupe, or pick a milestone gear.' })
+            heading(3, 'A journey through time')
           ] }),
-          analogHud
+          element('p', { className: 'journey-sub-hint', text: 'Scroll down or turn the analog dial — each career stop lights up 1 by 1 and displays full details right inside the meter.' })
         ]),
-        panel('journey-svg-wrap', [
-          arcSvg,
-          panel('journey-milestones', journeyMilestones.map(([year, title, summary, tag, yNum, stopT, stopColor, gearLabel], idx) => {
-            const jCard = element('article', {
-              className: `journey-card tilt-glare${idx === 0 ? ' is-active-stop' : ''}`,
-              attrs: {
-                'data-reveal': '',
-                'data-journey-idx': String(idx),
-                'data-journey-t': String(stopT),
-                'data-journey-y': String(yNum),
-                'data-journey-tag': tag,
-                tabindex: '0',
-                role: 'button',
-                'aria-label': `Drive timeline car to ${year}: ${title}`
-              },
-              children: [
-                panel('journey-card-top', [
-                  element('span', { className: 'journey-year', text: year }),
-                  element('span', { className: 'journey-card-num', text: `0${idx + 1}` })
-                ]),
-                element('span', { className: 'journey-card-gear', text: gearLabel }),
-                heading(4, title),
-                element('p', { text: summary })
-              ]
-            });
-            jCard.style.setProperty('--stop-accent', stopColor);
-            return jCard;
-          }))
-        ])
+        analogHud
       ]
     });
 
@@ -7821,6 +8076,7 @@ function renderStudioPortfolio(projects) {
             }),
             element('article', {
               className: 'profile-card profile-card--edu tilt-glare',
+              attrs: { id: 'profile-education' },
               children: [
                 element('p', { className: 'profile-badge', text: 'EDUCATION, STUDIES & LANGUAGES' }),
                 heading(3, 'Academic & Personal Projects'),
@@ -8687,7 +8943,7 @@ function attachTrendingShowcase(root, options = {}) {
   }, { signal, passive: true });
   if (theater && reduced.matches) theater.style.setProperty('--flow-scrub', '1');
 
-  // 4. Interactive Twin Analog Speedo/RPM Cluster & Scroll-Accelerated Highway Coupe
+  // 4. Interactive Grand Analog Meter (Scroll Selects Content Inside Meter 1-by-1 + Speed/RPM Accel)
   const journey = root.querySelector('.journey-arc-block');
   let journeyObserver = null;
   let journeyRaf = null;
@@ -8703,6 +8959,20 @@ function attachTrendingShowcase(root, options = {}) {
     const speedArcEl = journey.querySelector('.journey-speed-arc');
     const rpmArcEl = journey.querySelector('.journey-rpm-arc');
     const hudBox = journey.querySelector('.journey-analog-hud');
+    const dialStopNodes = [...journey.querySelectorAll('[data-dial-stop]')];
+    const hubStepEl = journey.querySelector('[data-hub-step]');
+    const hubKmhEl = journey.querySelector('[data-hub-kmh]');
+    const screenBodyEl = journey.querySelector('[data-screen-body]');
+    const screenStepEl = journey.querySelector('[data-screen-step]');
+    const screenGearEl = journey.querySelector('[data-screen-gear]');
+    const screenTitleEl = journey.querySelector('[data-screen-title]');
+    const screenLocEl = journey.querySelector('[data-screen-loc]');
+    const screenSummaryEl = journey.querySelector('[data-screen-summary]');
+    const screenHighlightsEl = journey.querySelector('[data-screen-highlights]');
+    const screenCtaEl = journey.querySelector('[data-screen-cta]');
+    const scrubInputEl = journey.querySelector('[data-journey-scrub]');
+    const prevBtn = journey.querySelector('[data-journey-prev]');
+    const nextBtn = journey.querySelector('[data-journey-next]');
     const odoYearEl = journey.querySelector('[data-journey-year]');
     const odoModeEl = journey.querySelector('[data-journey-mode]');
     const odoGearEl = journey.querySelector('[data-journey-gear]');
@@ -8720,9 +8990,10 @@ function attachTrendingShowcase(root, options = {}) {
     if (roadPath) {
       roadPath.style.strokeDasharray = `${totalLen.toFixed(1)}`;
     }
-    const dialArcLen = 216;
-    if (speedArcEl) speedArcEl.style.strokeDasharray = String(dialArcLen);
-    if (rpmArcEl) rpmArcEl.style.strokeDasharray = String(dialArcLen);
+    const outerArcLen = 605;
+    const innerArcLen = 472;
+    if (speedArcEl) speedArcEl.style.strokeDasharray = String(outerArcLen);
+    if (rpmArcEl) rpmArcEl.style.strokeDasharray = String(innerArcLen);
 
     const svgNS = 'http://www.w3.org/2000/svg';
     const stopDots = [];
@@ -8753,18 +9024,59 @@ function attachTrendingShowcase(root, options = {}) {
 
     let curT = 0.06;
     let targetT = 0.06;
-    let manualStop = false;
+    let manualLockUntil = 0;
     let autoDriving = false;
     let autoDir = 1;
     let journeyVisible = false;
     let wheelSpinDeg = 0;
     let dashOffsetPx = 0;
+    let activeScreenIdx = -1;
+    let switchPulseTimer = null;
 
     const stopsData = jCards.map(c => ({
       t: Number(c.dataset.journeyT || 0),
       y: Number(c.dataset.journeyY || 2018),
-      tag: c.dataset.journeyTag || ''
+      tag: c.dataset.journeyTag || '',
+      gear: c.dataset.journeyGearLbl || '',
+      dates: c.dataset.journeyDates || '',
+      title: c.dataset.journeyTitle || '',
+      loc: c.dataset.journeyLoc || '',
+      summary: c.dataset.journeySummary || '',
+      highlights: (c.dataset.journeyHighlights || '').split('|').filter(Boolean),
+      ctaLabel: c.dataset.journeyCtaLbl || '',
+      ctaHref: c.dataset.journeyCtaHref || '#profile',
+      color: c.style.getPropertyValue('--stop-accent') || '#38bdf8'
     }));
+
+    function updateInMeterContent(idx, animate) {
+      const item = stopsData[idx];
+      if (!item || activeScreenIdx === idx) return;
+      activeScreenIdx = idx;
+      if (hudBox) hudBox.style.setProperty('--stop-accent', item.color);
+      if (screenStepEl) screenStepEl.textContent = `STEP 0${idx + 1} OF 0${stopsData.length} · ${item.dates}`;
+      if (screenGearEl) screenGearEl.textContent = item.gear;
+      if (screenTitleEl) screenTitleEl.textContent = item.title;
+      if (screenLocEl) screenLocEl.textContent = item.loc;
+      if (screenSummaryEl) screenSummaryEl.textContent = item.summary;
+      if (screenHighlightsEl) {
+        screenHighlightsEl.replaceChildren(...item.highlights.map(txt => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          return li;
+        }));
+      }
+      if (screenCtaEl) {
+        screenCtaEl.textContent = item.ctaLabel;
+        screenCtaEl.setAttribute('href', item.ctaHref);
+      }
+      if (screenBodyEl && animate && !reduced.matches) {
+        screenBodyEl.classList.remove('is-switching');
+        void screenBodyEl.offsetWidth;
+        screenBodyEl.classList.add('is-switching');
+        window.clearTimeout(switchPulseTimer);
+        switchPulseTimer = window.setTimeout(() => screenBodyEl.classList.remove('is-switching'), 340);
+      }
+    }
 
     function applyJourneyState(t, boostFactor = accelValue) {
       const u = Math.max(0.02, Math.min(0.98, t));
@@ -8794,11 +9106,14 @@ function attachTrendingShowcase(root, options = {}) {
         }
       });
 
+      updateInMeterContent(nearestIdx, activeScreenIdx !== -1);
+
       const cruiseKmh = 36 + u * 54 + (autoDriving ? 24 : 0);
       const kmh = Math.round(Math.min(240, cruiseKmh + boost * 136));
       const speedRatio = Math.max(0, Math.min(1, kmh / 240));
+      const dialProgress = Math.max(0, Math.min(1, (u - 0.06) / 0.88));
       const gearNum = kmh < 58 ? 1 : kmh < 94 ? 2 : kmh < 130 ? 3 : kmh < 166 ? 4 : kmh < 200 ? 5 : 6;
-      const baseRpm = 1250 + u * 1150 + (autoDriving ? 900 : 0);
+      const baseRpm = 1250 + dialProgress * 1250 + (autoDriving ? 900 : 0);
       const rpm = Math.round(Math.min(8900, baseRpm + boost * 6200));
       const rpmRatio = Math.max(0, Math.min(1, rpm / 9000));
 
@@ -8817,16 +9132,22 @@ function attachTrendingShowcase(root, options = {}) {
         flameEl.setAttribute('opacity', flameOp.toFixed(2));
       }
 
+      // Primary Career Needle sweeps -108..+108 pointing straight at selected dial station 01..04
       if (speedNeedleEl) {
-        const sDeg = -132 + speedRatio * 264;
-        speedNeedleEl.setAttribute('transform', `rotate(${sDeg.toFixed(1)} 60 60)`);
+        const selDeg = -108 + dialProgress * 216;
+        speedNeedleEl.setAttribute('transform', `rotate(${selDeg.toFixed(1)} 160 160)`);
       }
+      // Secondary Scroll-Velocity RPM/Accel Needle revs across -135..+135
       if (rpmNeedleEl) {
-        const rDeg = -132 + rpmRatio * 264;
-        rpmNeedleEl.setAttribute('transform', `rotate(${rDeg.toFixed(1)} 60 60)`);
+        const rDeg = -135 + rpmRatio * 270;
+        rpmNeedleEl.setAttribute('transform', `rotate(${rDeg.toFixed(1)} 160 160)`);
       }
-      if (speedArcEl) speedArcEl.style.strokeDashoffset = `${(dialArcLen * (1 - speedRatio)).toFixed(1)}`;
-      if (rpmArcEl) rpmArcEl.style.strokeDashoffset = `${(dialArcLen * (1 - rpmRatio)).toFixed(1)}`;
+      if (speedArcEl) speedArcEl.style.strokeDashoffset = `${(outerArcLen * (1 - dialProgress)).toFixed(1)}`;
+      if (rpmArcEl) rpmArcEl.style.strokeDashoffset = `${(innerArcLen * (1 - rpmRatio)).toFixed(1)}`;
+
+      if (hubStepEl) hubStepEl.textContent = `STEP 0${nearestIdx + 1}/0${stopsData.length}`;
+      if (hubKmhEl) hubKmhEl.textContent = String(kmh);
+      if (scrubInputEl) scrubInputEl.value = String(Math.round(u * 1000));
 
       if (hudBox) {
         hudBox.classList.toggle('is-accelerating', boost > 0.14 || autoDriving);
@@ -8849,7 +9170,17 @@ function attachTrendingShowcase(root, options = {}) {
         dockMeterEl.classList.toggle('is-hot', boost > 0.25 || autoDriving);
       }
 
-      jCards.forEach((c, idx) => c.classList.toggle('is-active-stop', idx === nearestIdx));
+      jCards.forEach((c, idx) => {
+        const active = idx === nearestIdx;
+        c.classList.toggle('is-active-stop', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      dialStopNodes.forEach((node, idx) => {
+        const active = idx === nearestIdx;
+        node.classList.toggle('is-active-node', active);
+        const halo = node.querySelector('.journey-dial-node-halo');
+        if (halo) halo.setAttribute('opacity', active ? '0.38' : (u >= stopsData[idx]?.t - 0.03 ? '0.16' : '0'));
+      });
       stopDots.forEach((dot, idx) => dot.ring.classList.toggle('is-lit', u >= dot.t - 0.03 || idx === nearestIdx));
     }
 
@@ -8864,14 +9195,15 @@ function attachTrendingShowcase(root, options = {}) {
         accelValue = 0;
       }
 
+      const lockedByUser = performance.now() < manualLockUntil;
       if (autoDriving) {
         targetT += autoDir * (0.0038 + accelValue * 0.0042);
         if (targetT >= 0.96) { targetT = 0.96; autoDir = -1; }
         else if (targetT <= 0.05) { targetT = 0.05; autoDir = 1; }
-      } else if (!manualStop && journeyVisible) {
+      } else if (!lockedByUser && journeyVisible) {
         const rect = journey.getBoundingClientRect();
         const vh = Math.max(window.innerHeight, 1);
-        const raw = (vh * 0.86 - rect.top) / Math.max(rect.height + vh * 0.25, 1);
+        const raw = (vh * 0.78 - rect.top) / Math.max(rect.height + vh * 0.32, 1);
         targetT = Math.max(0.06, Math.min(0.94, raw));
       }
 
@@ -8881,7 +9213,7 @@ function attachTrendingShowcase(root, options = {}) {
       }
       applyJourneyState(curT, accelValue);
 
-      const keepRunning = accelValue > 0.004 || accelTarget > 0.004 || autoDriving || (journeyVisible && Math.abs(targetT - curT) > 0.0012);
+      const keepRunning = accelValue > 0.004 || accelTarget > 0.004 || autoDriving || Math.abs(targetT - curT) > 0.0012;
       if (keepRunning) {
         journeyRaf = window.requestAnimationFrame(tickPhysicsFrame);
       }
@@ -8897,33 +9229,75 @@ function attachTrendingShowcase(root, options = {}) {
 
     onGlobalAccelPulse = () => kickJourney();
 
-    jCards.forEach(card => {
-      const goCard = () => {
-        autoDriving = false;
-        manualStop = true;
-        if (driveBtn) {
-          driveBtn.setAttribute('aria-pressed', 'false');
-          driveBtn.textContent = '▶ Drive Road';
-        }
-        accelTarget = Math.max(accelTarget, 0.72);
-        targetT = Number(card.dataset.journeyT || 0.06);
-        kickJourney();
-      };
-      card.addEventListener('click', goCard, { signal });
+    function selectStopIndex(idx) {
+      const clamped = Math.max(0, Math.min(stopsData.length - 1, idx));
+      autoDriving = false;
+      manualLockUntil = performance.now() + 2600;
+      if (driveBtn) {
+        driveBtn.setAttribute('aria-pressed', 'false');
+        driveBtn.textContent = '▶ Auto Cruise';
+      }
+      accelTarget = Math.max(accelTarget, 0.72);
+      targetT = stopsData[clamped]?.t ?? 0.06;
+      kickJourney();
+    }
+
+    jCards.forEach((card, idx) => {
+      card.addEventListener('click', () => selectStopIndex(idx), { signal });
       card.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          goCard();
+          selectStopIndex(idx);
         }
       }, { signal });
     });
 
+    dialStopNodes.forEach(node => {
+      const idx = Number(node.dataset.dialStop || 0);
+      node.addEventListener('click', () => selectStopIndex(idx), { signal });
+      node.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectStopIndex(idx);
+        }
+      }, { signal });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        const curIdx = activeScreenIdx >= 0 ? activeScreenIdx : 0;
+        selectStopIndex(curIdx > 0 ? curIdx - 1 : stopsData.length - 1);
+      }, { signal });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const curIdx = activeScreenIdx >= 0 ? activeScreenIdx : 0;
+        selectStopIndex((curIdx + 1) % stopsData.length);
+      }, { signal });
+    }
+    if (scrubInputEl) {
+      scrubInputEl.addEventListener('input', () => {
+        autoDriving = false;
+        manualLockUntil = performance.now() + 2600;
+        if (driveBtn) {
+          driveBtn.setAttribute('aria-pressed', 'false');
+          driveBtn.textContent = '▶ Auto Cruise';
+        }
+        const val = Number(scrubInputEl.value || 60) / 1000;
+        accelTarget = Math.max(accelTarget, 0.45);
+        targetT = Math.max(0.06, Math.min(0.94, val));
+        curT = targetT;
+        applyJourneyState(curT, accelValue);
+        kickJourney();
+      }, { signal });
+    }
+
     if (driveBtn) {
       driveBtn.addEventListener('click', () => {
         autoDriving = !autoDriving;
-        manualStop = false;
+        manualLockUntil = 0;
         driveBtn.setAttribute('aria-pressed', String(autoDriving));
-        driveBtn.textContent = autoDriving ? '⏸ Pause Drive' : '▶ Drive Road';
+        driveBtn.textContent = autoDriving ? '⏸ Pause Cruise' : '▶ Auto Cruise';
         if (autoDriving) {
           journeyVisible = true;
           accelTarget = Math.max(accelTarget, 0.55);
@@ -8954,10 +9328,7 @@ function attachTrendingShowcase(root, options = {}) {
       }, { threshold: 0.05 });
       journeyObserver.observe(journey);
       window.addEventListener('scroll', () => {
-        if (journeyVisible && !autoDriving) {
-          manualStop = false;
-        }
-        kickJourney();
+        if (performance.now() >= manualLockUntil) kickJourney();
       }, { signal, passive: true });
       applyJourneyState(curT, 0);
     }
