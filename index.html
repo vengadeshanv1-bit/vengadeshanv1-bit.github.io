@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-XIV5S50z7vA4jbh8E47NrylE7m3gF031MCUgFAQuCXU='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-UNSRT7opFESmERoN7TAFtJ4tYPLTKRfIklpDO7UOczU='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -6228,17 +6228,17 @@ body::before {
   --road-light-x: 22%;
   position: relative;
   display: grid;
-  grid-template: 'scene . copy' auto / minmax(0, 1fr) clamp(5rem, 14vw, 12rem) minmax(0, .93fr);
+  grid-template: 'scene . copy' auto / minmax(0, 1.04fr) clamp(6.8rem, 15vw, 13.5rem) minmax(0, .92fr);
   align-items: center;
-  min-height: clamp(27rem, 76svh, 51rem);
-  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  min-height: clamp(27rem, 74svh, 48rem);
+  padding-block: clamp(2.5rem, 6vw, 5.2rem);
   scroll-margin-top: clamp(5rem, 14vh, 10rem);
 }
 
 .kutty-road-stop[data-side='right'] {
   --road-mile-x: 55.6%;
   --road-light-x: 78%;
-  grid-template: 'copy . scene' auto / minmax(0, .93fr) clamp(5rem, 14vw, 12rem) minmax(0, 1fr);
+  grid-template: 'copy . scene' auto / minmax(0, .92fr) clamp(6.8rem, 15vw, 13.5rem) minmax(0, 1.04fr);
 }
 .kutty-road-stop::before {
   content: '';
@@ -6266,16 +6266,16 @@ body::before {
   color: inherit;
   cursor: pointer;
   min-width: 0;
-  aspect-ratio: 16 / 10;
-  border: 1.5px solid color-mix(in srgb, var(--road-stop-accent, #efc7b4) 36%, #ffffff1a);
-  border-radius: 3.1rem .85rem 3.1rem .85rem;
-  background: #23192d;
+  aspect-ratio: 16 / 9;
+  border: 1.5px solid color-mix(in srgb, var(--road-stop-accent, #efc7b4) 42%, #ffffff22);
+  border-radius: 2.2rem .85rem 2.2rem .85rem;
+  background: #1b1326;
   box-shadow:
     0 1.4rem 3.6rem #0b0714a8,
-    inset 0 0 2.2rem #100b1a88;
+    inset 0 0 1.6rem #100b1a66;
 }
 
-.kutty-road-stop[data-side='right'] .kutty-road-scene { border-radius: .85rem 3.1rem .85rem 3.1rem; }
+.kutty-road-stop[data-side='right'] .kutty-road-scene { border-radius: .85rem 2.2rem .85rem 2.2rem; }
 .kutty-road-stop[data-current='true'] .kutty-road-scene {
   border-color: color-mix(in srgb, var(--road-stop-accent) 78%, #fff1df);
   box-shadow:
@@ -6292,26 +6292,24 @@ body::before {
   z-index: 2;
   inset: 0;
   border-radius: inherit;
-  background:
-    radial-gradient(ellipse at center, transparent 58%, #150e208c 100%),
-    linear-gradient(180deg, transparent 70%, #140d1eb8 100%);
+  background: linear-gradient(180deg, transparent 74%, #140d1e9e 100%);
   pointer-events: none;
 }
 
-.kutty-road-image, .kutty-road-motion {
+.kutty-road-image, .kutty-road-hdvideo {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transform: scale(calc(1.01 + var(--road-scene-progress, 0) * .045));
+  object-position: center 24%;
+  transform: scale(calc(1 + var(--road-scene-progress, 0) * .02));
   transform-origin: center;
 }
 
-.kutty-road-motion { opacity: 0; pointer-events: none; }
-.kutty-road-motion.is-live { opacity: 1; }
+.kutty-road-hdvideo { opacity: 0; pointer-events: none; }
+.kutty-road-hdvideo.is-live { opacity: 1; }
 .kutty-road-scene-label {
   position: absolute;
   z-index: 3;
@@ -6337,19 +6335,20 @@ body::before {
   grid-area: copy;
   z-index: 1;
   min-width: 0;
-  max-width: 38rem;
+  max-width: 36rem;
   padding-block: .8rem;
+  padding-inline: clamp(.5rem, 1.5vw, 1.4rem);
 }
 .kutty-road-copy .kutty-road-era { color: var(--road-stop-accent); }
 .kutty-road-stop .kutty-road-link { text-decoration-color: var(--road-stop-accent); }
 .kutty-road-stop .kutty-road-link:hover { color: var(--road-stop-accent); }
 
 .kutty-road-copy h3 {
-  max-width: 14ch;
-  margin: .27em 0 .31em -.035em;
+  max-width: 15ch;
+  margin: .27em 0 .31em -.02em;
   color: var(--road-paper);
-  font: 400 clamp(2.4rem, 4.5vw, 5rem)/.96 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.061em;
+  font: 400 clamp(2rem, 3.8vw, 4rem)/.98 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.05em;
   text-wrap: balance;
 }
 
@@ -6449,7 +6448,7 @@ body::before {
 .kutty-road-finish .kutty-road-start { margin-top: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kutty-road-motion { transition: opacity .22s ease; }
+  .kutty-road-hdvideo { transition: opacity .26s ease; }
   .kutty-road-mile { transition: background-color .28s ease, box-shadow .28s ease, transform .28s ease; }
   .kutty-road-stop::before { transition: opacity .5s ease-out; }
   .kutty-road-scene { transition: transform .36s cubic-bezier(.22, 1, .36, 1), border-color .35s ease, box-shadow .35s ease-out; }
@@ -6504,7 +6503,7 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kutty-road-runner, .kutty-road-motion { display: none; }
+  .kutty-road-runner, .kutty-road-hdvideo { display: none; }
   .kutty-road-image { transform: none; }
 }
 
@@ -6597,19 +6596,21 @@ body::before {
 
 .kutty-road-runner-label {
   position: absolute;
-  inset: .92rem auto auto 0;
+  left: 0;
+  bottom: calc(clamp(4rem, 8.2vw, 7.25rem) + .35rem);
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: .36rem;
-  padding: .28rem .64rem;
-  border: 1px solid color-mix(in srgb, var(--run-era-colour, #f4bc79) 64%, transparent);
+  gap: .32rem;
+  padding: .22rem .56rem;
+  border: 1px solid color-mix(in srgb, var(--run-era-colour, #f4bc79) 68%, transparent);
   border-radius: 99px;
-  background: #1b1326f5;
-  box-shadow: 0 8px 20px #07050f99;
+  background: #171022eb;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px #07050fb0;
   color: var(--run-era-colour, #f4bc79);
   white-space: nowrap;
-  font: 700 .66rem/1.2 var(--type-mono, monospace);
+  font: 700 .6rem/1.15 var(--type-mono, monospace);
 }
 .kutty-road-runner-dot {
   width: .42rem;
@@ -6651,7 +6652,11 @@ body::before {
 @media (max-width: 660px) {
   .kutty-road-runner .kutty-road-runner-body { width: clamp(3rem, 12vw, 3.5rem); }
   .kutty-road-gate-tag { display: none; }
-  .kutty-road-runner-label { font-size: .56rem; padding: .18rem .42rem; }
+  .kutty-road-runner-label {
+    bottom: calc(clamp(3rem, 12vw, 3.5rem) + .25rem);
+    font-size: .56rem;
+    padding: .18rem .42rem;
+  }
   .kutty-road-runner-aura { width: 4rem; height: 5rem; left: -2rem; }
   .kutty-road-cast {
     position: static;
@@ -8207,100 +8212,76 @@ function renderStudioPortfolio(projects) {
   function buildBentoShowreel() {
     const flowClips = [
       {
-        tab: 'Kutty Run',
-        badge: 'FLOW 01 // CHILDHOOD ORIGIN RUN',
-        src: './flow-kutty-origin.mp4',
+        tab: 'REVOCH CRM',
+        badge: 'LIVE SYSTEM 01 // CRM & QUOTATIONS',
+        src: './flow-studio-lead.mp4',
         portrait: false,
-        title: '01 · Starting the morning run',
-        desc: '6-year-old Kutty caricature sprinting joyfully along the sunlit garden brick walkway toward the school archway—sparking lifelong curiosity.',
-        bullets: ['Big-head 3D stylized likeness of Vengadeshan', 'Animated cleanly in Google Flow (Omni 1.2 Flash)', 'Golden morning path leading straight to school'],
-        tags: ['Origin', 'Google Flow', '3D Kutty'],
-        cta: 'See Career & Education ↓',
-        href: '#profile'
-      },
-      {
-        tab: 'School -> Run',
-        badge: 'FLOW 02 // STUDY SPARK -> TRACK SPRINT',
-        src: './flow-kutty-school.mp4',
-        portrait: false,
-        title: '02 · School study to forward sprint',
-        desc: 'Eagerly studying geometry books beside a spinning brass globe, bursting with inspiration sparks, closing the book and dashing out onto the track.',
-        bullets: ['Continuous study-to-sprint action shot', 'Classroom desk opens onto sunlit running track', 'Foundation of analytical & creative drive'],
-        tags: ['School Study', 'Flow Video', 'Continuous Run'],
-        cta: 'Watch College Chapter ↓',
-        href: '#profile'
-      },
-      {
-        tab: 'College BBA',
-        badge: 'FLOW 03 // BODINAYAKANUR HILLS -> CAREER',
-        src: './flow-kutty-college.mp4',
-        portrait: false,
-        title: '03 · BBA study & analytics sprint',
-        desc: 'Studying management graphs & holographic charts on laptop across misty Bodinayakanur campus hills before breaking into a career sprint.',
-        bullets: ['May 2018 – May 2021 · BBA Bodinayakanur', 'Lakshmi Bajaj Employee Relationship study', 'Seamless laptop check -> forward run'],
-        tags: ['BBA Graduate', 'Campus Hills', 'Analytics'],
-        cta: 'Explore Timeline ↓',
-        href: '#profile'
-      },
-      {
-        tab: 'ERP & Print',
-        badge: 'FLOW 04 // 99% GRN & CREATIVE DESIGN',
-        src: './flow-kutty-erp-print.mp4',
-        portrait: false,
-        title: '04 · ERP operations & CMYK print lead',
-        desc: 'Running dynamically between emerald 99% stock shelves and luminous CMYK swatches, Pantone fans & CorelDRAW bezier pen workflows.',
-        bullets: ['Sealand Knit Wears (Tiruppur) & Classsic Cards (Coimbatore)', '99% GRN inventory accuracy · +30% faster billing', '20% cost reduction + full print DTP suite'],
-        tags: ['99% GRN', 'CorelDRAW', 'Pantone CMYK'],
-        cta: 'Open Operations Hub ↗',
-        href: projectPath('operations-hub')
-      },
-      {
-        tab: 'Gen AI Lead',
-        badge: 'FLOW 05 // FULL-STACK, CRM & AI LEAD',
-        src: './flow-kutty-ai-lead.mp4',
-        portrait: false,
-        title: '05 · Current Dev, Gen AI & DTP Lead',
-        desc: 'Stepping onto the Coimbatore sunlit atrium pedestal surrounded by floating </> code panels, analytics waves & violet AI stars.',
-        bullets: ['Official showcase site, internal CRM & Android sync', 'Zoho CRM, Deluge scripts & IndiaMART APIs', 'Gen AI & Print production team leadership'],
-        tags: ['Python · React', 'Kotlin · Zoho', 'Gen AI Lead'],
+        title: 'Custom Internal CRM & Sales Automation',
+        desc: 'Built for office teams to manage lead pipelines, supplier pricing comparisons, and multi-stage quotations with an Android callback sync companion.',
+        bullets: ['End-to-end lead, supplier rate & quotation workflows', 'Zoho CRM custom modules + Deluge automation scripts', 'IndiaMART API enquiry capture & instant follow-ups'],
+        tags: ['REVOCH CRM', 'Zoho / Deluge', 'Android Sync'],
         cta: 'Open REVOCH CRM ↗',
         href: projectPath('revoch-crm')
       },
       {
-        tab: 'Time Portal',
-        badge: 'FLOW 06 // ENNUM CREATIVE EVOLUTION',
-        src: './flow-kutty-portal.mp4',
-        portrait: false,
-        title: '06 · Infinite sky-bridge evolution relay',
-        desc: 'Sprinting forward along a luminous rainbow glass bridge trailed by four holographic spheres linking books, college arch, art palette & blue coupe.',
-        bullets: ['Multiverse memory portals connected in light', 'Bridges engineering, AI search, design & print', 'Full-speed evolution into next-gen apps'],
-        tags: ['Multiverse', 'Rainbow Bridge', 'Flagship Flow'],
-        cta: 'Browse All 35 Apps ↓',
-        href: '#projects'
-      },
-      {
-        tab: 'Coding Lab',
-        badge: 'FLOW 07 // FULL-STACK ARCHITECTURE',
+        tab: 'Engineering Lab',
+        badge: 'LIVE SYSTEM 02 // PYTHON, REACT & KOTLIN',
         src: './flow-coding.mp4',
         portrait: true,
-        title: 'Interactive workflow engineering',
-        desc: 'Architecting offline-capable CRM workflows, FastAPI services, and responsive web catalogues across 35 production-inspired walkthroughs.',
-        bullets: ['Python, Flask, FastAPI & TypeScript stacks', 'Zero-login browser synthetic demos', 'Custom internal lead & billing engines'],
-        tags: ['Python', 'React', 'Next.js', 'SQLite'],
-        cta: 'Open Selected Software ↓',
-        href: '#selected-work'
+        title: 'Full-Stack Web & Android Architecture',
+        desc: 'Production software engineered across Python, FastAPI, React, Next.js, TypeScript, and Kotlin Multiplatform with SQLite/PostgreSQL storage.',
+        bullets: ['Official company product showcase site & quote flow', 'Offline-capable Jetpack Compose & Room mobile apps', '35 zero-backend interactive browser walkthroughs'],
+        tags: ['Python · FastAPI', 'React · Next.js', 'Kotlin'],
+        cta: 'Explore VHENIX AI ↗',
+        href: projectPath('vhenix-ai')
       },
       {
-        tab: 'Road Ride',
-        badge: 'FLOW 08 // INTERACTIVE TIMELINE SCRUB',
+        tab: 'Gen AI & Search',
+        badge: 'LIVE SYSTEM 03 // BILINGUAL AI WORKFLOWS',
+        src: './flow-orbs.mp4',
+        portrait: false,
+        title: 'Generative AI, Document Q&A & Specs',
+        desc: 'Leading Generative AI pipelines with Tamil, Thanglish, and English prompts, evidence-verified document Q&A, and reminder intent checks.',
+        bullets: ['Tamil / Thanglish / English prompt engineering', 'Evidence-checked technical document & PDF review', 'AI spec authoring for ChatGPT, Gemini & Claude'],
+        tags: ['Gen AI Lead', 'Doc Evidence', 'Multilingual'],
+        cta: 'Ask Vhenix AI ✦',
+        href: '#ai-concierge'
+      },
+      {
+        tab: 'DTP & Brand Craft',
+        badge: 'LIVE SYSTEM 04 // PRINT & MOTION TEAM LEAD',
+        src: './flow-car-stance.mp4',
+        portrait: false,
+        title: 'Desktop Publishing, Brochures & Product Video',
+        desc: 'Directing creative DTP and video production—producing commercial catalogues, brochure books, labels, packaging, banners, and Filmora product reels.',
+        bullets: ['CorelDRAW, Adobe Photoshop & Illustrator production', 'Print-ready CMYK brochures, boards, envelopes & cards', 'Product promo videos in Canva & Wondershare Filmora'],
+        tags: ['CorelDRAW', 'Photoshop · AI', 'Filmora Video'],
+        cta: 'Open Scene Studio ↗',
+        href: projectPath('scene-studio')
+      },
+      {
+        tab: 'ERP & Inventory',
+        badge: 'LIVE SYSTEM 05 // 99% GRN PRECISION',
+        src: './flow-bike-arrive.mp4',
+        portrait: false,
+        title: 'ERP GRN, Dispatch & Procurement Operations',
+        desc: 'Operational precision refined across Sealand Knit Wears (Tiruppur) and Classsic Cards (Coimbatore)—delivering 99% inventory accuracy and cost savings.',
+        bullets: ['99% stock & GRN dispatch reconciliation accuracy', '+30% faster purchase bill verification workflows', '20% reduction in operational & store overhead'],
+        tags: ['99% GRN', '+30% Speed', '-20% Cost'],
+        cta: 'Open Operations Hub ↗',
+        href: projectPath('operations-hub')
+      },
+      {
+        tab: 'Route Telemetry',
+        badge: 'LIVE SYSTEM 06 // INTERACTIVE TIMELINE',
         src: './flow-bike-ride.mp4',
         portrait: false,
         scrub: true,
-        title: 'A ride through the boulevard',
-        desc: 'Turn on Scroll-Sync or drag the scrubber to ride forward and retrace the coastal route frame-by-frame.',
-        bullets: ['Instant bidirectional frame scrubbing', 'Scroll-Sync toggle drives bike as you scroll', 'Click stage anytime for expanded side preview'],
-        tags: ['Interactive Scrub', 'Scroll-Sync', '16:9 Flow'],
-        cta: 'Explore Speedometer ↓',
+        title: 'Interactive Frame-Scrubbing & Telemetry UI',
+        desc: 'Drag the timeline slider or enable Scroll-Sync to scrub high-bitrate motion frame-by-frame—powering data-driven storytelling across devices.',
+        bullets: ['Bidirectional scrub bar with instant seek precision', 'Scroll-Sync mode binds frame progress to scroll', 'Expandable full-bleed side drawer preview'],
+        tags: ['Scroll-Sync', 'Canvas UI', '16:9 Flow'],
+        cta: 'View Career Speedometer ↓',
         href: '#profile'
       }
     ];
@@ -8453,9 +8434,9 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const miniShowcases = [
-      ['profile', 'KUTTY FLOW // SCHOOL -> TRACK', './flow-kutty-school.mp4', 'From School Spark to Track Sprint', 'Classroom curiosity turning into an energetic run onto the open track — Google Flow animated scene.', null],
-      ['profile', 'KUTTY FLOW // ERP & PRINT RUN', './flow-kutty-erp-print.mp4', '99% ERP Precision Meets CMYK Print', 'Streamlining inventory checks alongside Pantone swatches, bezier vectors & graphic production.', null],
-      ['revoch-crm', 'KUTTY FLOW // RAINBOW PORTAL', './flow-kutty-portal.mp4', 'Multiverse Evolution Sky-Bridge', 'Childhood study, college hill gate, design palette & sapphire coupe orbiting behind the lead sprint.', 'revoch-crm']
+      ['revoch-crm', 'FULL-STACK // WEB & ANDROID', './flow-coding.mp4', 'Product Catalogues & Internal CRMs', 'Official company showcase sites, lead & supplier quotation pipelines, and Kotlin Android callback apps.', 'revoch-crm'],
+      ['operations-hub', 'AUTOMATION // ZOHO & APIs', './flow-orbs.mp4', 'Zoho CRM, Deluge & ERP Ops', 'REST integrations, IndiaMART catalogue automation, 99% GRN accuracy, and faster purchase billing flows.', 'operations-hub'],
+      ['market-ultra-pro', 'DESIGN & AI // DTP TEAM LEAD', './flow-car-stance.mp4', 'Commercial Print & Filmora Video', 'Brochures, catalogue books, logos, packaging & stickers paired with Generative AI specs and promo reels.', 'market-ultra-pro']
     ].map(([slug, tag, src, title, copy, projSlug]) => {
       const isPortraitClip = src.includes('flow-coding');
       return element('article', {
@@ -8472,10 +8453,10 @@ function renderStudioPortfolio(projects) {
             panel('bento-clip-actions', [
               element('button', {
                 className: 'bento-mini-preview-btn',
-                text: 'Side Preview ⤢',
+                text: 'Watch Reel ⤢',
                 attrs: { type: 'button', 'data-open-flow': src, 'data-open-title': title, 'data-open-badge': tag, 'data-open-desc': copy, 'data-open-href': projSlug ? projectPath(projSlug) : '#profile' }
               }),
-              link(projSlug ? 'Open App ↗' : 'View Résumé ↓', projSlug ? projectPath(projSlug) : '#profile', 'bento-mini-link')
+              link('Open Demo ↗', projSlug ? projectPath(projSlug) : '#profile', 'bento-mini-link')
             ])
           ])
         ]
@@ -8488,11 +8469,11 @@ function renderStudioPortfolio(projects) {
       children: [
         panel('bento-head', [
           element('div', { children: [
-            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'GOOGLE FLOW · SIDE-BY-SIDE SHOWCASE' })] }),
-            heading(2, 'Matched motion beside every discipline', { id: 'bento-reel-heading', tabindex: '-1' })
+            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'PRODUCTION & CRAFT REELS' })] }),
+            heading(2, 'Software, AI & design in action', { id: 'bento-reel-heading', tabindex: '-1' })
           ] }),
           panel('bento-head-right', [
-            element('p', { className: 'bento-head-note', text: 'Each verified Google Flow scene sits cleanly beside its matching story—zero distracting video backgrounds behind text.' }),
+            element('p', { className: 'bento-head-note', text: 'Switch between live CRM, Zoho automation, full-stack Android, and commercial DTP reels—each wired to interactive demos below.' }),
             panel('', [], { 'data-global-playback-slot': '' })
           ])
         ]),
@@ -9646,22 +9627,21 @@ function renderKuttyRoad(projectCount) {
   const stops = kuttyRoadChapters.map((chapter, index) => {
     const titleId = `kutty-road-heading-${index}`;
     const poster = `./kutty-road-${chapter.scene}.webp`;
-    const motionCanvas = element('canvas', { className: 'kutty-road-motion', attrs: {
-      'data-road-frames': `./kutty-road-frames-${chapter.scene}.webp`, width: '432', height: '244'
-    } });
     const scene = element('button', {
       className: 'kutty-road-scene',
       attrs: {
         type: 'button',
         'data-road-preview': String(index),
-        'aria-label': `Watch Google Flow scene for ${chapter.name}: ${chapter.title}`
+        'aria-label': `Watch HD Google Flow scene for ${chapter.name}: ${chapter.title}`
       },
       children: [
         element('img', { className: 'kutty-road-image', attrs: {
-          src: poster, alt: `${chapter.age} scene — ${chapter.title}`, width: '900', height: '506', loading: 'lazy', decoding: 'async'
+          src: poster, alt: `${chapter.age} scene — ${chapter.title}`, width: '1280', height: '720', loading: 'lazy', decoding: 'async'
         } }),
-        motionCanvas,
-        element('span', { className: 'kutty-road-scene-label', text: `${chapter.age} · Watch Flow ⤢` })
+        element('video', { className: 'kutty-road-hdvideo', attrs: {
+          src: chapter.video, muted: '', playsinline: '', preload: 'metadata', 'aria-hidden': 'true'
+        } }),
+        element('span', { className: 'kutty-road-scene-label', text: `${chapter.age} · Watch HD Flow ⤢` })
       ]
     });
     const resolvedSummary = chapter.scene === 'portal'
@@ -9717,7 +9697,17 @@ function attachKuttyRoad(section) {
   const runnerText = runner.querySelector('.kutty-road-runner-text');
   const stops = Array.from(section.querySelectorAll('[data-road-stop]'));
   const markers = stops.map(stop => stop.querySelector('.kutty-road-mile'));
-  const scenes = stops.map(stop => ({ canvas: stop.querySelector('.kutty-road-motion'), sheet: null, frame: -1 }));
+  const scenes = stops.map(stop => {
+    const video = stop.querySelector('.kutty-road-hdvideo');
+    if (video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      if (video.readyState >= 2) video.classList.add('is-live');
+      else video.addEventListener('loadeddata', () => video.classList.add('is-live'), { once: true, signal });
+    }
+    return { video, targetTime: 0 };
+  });
   const links = Array.from(section.querySelectorAll('.kutty-road-nav a'));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const narrowRoad = window.matchMedia('(max-width: 660px)');
@@ -9861,22 +9851,19 @@ function attachKuttyRoad(section) {
   }
 
   function drawScene(scene, progress) {
-    if (!scene.canvas) return;
-    if (!scene.sheet) {
-      const sheet = new Image();
-      scene.sheet = sheet;
-      sheet.addEventListener('load', queue, { once: true, signal });
-      sheet.src = scene.canvas.dataset.roadFrames;
+    const vid = scene?.video;
+    if (!vid) return;
+    if (!vid.paused) {
+      try { vid.pause(); } catch {}
     }
-    const frame = Math.min(47, Math.max(0, Math.floor(Math.max(0, Math.min(0.999, progress)) * 48)));
-    if (!scene.sheet.complete || !scene.sheet.naturalWidth) return;
-    scene.canvas.classList.add('is-live');
-    if (scene.frame === frame) return;
-    const { width, height: ch } = scene.canvas;
-    const context = scene.canvas.getContext('2d', { alpha: false });
-    if (!context) return;
-    context.drawImage(scene.sheet, (frame % 8) * width, Math.floor(frame / 8) * ch, width, ch, 0, 0, width, ch);
-    scene.frame = frame;
+    if (vid.readyState >= 1 && Number.isFinite(vid.duration) && vid.duration > 0.2) {
+      vid.classList.add('is-live');
+      const clamped = Math.max(0.02, Math.min(0.98, progress));
+      const nextTime = clamped * vid.duration;
+      if (!vid.seeking && Math.abs((vid.currentTime || 0) - nextTime) > 0.028) {
+        try { vid.currentTime = nextTime; } catch {}
+      }
+    }
   }
 
   function runnerAsset(index) {
@@ -10006,10 +9993,7 @@ function attachKuttyRoad(section) {
       paintCrossing(smoothReach);
       for (const [index, stop] of stops.entries()) {
         const bounds = stop.getBoundingClientRect();
-        if (bounds.bottom < -120 || bounds.top > screen * 1.3) {
-          scenes[index].canvas?.classList.remove('is-live');
-          continue;
-        }
+        if (bounds.bottom < -120 || bounds.top > screen * 1.3) continue;
         const life = Math.max(0, Math.min(1, (screen * 0.85 - bounds.top) / (bounds.height + screen * 0.32)));
         stop.style.setProperty('--road-scene-progress', life.toFixed(3));
         const halfSpan = Math.max(120, bounds.height * 0.5);
