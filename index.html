@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-houGv4Q9Dg5O5VO+mml6fAwVvgTWB4lSGAVH63xN5dQ='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-Pb5fGDCD8Vw/GqcYpY40uF61BYzmFZ2q9IfKvE4WTUE='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -5095,6 +5095,271 @@ body::before {
   .career-flow-video { display: none; }
 }
 
+/* 6-Chapter Side-by-Side Kutty Scroll-Only Story Theater (#kutty-story) */
+.kutty-story-band {
+  margin-top: clamp(2.2rem, 4.5vw, 3.6rem);
+  padding-top: clamp(1rem, 2.2vw, 1.8rem);
+}
+.kutty-story-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: 1.45rem;
+}
+.kutty-story-head h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.65rem);
+  letter-spacing: -.045em;
+  color: var(--text);
+}
+.kutty-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  align-items: start;
+  gap: clamp(1.1rem, 2.4vw, 1.8rem);
+}
+.kutty-story-monitor {
+  position: sticky;
+  top: 5.2rem;
+  padding: clamp(.85rem, 1.8vw, 1.15rem);
+  border-radius: 1.15rem;
+  border: 1.5px solid color-mix(in srgb, var(--story-accent, #2244d6) 55%, #3c54a8);
+  background:
+    radial-gradient(ellipse at 18% 12%, color-mix(in srgb, var(--story-accent, #2244d6) 24%, transparent) 0%, transparent 56%),
+    linear-gradient(155deg, #0b1230 0%, #15214e 58%, #10193c 100%);
+  color: #f8faff;
+  box-shadow: 0 24px 54px #09102a38, inset 0 1px 0 #ffffff24;
+  display: grid;
+  gap: .72rem;
+  transition: border-color .28s ease;
+}
+.kutty-story-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+}
+.kutty-story-badge {
+  color: #9cebe0;
+  font: 700 .64rem/1.1 var(--type-mono);
+  letter-spacing: .07em;
+}
+.kutty-story-status {
+  padding: .22rem .58rem;
+  border-radius: 99px;
+  border: 1px solid #93c5fd44;
+  background: #ffffff14;
+  color: #cbd5f5;
+  font: 700 .58rem/1 var(--type-mono);
+  letter-spacing: .05em;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.kutty-story-status.is-running {
+  background: #10b981;
+  border-color: #a7f3d0;
+  color: #052e16;
+  box-shadow: 0 0 14px #10b98177;
+}
+.kutty-story-frame {
+  position: relative;
+  border-radius: .82rem;
+  overflow: hidden;
+  border: 1px solid #415dbb66;
+  background: #060b20;
+  aspect-ratio: 16 / 9;
+}
+.kutty-story-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.kutty-story-video.is-active-clip {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.kutty-story-expand {
+  position: absolute;
+  top: .52rem;
+  right: .52rem;
+  z-index: 3;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff55;
+  background: #070d24cc;
+  color: #ffffff;
+  font: 700 .82rem/1 var(--type-mono);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.kutty-story-expand:hover { background: #e24a34; transform: scale(1.06); }
+.kutty-story-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #ffffff1f;
+  z-index: 3;
+}
+.kutty-story-fill {
+  display: block;
+  width: 4%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, var(--story-accent, #e24a34));
+  transition: width .08s linear;
+}
+.kutty-story-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+.kutty-story-caption-bar strong {
+  color: #ffffff;
+  font-size: .95rem;
+  line-height: 1.25;
+}
+.kutty-story-caption-bar span {
+  color: #ffba82;
+  font: 800 .72rem/1 var(--type-mono);
+  flex: none;
+}
+.kutty-story-pills {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .32rem;
+}
+.kutty-story-pill {
+  padding: .34rem .26rem;
+  border-radius: .5rem;
+  border: 1px solid #2c408880;
+  background: #0c1436cc;
+  color: #94a3b8;
+  font: 700 .58rem/1.15 var(--type-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.kutty-story-pill:hover { border-color: #38bdf8; color: #ffffff; }
+.kutty-story-pill.is-active-pill {
+  background: linear-gradient(125deg, #2244d6, var(--story-accent, #7c3aed));
+  border-color: #ffffff77;
+  color: #ffffff;
+}
+.kutty-story-stream {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+}
+.kutty-story-chapter {
+  min-height: clamp(19rem, 42vh, 25rem);
+  padding: clamp(1.15rem, 2.4vw, 1.65rem);
+  border-radius: 1.02rem;
+  border: 1.5px solid #d5dff4;
+  border-left: 4.5px solid var(--chap-accent, #2244d6);
+  background: #ffffffeb;
+  box-shadow: 0 12px 30px #1723520c;
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  opacity: .56;
+  transition: opacity .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease, transform .28s ease;
+}
+.kutty-story-chapter.is-active-step {
+  opacity: 1;
+  border-color: var(--chap-accent, #2244d6);
+  background:
+    radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--chap-accent, #2244d6) 11%, transparent) 0%, transparent 55%),
+    #ffffff;
+  box-shadow: 0 22px 48px #1723521a;
+}
+.kutty-chapter-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.kutty-chapter-num {
+  padding: .22rem .55rem;
+  border-radius: 99px;
+  background: var(--chap-accent, #2244d6);
+  color: #ffffff;
+  font: 800 .66rem/1 var(--type-mono);
+}
+.kutty-chapter-era {
+  color: #475569;
+  font: 700 .62rem/1.2 var(--type-mono);
+  letter-spacing: .06em;
+}
+.kutty-story-chapter h3 {
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
+  color: var(--text);
+  letter-spacing: -.03em;
+  margin: 0;
+}
+.kutty-chapter-copy {
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.56;
+  margin: 0;
+}
+.kutty-story-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+.kutty-fact-chip {
+  padding: .46rem .56rem;
+  border-radius: .6rem;
+  background: #f5f8ff;
+  border: 1px solid #dbe4f8;
+  display: grid;
+  gap: .14rem;
+}
+.kutty-fact-chip span {
+  color: var(--chap-accent, #2244d6);
+  font: 700 .54rem/1 var(--type-mono);
+  letter-spacing: .06em;
+}
+.kutty-fact-chip strong {
+  color: #172352;
+  font-size: .74rem;
+  line-height: 1.25;
+}
+.kutty-chapter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: .2rem;
+}
+.kutty-scroll-cue {
+  color: #64748b;
+  font: 700 .58rem/1 var(--type-mono);
+  letter-spacing: .06em;
+}
+@media (max-width: 56rem) {
+  .kutty-story-grid { grid-template-columns: 1fr; }
+  .kutty-story-monitor { position: sticky; top: 4.1rem; z-index: 9; }
+  .kutty-story-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kutty-story-chapter { min-height: 0; opacity: 1; }
+  .kutty-story-facts { grid-template-columns: 1fr; }
+}
+
 /* Kutty Companion Avatar & Hollywood Cinema Landing Stage:
    - Widescreen Letterbox Matte Bars + Seamless Borderless Google Flow Avatar Hero Drop
    - Concentric SVG HUD Targeting Reticle + Anamorphic Light Flare Touchdown
@@ -7243,9 +7508,9 @@ function renderStudioPortfolio(projects) {
             children: [
               panel('portrait-reel-glyph', [line('▶')], { 'aria-hidden': 'true' }),
               panel('portrait-reel-copy', [
-                line('GOOGLE FLOW · MATCHED MOTION SUITE', 'portrait-reel-kicker'),
-                element('strong', { text: 'Explore Flow Videos Side-by-Side' }),
-                line('Kutty Run -> School -> College -> AI Lead saga, coding & bike ↓', 'portrait-reel-hint')
+                line('GOOGLE FLOW · SCROLL-ONLY LIFE SAGA', 'portrait-reel-kicker'),
+                element('strong', { text: 'Watch Kutty Story (Run on Scroll)' }),
+                line('Kid Run -> School Study -> BBA -> ERP & AI Lead · Scroll to play ↓', 'portrait-reel-hint')
               ])
             ]
           })
@@ -7278,6 +7543,200 @@ function renderStudioPortfolio(projects) {
       ])
     ]
   });
+
+  function storyVideo(src, idx) {
+    const video = element('video', {
+      className: `kutty-story-video${idx === 0 ? ' is-active-clip' : ''}`,
+      attrs: { src, preload: 'auto', 'aria-hidden': 'true', tabindex: '-1', 'data-story-idx': String(idx) }
+    });
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = false;
+    video.playsInline = true;
+    video.autoplay = false;
+    return video;
+  }
+
+  function buildKuttyStorySection() {
+    const storyChapters = [
+      {
+        num: '01',
+        pill: '01 Kid Run',
+        badge: 'CHAPTER 01 / 06 · CHILDHOOD ORIGIN',
+        era: 'STARTING SPARK · MORNING RUN',
+        title: 'Kutty starts running toward curiosity',
+        summary: 'Every creator begins with pure curiosity—observing colors, shapes, and how systems click together, before setting off excitedly along the morning path toward school.',
+        accent: '#f59e0b',
+        src: './flow-kutty-origin.mp4',
+        facts: [
+          ['SPARK', 'Visual curiosity & creative energy'],
+          ['SCENE', 'Sunlit garden run -> School archway'],
+          ['DRIVE', 'Scroll down to make Kutty sprint']
+        ],
+        ctaLabel: 'Continue to School ↓',
+        ctaHref: '#story-step-1'
+      },
+      {
+        num: '02',
+        pill: '02 School',
+        badge: 'CHAPTER 02 / 06 · SCHOOL STUDY -> RUN',
+        era: 'SCHOOL YEARS · BOOK TO TRACK',
+        title: 'Studying fundamentals, sparking & racing next',
+        summary: 'Turning classroom math, geometry, and structured thinking into glowing lightbulb moments—finishing open books, slinging on the backpack, and dashing straight onto the running track.',
+        accent: '#0ea5e9',
+        src: './flow-kutty-school.mp4',
+        facts: [
+          ['FOUNDATION', 'Math, geometry & sharp observation'],
+          ['MOMENTUM', 'Desk sparks -> Open verandah sprint'],
+          ['MINDSET', 'Learn cleanly, finish & run onward']
+        ],
+        ctaLabel: 'Continue to College BBA ↓',
+        ctaHref: '#story-step-2'
+      },
+      {
+        num: '03',
+        pill: '03 BBA College',
+        badge: 'CHAPTER 03 / 06 · MAY 2018 – MAY 2021',
+        era: 'COLLEGE BBA · BODINAYAKANUR HILLS',
+        title: 'BBA Degree, field research & web builds',
+        summary: 'Completed Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur—pairing analytical teamwork with an Employee Relationship study at Lakshmi Bajaj Bike Showroom and responsive React/Bootstrap web builds.',
+        accent: '#10b981',
+        src: './flow-kutty-college.mp4',
+        facts: [
+          ['DEGREE', 'BBA · Bodinayakanur (2018–2021)'],
+          ['STUDIES', 'Lakshmi Bajaj Study + Responsive Web'],
+          ['LANGUAGES', 'Tamil · English · Thanglish']
+        ],
+        ctaLabel: 'Next: ERP & Print Ops ↓',
+        ctaHref: '#story-step-3'
+      },
+      {
+        num: '04',
+        pill: '04 ERP & Print',
+        badge: 'CHAPTER 04 / 06 · AUG 2021 – JAN 2024',
+        era: 'SEALAND KNIT WEARS & CLASSSIC CARDS',
+        title: '99% GRN accuracy & CMYK graphic production',
+        summary: 'Managed ERP GRN, inventory, production & dispatch records at Sealand Knit Wears (Tiruppur) and designed greeting cards, brochures & custom logos at Classsic Cards (Coimbatore)—delivering 99% stock accuracy, +30% bill speed & 20% cost reduction.',
+        accent: '#0d9488',
+        src: './flow-kutty-erp-print.mp4',
+        facts: [
+          ['ACCURACY', '99% GRN & Inventory control'],
+          ['EFFICIENCY', '+30% Bill speed · -20% Store cost'],
+          ['DESIGN OPS', 'CorelDRAW · Photoshop · Illustrator']
+        ],
+        ctaLabel: 'Open Operations Hub ↗',
+        ctaHref: projectPath('operations-hub')
+      },
+      {
+        num: '05',
+        pill: '05 AI Lead',
+        badge: 'CHAPTER 05 / 06 · FEB 2024 – PRESENT',
+        era: 'DEV, GEN AI & DTP TEAM LEAD · COIMBATORE',
+        title: 'Full-stack software, Zoho APIs & Gen AI leadership',
+        summary: 'Leading Generative AI & Desktop Publishing teams in Coimbatore’s instrumentation sector while building the official product showcase site, custom internal REVOCH CRM, Android callback companion, Zoho/Deluge workflows, IndiaMART APIs & Filmora product reels.',
+        accent: '#7c3aed',
+        src: './flow-kutty-ai-lead.mp4',
+        facts: [
+          ['SYSTEMS', 'Website · Internal CRM · Android'],
+          ['AUTOMATION', 'Zoho CRM · Deluge · IndiaMART APIs'],
+          ['LEADERSHIP', 'Gen AI Specs · DTP & Video Team']
+        ],
+        ctaLabel: 'Explore REVOCH CRM ↗',
+        ctaHref: projectPath('revoch-crm')
+      },
+      {
+        num: '06',
+        pill: '06 Portal',
+        badge: 'CHAPTER 06 / 06 · ENNUM CREATIVE PORTAL',
+        era: 'INFINITE EVOLUTION · ALL SKILLS UNIFIED',
+        title: 'Running forward with 35 live software architectures',
+        summary: 'Every milestone converges on the rainbow sky-bridge: childhood curiosity, college management logic, 99% ERP discipline, CMYK craft, Python/FastAPI/React/Kotlin code & multilingual Gen AI powering 35 interactive demos.',
+        accent: '#e24a34',
+        src: './flow-kutty-portal.mp4',
+        facts: [
+          ['STACK', 'Python · FastAPI · React · Kotlin'],
+          ['AI WORKFLOW', 'ChatGPT · Gemini · Claude · Codex'],
+          ['SHOWCASE', `${projects.length} Zero-Login Browser Apps`]
+        ],
+        ctaLabel: '✦ Ask Vhenix AI',
+        ctaHref: '#ai-concierge'
+      }
+    ];
+
+    const monitorCard = element('aside', {
+      className: 'kutty-story-monitor',
+      attrs: { 'aria-label': 'Scroll-driven Google Flow Kutty Story stage' },
+      children: [
+        panel('kutty-story-bar', [
+          element('span', { className: 'kutty-story-badge', text: storyChapters[0].badge, attrs: { 'data-story-badge': '' } }),
+          element('span', { className: 'kutty-story-status', text: 'PAUSED · SCROLL TO RUN ⇅', attrs: { 'data-story-status': '' } })
+        ]),
+        panel('kutty-story-frame', [
+          ...storyChapters.map((ch, idx) => storyVideo(ch.src, idx)),
+          element('button', {
+            className: 'kutty-story-expand',
+            text: '⤢',
+            attrs: { type: 'button', 'data-story-expand': '', 'aria-label': 'Inspect current Kutty Flow scene larger' }
+          }),
+          panel('kutty-story-progress', [
+            element('span', { className: 'kutty-story-fill', attrs: { 'data-story-fill': '' } })
+          ])
+        ]),
+        panel('kutty-story-caption-bar', [
+          element('strong', { text: storyChapters[0].title, attrs: { 'data-story-stage-title': '' } }),
+          element('span', { text: '0%', attrs: { 'data-story-pct': '' } })
+        ]),
+        panel('kutty-story-pills', storyChapters.map((ch, idx) => element('button', {
+          className: `kutty-story-pill${idx === 0 ? ' is-active-pill' : ''}`,
+          text: ch.pill,
+          attrs: { type: 'button', 'data-story-pill': String(idx), 'aria-pressed': String(idx === 0) }
+        })), { role: 'group', 'aria-label': 'Jump to story chapter' })
+      ]
+    });
+    monitorCard.style.setProperty('--story-accent', storyChapters[0].accent);
+
+    const chapterCards = panel('kutty-story-stream', storyChapters.map((ch, idx) => {
+      const card = element('article', {
+        className: `kutty-story-chapter tilt-glare${idx === 0 ? ' is-active-step' : ''}`,
+        attrs: { id: `story-step-${idx}`, 'data-story-step': String(idx) },
+        children: [
+          panel('kutty-chapter-top', [
+            element('span', { className: 'kutty-chapter-num', text: ch.num }),
+            element('span', { className: 'kutty-chapter-era', text: ch.era })
+          ]),
+          heading(3, ch.title),
+          element('p', { className: 'kutty-chapter-copy', text: ch.summary }),
+          panel('kutty-story-facts', ch.facts.map(([k, v]) => panel('kutty-fact-chip', [
+            element('span', { text: k }),
+            element('strong', { text: v })
+          ]))),
+          panel('kutty-chapter-foot', [
+            link(ch.ctaLabel, ch.ctaHref, 'bento-mini-link'),
+            element('span', { className: 'kutty-scroll-cue', text: 'SCROLL SIDE FILM ⇅' })
+          ])
+        ]
+      });
+      card.style.setProperty('--chap-accent', ch.accent);
+      return card;
+    }));
+
+    const sec = element('section', {
+      className: 'shell kutty-story-band',
+      attrs: { id: 'kutty-story', 'aria-labelledby': 'kutty-story-title' },
+      children: [
+        panel('kutty-story-head', [
+          element('div', { children: [
+            element('p', { className: 'bento-eyebrow', children: [element('i', { attrs: { 'aria-hidden': 'true' } }), element('span', { text: 'GOOGLE FLOW · SCROLL-ONLY AVATAR STORY' })] }),
+            heading(2, 'From Kutty’s first run to Gen AI Lead', { id: 'kutty-story-title', tabindex: '-1' })
+          ] }),
+          element('p', { className: 'bento-head-note', text: 'Side-by-side interactive story: details change as you scroll, and Kutty runs, studies in school, finishes BBA college & advances ONLY when you scroll.' })
+        ]),
+        panel('kutty-story-grid', [monitorCard, chapterCards])
+      ]
+    });
+    sec.__storyChapters = storyChapters;
+    return sec;
+  }
 
   function buildBentoShowreel() {
     const flowClips = [
@@ -7684,7 +8143,7 @@ function renderStudioPortfolio(projects) {
       panel('studio-index-link', [link(`Browse all ${projects.length} projects ↗`, '#projects', 'studio-button studio-outline')])
     ]
   });
-  opening.append(buildBentoShowreel(), buildStackUniverse(), showcase, renderProfileSection(projects));
+  opening.append(buildKuttyStorySection(), buildBentoShowreel(), buildStackUniverse(), showcase, renderProfileSection(projects));
   return opening;
 
   function renderProfileSection(allProjects) {
@@ -8238,10 +8697,18 @@ function renderStudioPortfolio(projects) {
               panel('career-flow-stage', [
                 panel('career-flow-head', [
                   element('span', { className: 'career-flow-label', text: '01 · KUTTY ORIGIN RUN', attrs: { 'data-relay-label': '' } }),
-                  element('button', { className: 'career-relay-auto', text: '▶ Saga 01→06', attrs: { type: 'button', 'data-relay-auto': '', 'aria-pressed': 'true' } })
+                  element('button', { className: 'career-relay-auto', text: '⇅ Scroll Synced', attrs: { type: 'button', 'data-relay-auto': '', 'aria-pressed': 'false' } })
                 ]),
                 panel('career-flow-frame', [
-                  Object.assign(loopVideo('./flow-kutty-origin.mp4'), { className: 'career-flow-video' }),
+                  (() => {
+                    const rv = element('video', { className: 'career-flow-video', attrs: { src: './flow-kutty-origin.mp4', preload: 'auto', 'aria-hidden': 'true', tabindex: '-1' } });
+                    rv.muted = true;
+                    rv.defaultMuted = true;
+                    rv.loop = false;
+                    rv.playsInline = true;
+                    rv.autoplay = false;
+                    return rv;
+                  })(),
                   element('button', { className: 'career-flow-expand', text: '⤢', attrs: { type: 'button', 'data-relay-expand': '', 'aria-label': 'Open active Kutty Flow scene in side preview' } })
                 ]),
                 panel('career-relay-pills', [
@@ -8588,10 +9055,10 @@ function attachStudioMotion(root) {
       showcase.scrollIntoView({ block: 'start', behavior: preference.matches ? 'instant' : 'smooth' });
     }, { signal: controls.signal });
   }
-  if (enterReel && (root.querySelector('#flow-reel') || showcase)) {
-    const reelTarget = root.querySelector('#flow-reel') ?? showcase;
+  if (enterReel && (root.querySelector('#kutty-story, #flow-reel') || showcase)) {
+    const reelTarget = root.querySelector('#kutty-story') ?? root.querySelector('#flow-reel') ?? showcase;
     enterReel.addEventListener('click', () => {
-      reelTarget.querySelector('#bento-reel-heading, #studio-work-title')?.focus({ preventScroll: true });
+      reelTarget.querySelector('#kutty-story-title, #bento-reel-heading, #studio-work-title')?.focus({ preventScroll: true });
       reelTarget.scrollIntoView({ block: 'start', behavior: preference.matches ? 'instant' : 'smooth' });
     }, { signal: controls.signal });
   }
@@ -8941,6 +9408,150 @@ function attachTrendingShowcase(root, options = {}) {
     reduced.matches ||
     document.hidden;
 
+  // 0. Side-by-Side 6-Chapter Kutty Story Theater (ONLY runs when user scrolls!)
+  const storyBand = root.querySelector('#kutty-story');
+  const storyChapters = storyBand?.__storyChapters || [];
+  let pulseKuttyStory = null;
+  let storyRaf = null;
+  let storyIdleTimer = null;
+  if (storyBand && storyChapters.length) {
+    const storyMonitor = storyBand.querySelector('.kutty-story-monitor');
+    const storyBadgeEl = storyBand.querySelector('[data-story-badge]');
+    const storyStatusEl = storyBand.querySelector('[data-story-status]');
+    const storyStageTitleEl = storyBand.querySelector('[data-story-stage-title]');
+    const storyPctEl = storyBand.querySelector('[data-story-pct]');
+    const storyFillEl = storyBand.querySelector('[data-story-fill]');
+    const storyExpandBtn = storyBand.querySelector('[data-story-expand]');
+    const storyVideos = [...storyBand.querySelectorAll('.kutty-story-video')];
+    const storyStepCards = [...storyBand.querySelectorAll('[data-story-step]')];
+    const storyPills = [...storyBand.querySelectorAll('[data-story-pill]')];
+
+    let activeStoryIdx = 0;
+    let activeLocalU = 0;
+    let smoothSec = 0;
+    let targetSec = 0;
+    let storyScrolling = false;
+
+    for (const v of storyVideos) {
+      try { v.pause(); } catch {}
+    }
+
+    function syncStoryHud(idx, u, isMoving) {
+      const ch = storyChapters[idx] || storyChapters[0];
+      if (idx !== activeStoryIdx) {
+        activeStoryIdx = idx;
+        smoothSec = u * (Number.isFinite(storyVideos[idx]?.duration) && storyVideos[idx].duration > 0.2 ? storyVideos[idx].duration : 4.0);
+      }
+      activeLocalU = u;
+      if (storyMonitor) storyMonitor.style.setProperty('--story-accent', ch.accent);
+      if (storyBadgeEl) storyBadgeEl.textContent = ch.badge;
+      if (storyStageTitleEl) storyStageTitleEl.textContent = ch.title;
+      const pctInt = Math.round(u * 100);
+      if (storyPctEl) storyPctEl.textContent = `${pctInt}%`;
+      if (storyFillEl) storyFillEl.style.width = `${Math.max(4, pctInt)}%`;
+      if (storyStatusEl) {
+        storyStatusEl.textContent = isMoving ? `▶ RUNNING ON SCROLL · ${pctInt}%` : 'PAUSED · SCROLL TO RUN ⇅';
+        storyStatusEl.classList.toggle('is-running', isMoving);
+      }
+      storyVideos.forEach((v, i) => {
+        const hit = i === idx;
+        v.classList.toggle('is-active-clip', hit);
+        if (!hit && !v.paused) {
+          try { v.pause(); } catch {}
+        }
+      });
+      storyStepCards.forEach((card, i) => card.classList.toggle('is-active-step', i === idx));
+      storyPills.forEach((pill, i) => {
+        const hit = i === idx;
+        pill.classList.toggle('is-active-pill', hit);
+        pill.setAttribute('aria-pressed', String(hit));
+      });
+    }
+
+    function measureStoryScroll(isMoving) {
+      const vh = Math.max(window.innerHeight, 1);
+      const pivot = vh * 0.46;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      let bestU = 0.04;
+
+      storyStepCards.forEach((card, idx) => {
+        const r = card.getBoundingClientRect();
+        const center = r.top + r.height * 0.5;
+        const dist = Math.abs(center - pivot);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+          bestU = Math.max(0.02, Math.min(0.98, (pivot - r.top) / Math.max(r.height, 1)));
+        }
+      });
+
+      syncStoryHud(bestIdx, bestU, isMoving);
+      const vid = storyVideos[bestIdx];
+      if (!vid) return;
+      if (!vid.paused) {
+        try { vid.pause(); } catch {}
+      }
+      const dur = Number.isFinite(vid.duration) && vid.duration > 0.2 ? vid.duration : 4.0;
+      targetSec = bestU * dur;
+      if (reduced.matches) {
+        smoothSec = targetSec;
+      } else {
+        smoothSec += (targetSec - smoothSec) * 0.45;
+      }
+      if (Math.abs((vid.currentTime || 0) - smoothSec) > 0.015 && !vid.seeking) {
+        try { vid.currentTime = smoothSec; } catch {}
+      }
+    }
+
+    function tickStoryFrame() {
+      storyRaf = null;
+      measureStoryScroll(storyScrolling);
+      if (storyScrolling || (!reduced.matches && Math.abs(targetSec - smoothSec) > 0.02)) {
+        storyRaf = window.requestAnimationFrame(tickStoryFrame);
+      } else if (storyStatusEl) {
+        storyStatusEl.textContent = 'PAUSED · SCROLL TO RUN ⇅';
+        storyStatusEl.classList.remove('is-running');
+      }
+    }
+
+    pulseKuttyStory = () => {
+      storyScrolling = !reduced.matches;
+      window.clearTimeout(storyIdleTimer);
+      storyIdleTimer = window.setTimeout(() => {
+        storyScrolling = false;
+        measureStoryScroll(false);
+      }, 170);
+      if (storyRaf === null) storyRaf = window.requestAnimationFrame(tickStoryFrame);
+    };
+
+    storyPills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.storyPill || 0);
+        const targetCard = storyStepCards[idx];
+        if (!targetCard) return;
+        targetCard.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+        pulseKuttyStory?.();
+      }, { signal });
+    });
+
+    const openStoryPreview = () => {
+      const ch = storyChapters[activeStoryIdx] || storyChapters[0];
+      window.__openFlowSidePreview?.({
+        src: ch.src,
+        badge: ch.badge,
+        title: ch.title,
+        desc: ch.summary,
+        cta: ch.ctaLabel || 'Explore Experience ↓',
+        href: ch.ctaHref || '#profile'
+      });
+    };
+    if (storyExpandBtn) storyExpandBtn.addEventListener('click', openStoryPreview, { signal });
+    storyVideos.forEach(v => v.addEventListener('click', openStoryPreview, { signal }));
+
+    measureStoryScroll(false);
+  }
+
   // 1. Matched Side-by-Side Flow Theater + Interactive Timeline Scrubber + Preview Triggers
   const theater = root.querySelector('[data-bento-theater]');
   const flowClips = theater?.__flowClips || [];
@@ -9193,6 +9804,7 @@ function attachTrendingShowcase(root, options = {}) {
   let onGlobalAccelPulse = null;
 
   function pushScrollAccel(magnitude) {
+    pulseKuttyStory?.();
     if (reduced.matches || magnitude <= 0.5) return;
     scrollVelocity = Math.min(26, scrollVelocity + magnitude * 0.24);
     accelTarget = Math.min(1, accelTarget + Math.min(0.42, magnitude * 0.0055));
@@ -9592,7 +10204,7 @@ function attachTrendingShowcase(root, options = {}) {
     ];
 
     let activeRelay = 0;
-    let relayAuto = !reduced.matches;
+    let relayAuto = false;
 
     function syncRelayUi(idx) {
       const stageData = relayStages[idx] || relayStages[0];
@@ -9616,8 +10228,10 @@ function attachTrendingShowcase(root, options = {}) {
           relayVideo.src = stageData.src;
           relayVideo.load();
         }
-        if ((forcePlay || !isPaused()) && !reduced.matches) {
+        if (forcePlay && relayAuto && !isPaused() && !reduced.matches) {
           relayVideo.play().catch(() => {});
+        } else if (!relayAuto) {
+          try { relayVideo.pause(); } catch {}
         }
       }
     }
@@ -9651,11 +10265,16 @@ function attachTrendingShowcase(root, options = {}) {
 
     if (relayAutoBtn) {
       relayAutoBtn.setAttribute('aria-pressed', String(relayAuto));
+      relayAutoBtn.textContent = relayAuto ? '▶ Auto 01→06' : '⇅ Scroll Synced';
       relayAutoBtn.addEventListener('click', () => {
         relayAuto = !relayAuto;
         relayAutoBtn.setAttribute('aria-pressed', String(relayAuto));
-        relayAutoBtn.textContent = relayAuto ? '▶ Saga 01→06' : '↻ Single Loop';
-        if (relayVideo) relayVideo.loop = !relayAuto;
+        relayAutoBtn.textContent = relayAuto ? '▶ Auto 01→06' : '⇅ Scroll Synced';
+        if (relayVideo) {
+          relayVideo.loop = false;
+          if (relayAuto && !isPaused() && !reduced.matches) relayVideo.play().catch(() => {});
+          else { try { relayVideo.pause(); } catch {} }
+        }
       }, { signal });
     }
 
@@ -9756,6 +10375,10 @@ function attachTrendingShowcase(root, options = {}) {
         c.classList.toggle('is-chapter-focused', i === safeIdx);
       });
       if (safeIdx === 1) triggerKpiCountUp();
+      if (!relayAuto) {
+        const scrollChapterRelayMap = [4, 3, 1];
+        setRelayStage(scrollChapterRelayMap[safeIdx] ?? 0, { forcePlay: false });
+      }
     }
 
     syncCareerScroll = () => {
@@ -9765,6 +10388,13 @@ function attachTrendingShowcase(root, options = {}) {
         const raw = (vh * 0.52 - rect.top) / Math.max(rect.height - vh * 0.25, 1);
         const clamped = Math.max(0.08, Math.min(1, raw));
         if (spineFill) spineFill.style.height = `${Math.round(clamped * 100)}%`;
+        if (relayVideo && !relayAuto && !reduced.matches && !relayVideo.seeking) {
+          const rDur = Number.isFinite(relayVideo.duration) && relayVideo.duration > 0.2 ? relayVideo.duration : 4.0;
+          try {
+            if (!relayVideo.paused) relayVideo.pause();
+            relayVideo.currentTime = Math.max(0.03, Math.min(0.97, clamped)) * rDur;
+          } catch {}
+        }
       }
       const pivot = Math.max(window.innerHeight, 1) * 0.44;
       let bestIdx = 0;
@@ -10243,7 +10873,8 @@ function attachTrendingShowcase(root, options = {}) {
   // 6. Floating Bottom Scroll-Spy Dock & Ctrl+K / Cmd+K Quick Finder Palette
   const dockLinks = [
     ['Hero', '#studio-title', false],
-    ['Flow', '#flow-reel', false],
+    ['Story', '#kutty-story', false],
+    ['Flow', '#flow-reel', true],
     ['Stack', '#universe', true],
     ['Work', '#selected-work', true],
     ['Profile', '#profile', false],
@@ -10286,7 +10917,7 @@ function attachTrendingShowcase(root, options = {}) {
   dockRef = dock;
   dockMeterEl = dockMeterLink;
   dockAnchorsRef = dockAnchors;
-  spyTargetsRef = ['#studio-title', '#flow-reel', '#universe', '#selected-work', '#profile', '#projects']
+  spyTargetsRef = ['#studio-title', '#kutty-story', '#flow-reel', '#universe', '#selected-work', '#profile', '#projects']
     .map(sel => root.querySelector(sel))
     .filter(Boolean);
   updateScrollScrub();
@@ -10318,7 +10949,8 @@ function attachTrendingShowcase(root, options = {}) {
   root.append(cmdBackdrop);
 
   const sectionItems = [
-    { name: 'Google Flow Bike & Car Showreel', sub: 'SECTION · 06 SCENES', href: '#flow-reel' },
+    { name: 'Kutty Avatar Scroll Story (01–06)', sub: 'SECTION · RUNS ON SCROLL', href: '#kutty-story' },
+    { name: 'Google Flow Bike & Car Showreel', sub: 'SECTION · 08 SCENES', href: '#flow-reel' },
     { name: '3D Stack Universe & Orbit', sub: 'SECTION · INTERACTIVE', href: '#universe' },
     { name: 'Selected Work Chapters', sub: 'SECTION · 04 DEMOS', href: '#selected-work' },
     { name: 'Experience & Journey Arc', sub: 'SECTION · PROFILE', href: '#profile' },
@@ -10909,6 +11541,8 @@ function attachTrendingShowcase(root, options = {}) {
     resizeObserver?.disconnect();
     for (const stopKeyed of keyedControllers) stopKeyed();
     if (journeyRaf !== null) window.cancelAnimationFrame(journeyRaf);
+    if (storyRaf !== null) window.cancelAnimationFrame(storyRaf);
+    window.clearTimeout(storyIdleTimer);
     if (kpiRaf !== null) window.cancelAnimationFrame(kpiRaf);
     if (rafId !== null) window.cancelAnimationFrame(rafId);
     if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
