@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-bBFqM7Assv9xmzYKeQ0YzOep/cr5b4EHWaomgfoslKU='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-houGv4Q9Dg5O5VO+mml6fAwVvgTWB4lSGAVH63xN5dQ='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -3360,7 +3360,6 @@
   width: clamp(5.6rem, 9.5vw, 7.1rem);
   height: clamp(5.6rem, 9.5vw, 7.1rem);
   flex: none;
-  user-select: none;
   filter: drop-shadow(0 8px 16px #03071288);
 }
 .journey-dial-svg { display: block; width: 100%; height: 100%; }
@@ -3491,77 +3490,52 @@
 .journey-rev-btn { background: #2244d6; border-color: #93c5fd66; }
 .journey-rev-btn:hover { background: #f97316; border-color: #fed7aa; transform: translateY(-1px); }
 
-.journey-svg-wrap { position: relative; margin-top: 1.25rem; perspective: 1100px; }
-.journey-runway-3d {
-  position: relative;
-  padding: .85rem .95rem .7rem;
-  border-radius: 1rem;
-  border: 1px solid #3c54a875;
-  background:
-    linear-gradient(180deg, #0b1230f0 0%, #141f4ef2 100%);
-  background-image:
-    linear-gradient(90deg, #38bdf814 1px, transparent 1px),
-    linear-gradient(0deg, #38bdf814 1px, transparent 1px),
-    linear-gradient(180deg, #0b1230f5 0%, #16245bf5 100%);
-  background-size: 36px 26px, 36px 26px, 100% 100%;
-  box-shadow: 0 22px 46px #08102a38, inset 0 1px 0 #93c5fd33;
-  transform: rotateX(7deg);
-  transform-origin: center bottom;
-  user-select: none;
-  overflow: hidden;
-}
+.journey-svg-wrap { position: relative; margin-top: 1.15rem; }
 .journey-svg { display: block; width: 100%; height: clamp(5.4rem, 10vw, 8.1rem); overflow: visible; }
-.journey-road-base { fill: none; stroke: #070d24; stroke-width: 24; stroke-linecap: round; }
-.journey-road-dash { fill: none; stroke: #fbbf24cc; stroke-width: 2; stroke-dasharray: 12 10; }
+.journey-road-base { fill: none; stroke: #151e42; stroke-width: 24; stroke-linecap: round; }
+.journey-road-dash { fill: none; stroke: #fbbf24b8; stroke-width: 2; stroke-dasharray: 12 10; }
 .journey-path {
   fill: none;
   stroke: url(#journeyGrad);
   stroke-width: 4.5;
   stroke-linecap: round;
-  opacity: .95;
-  filter: drop-shadow(0 0 8px #38bdf877);
+  opacity: .92;
 }
-.journey-stop-dot { fill: #0e163a; stroke: #93c5fd; stroke-width: 2.2; transition: fill .22s ease, r .22s ease; }
+.journey-stop-dot { fill: #1c295c; stroke: #93c5fd; stroke-width: 2.2; transition: fill .22s ease, r .22s ease; }
 .journey-stop-dot.is-lit { fill: #e24a34; stroke: #ffffff; r: 8.5; }
-.journey-stop-label { fill: #cbd5f5; font: 700 12px/1 var(--type-mono); letter-spacing: .05em; }
-.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .92rem; margin-top: .85rem; }
+.journey-stop-label { fill: #25335c; font: 700 12px/1 var(--type-mono); letter-spacing: .05em; }
+.journey-milestones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .88rem; margin-top: .55rem; }
 .journey-card {
   position: relative;
   overflow: hidden;
-  transform-style: preserve-3d;
-  padding: 1.06rem 1.05rem 1.12rem;
-  border-radius: .96rem;
-  background: linear-gradient(155deg, #0c1436f5 0%, #162456f2 100%);
-  border: 1.5px solid #334ba399;
-  border-top: 3.5px solid var(--stop-accent, #38bdf8);
-  box-shadow: 0 14px 32px #09102a2a, inset 0 1px 0 #ffffff1c;
+  padding: 1.02rem 1rem 1.08rem;
+  border-radius: .92rem;
+  background: #ffffffeb;
+  border: 1.5px solid #d5dff4;
+  border-top: 3.5px solid var(--stop-accent, #2244d6);
+  box-shadow: 0 10px 26px #1723520e;
   cursor: pointer;
-  transition: border-color .22s ease, box-shadow .24s ease, transform .24s cubic-bezier(.22, .85, .28, 1), background .22s ease;
+  transition: border-color .22s ease, box-shadow .22s ease, transform .2s ease, background .22s ease;
 }
-.journey-card:hover {
-  border-color: var(--stop-accent, #38bdf8);
-  transform: perspective(900px) rotateX(4deg) translateY(-5px);
-  box-shadow: 0 22px 42px #09102a45, 0 0 0 1px color-mix(in srgb, var(--stop-accent, #38bdf8) 45%, transparent);
-}
+.journey-card:hover { border-color: var(--stop-accent, #2244d6); transform: translateY(-3px); box-shadow: 0 18px 34px #17235218; }
 .journey-card.is-active-stop {
-  border-color: var(--stop-accent, #38bdf8);
-  background: linear-gradient(155deg, #132158 0%, #242168 100%);
-  box-shadow: 0 24px 48px #0a143c52, 0 0 24px color-mix(in srgb, var(--stop-accent, #38bdf8) 32%, transparent);
+  border-color: var(--stop-accent, #2244d6);
+  background: linear-gradient(155deg, #ffffff 0%, #eef3ff 100%);
+  box-shadow: 0 20px 38px #2244d626, inset 0 1px 0 #ffffff;
 }
-.journey-year { display: inline-block; color: #ffba82; font: 700 .71rem/1.2 var(--type-mono); letter-spacing: .06em; }
+.journey-year { display: inline-block; color: #e24a34; font: 700 .71rem/1.2 var(--type-mono); letter-spacing: .06em; }
 .journey-card-gear {
   display: inline-block;
   margin-top: .34rem;
-  padding: .18rem .48rem;
-  border-radius: .38rem;
-  background: color-mix(in srgb, var(--stop-accent, #38bdf8) 22%, #070d24);
-  border: 1px solid color-mix(in srgb, var(--stop-accent, #38bdf8) 55%, transparent);
-  color: #e0f2fe;
+  padding: .16rem .46rem;
+  border-radius: .34rem;
+  background: color-mix(in srgb, var(--stop-accent, #2244d6) 13%, #ffffff);
+  color: #172352;
   font: 700 .6rem/1.1 var(--type-mono);
   letter-spacing: .05em;
 }
-.journey-card h4 { margin: .4rem 0 0; font-size: 1.02rem; color: #ffffff; }
-.journey-card p { margin-top: .32rem; color: #cbd5f5; font-size: .83rem; line-height: 1.48; }
+.journey-card h4 { margin: .38rem 0 0; font-size: 1.02rem; color: var(--text); }
+.journey-card p { margin-top: .3rem; color: var(--muted); font-size: .84rem; line-height: 1.48; }
 
 /* Curved 3D Concave Showcase Wall + Ambient Flow Ribbons Backdrop */
 .concave-wall-card {
@@ -4470,7 +4444,7 @@ body::before {
   .tilt-glare::after { display: none; }
   .hero-arch-watermark, .portrait-stage, .bento-theater { transform: none !important; }
   .profile-live-dot { animation: none !important; }
-  .career-chapter-card, .career-chapter-card .role-impact-tile, .career-chapter-card .timeline-role-card, .career-chapter-card .edu-item-card, .profile-pillar-card, .journey-runway-3d {
+  .career-chapter-card, .career-chapter-card .role-impact-tile, .career-chapter-card .timeline-role-card, .career-chapter-card .edu-item-card {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -4489,35 +4463,24 @@ body::before {
   box-shadow: 0 20px 44px #17235214, inset 0 1px 0 #ffffff;
 }
 .career-cinema-grid {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, .86fr) minmax(0, 1.24fr);
   align-items: start;
-  gap: 1.45rem;
+  gap: 1.35rem;
   margin-top: 1.75rem;
-  padding: clamp(1.15rem, 2.8vw, 2.05rem);
-  border-radius: 1.35rem;
-  border: 1.5px solid #354fa3;
-  background:
-    radial-gradient(ellipse at 12% 10%, #2244d644 0%, transparent 50%),
-    radial-gradient(ellipse at 88% 82%, #7c3aed38 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 45%, #0ea5e918 0%, transparent 60%),
-    linear-gradient(160deg, #070b1e 0%, #0f183d 55%, #090f28 100%);
-  box-shadow: 0 28px 66px #060a1e44, inset 0 1px 0 #ffffff22;
-  perspective: 1300px;
 }
 .career-sticky-stage {
   position: sticky;
   top: 5.2rem;
   padding: clamp(1.15rem, 2.4vw, 1.65rem);
   border-radius: 1.15rem;
-  border: 1.5px solid #4260c4;
+  border: 1.5px solid #3c54a8;
   background:
-    radial-gradient(ellipse at 14% 12%, #2244d648 0%, transparent 56%),
+    radial-gradient(ellipse at 14% 12%, #2244d644 0%, transparent 56%),
     radial-gradient(ellipse at 90% 85%, #e24a342a 0%, transparent 52%),
-    linear-gradient(155deg, #0b1230f2 0%, #15214ef5 58%, #1a1847f5 100%);
+    linear-gradient(155deg, #0b1230 0%, #15214e 58%, #1a1847 100%);
   color: #f8faff;
-  box-shadow: 0 24px 52px #04071766, inset 0 1px 0 #ffffff28;
+  box-shadow: 0 24px 52px #09102a38, inset 0 1px 0 #ffffff24;
   display: grid;
   gap: 1.05rem;
 }
@@ -4527,56 +4490,6 @@ body::before {
   justify-content: space-between;
   gap: .5rem;
 }
-.career-head-right {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-}
-.career-holo-cube-scene {
-  width: 2.3rem;
-  height: 2.3rem;
-  perspective: 260px;
-  display: grid;
-  place-items: center;
-}
-.career-holo-cube {
-  --cube-rx: -12deg;
-  --cube-ry: -22deg;
-  position: relative;
-  width: 1.7rem;
-  height: 1.7rem;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--cube-rx)) rotateY(var(--cube-ry));
-  transition: transform .72s cubic-bezier(.22, .88, .26, 1);
-}
-.career-cube-face {
-  position: absolute;
-  inset: 0;
-  border-radius: .24rem;
-  border: 1px solid #5ce7d699;
-  background: linear-gradient(145deg, #1b327ae6, #0d163ef0);
-  display: grid;
-  place-items: center;
-  align-content: center;
-  text-align: center;
-  backface-visibility: visible;
-  box-shadow: inset 0 0 10px #38bdf833;
-}
-.career-cube-face strong {
-  font: 800 .38rem/1 var(--type-mono);
-  color: #ffffff;
-  letter-spacing: .02em;
-}
-.career-cube-face span {
-  font: 700 .32rem/1 var(--type-mono);
-  color: #5ce7d6;
-}
-.career-cube-face--front  { transform: translateZ(.85rem); }
-.career-cube-face--back   { transform: rotateY(180deg) translateZ(.85rem); }
-.career-cube-face--right  { transform: rotateY(90deg) translateZ(.85rem); border-color: #ffba82aa; }
-.career-cube-face--left   { transform: rotateY(-90deg) translateZ(.85rem); }
-.career-cube-face--top    { transform: rotateX(90deg) translateZ(.85rem); }
-.career-cube-face--bottom { transform: rotateX(-90deg) translateZ(.85rem); }
 .career-stage-pill {
   display: inline-flex;
   align-items: center;
@@ -4733,17 +4646,16 @@ body::before {
   min-width: 0;
 }
 .career-chapter-card {
-  opacity: .28;
-  transform: perspective(1200px) rotateX(7deg) translate3d(0, 32px, -26px) scale(.975);
-  transition: opacity .56s cubic-bezier(.22, .85, .28, 1), transform .64s cubic-bezier(.22, .88, .26, 1), box-shadow .35s ease, border-color .35s ease;
+  opacity: .32;
+  transform: translate3d(0, 26px, 0) scale(.985);
+  transition: opacity .52s cubic-bezier(.22, .85, .28, 1), transform .58s cubic-bezier(.22, .85, .28, 1), box-shadow .35s ease, border-color .35s ease;
 }
 .career-chapter-card.is-in-view {
   opacity: 1;
-  transform: perspective(1200px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 .career-chapter-card.is-chapter-focused {
-  border-color: #5ce7d699 !important;
-  box-shadow: 0 26px 56px #04081c88, 0 0 28px #38bdf822 !important;
+  box-shadow: 0 24px 52px #1723521c, 0 0 0 1px #2244d638;
 }
 .career-chapter-card .role-impact-tile {
   opacity: 0;
@@ -4836,36 +4748,23 @@ body::before {
   .career-sticky-stage { position: static; }
 }
 
-/* Dark Obsidian Spatial Glass Overrides Inside Career Choreography Stream */
-.career-cinema-grid .profile-card {
+/* Upgraded Profile Experience Bento, Prior KPI Timeline, Education Icon List & Multi-Color Capabilities */
+.profile-card--experience {
   background:
-    radial-gradient(ellipse at 92% 6%, #38bdf818 0%, transparent 48%),
-    radial-gradient(ellipse at 8% 95%, #a855f716 0%, transparent 46%),
-    linear-gradient(155deg, #0d163bf2 0%, #142254f5 100%);
-  border: 1.5px solid #3c54a899;
-  border-top: 4px solid #38bdf8;
-  box-shadow: 0 20px 44px #04081c66, inset 0 1px 0 #ffffff1a;
-  color: #f8faff;
+    radial-gradient(ellipse at 94% 6%, #2244d612 0, transparent 48%),
+    radial-gradient(ellipse at 8% 95%, #0d948810 0, transparent 45%),
+    #ffffffeb;
+  border-top: 4px solid #2244d6;
 }
-.career-cinema-grid .profile-card--prior {
-  border-top-color: #14b8a6;
-}
-.career-cinema-grid .profile-card--edu {
-  border-top-color: #a855f7;
-}
-.career-cinema-grid .profile-card h3 { color: #ffffff; }
-.career-cinema-grid .profile-role-sub { color: #dbeafe; }
-.career-cinema-grid .profile-badge { color: #5ce7d6; }
-.career-cinema-grid .profile-location { color: #94a3b8; }
-.career-active-pill {
+.profile-active-pill {
   display: inline-flex;
   align-items: center;
   gap: .42rem;
   padding: .24rem .62rem;
   border-radius: 99px;
-  background: #10b9811e;
-  border: 1px solid #34d39955;
-  color: #6ee7b7;
+  background: #edf4ff;
+  border: 1px solid #bfd2fb;
+  color: #1e40af;
   font: 700 .64rem/1.1 var(--type-mono);
   letter-spacing: .06em;
 }
@@ -4885,99 +4784,109 @@ body::before {
 .role-impact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
+  gap: .72rem;
   margin-top: 1rem;
 }
 .role-impact-tile {
-  padding: .82rem .88rem;
-  border-radius: .78rem;
-  background: #080f29cc;
-  border: 1px solid #3c54a875;
-  border-left: 3.5px solid var(--tile-accent, #38bdf8);
+  padding: .78rem .85rem;
+  border-radius: .74rem;
+  background: #f8faff;
+  border: 1px solid #dbe4f8;
+  border-left: 3.5px solid var(--tile-accent, #2244d6);
   display: grid;
   gap: .24rem;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
 .role-impact-tile:hover {
-  transform: translateY(-3px) translateZ(14px);
-  background: #111d49;
-  border-color: var(--tile-accent, #38bdf8);
-  box-shadow: 0 14px 28px #04081c66;
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 10px 24px #18234812;
 }
 .role-impact-kicker {
-  color: var(--tile-accent, #38bdf8);
+  color: var(--tile-accent, #2244d6);
   font: 700 .59rem/1.1 var(--type-mono);
   letter-spacing: .06em;
 }
-.role-impact-tile strong { color: #ffffff; font-size: .9rem; line-height: 1.25; }
-.role-impact-tile p { color: #cbd5f5; font-size: .8rem; line-height: 1.44; margin: 0; }
-.profile-card-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
-.career-cinema-grid .portrait-directory {
-  background: #ffffff14;
-  border-color: #93c5fd44;
-  color: #e0f2fe;
+.role-impact-tile strong {
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.25;
 }
-.career-cinema-grid .portrait-directory:hover {
-  background: #2244d6;
-  color: #ffffff;
+.role-impact-tile p {
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.44;
+  margin: 0;
+}
+.profile-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
 }
 .profile-cta-primary {
-  background: linear-gradient(125deg, #2244d6, #7c3aed) !important;
+  background: linear-gradient(125deg, #172352, #2244d6) !important;
   color: #ffffff !important;
-  border-color: #60a5fa88 !important;
+  border-color: #2244d6 !important;
 }
 .profile-cta-primary:hover {
   background: linear-gradient(125deg, #e24a34, #f97316) !important;
-  border-color: #fed7aa !important;
+  border-color: #e24a34 !important;
 }
 
+.profile-card--prior {
+  border-top: 4px solid #0d9488;
+  background:
+    radial-gradient(ellipse at 92% 10%, #14b8a614 0, transparent 48%),
+    #fffffff0;
+}
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .5rem;
-  margin: .85rem 0;
+  gap: .45rem;
+  margin: .8rem 0;
 }
 .kpi-pill {
-  padding: .62rem .66rem;
-  border-radius: .74rem;
-  border: 1px solid #3c54a875;
-  background: #080f29cc;
+  padding: .52rem .58rem;
+  border-radius: .65rem;
+  border: 1px solid #d7e2f8;
+  background: #f5f9ff;
   display: grid;
-  gap: .14rem;
+  gap: .1rem;
 }
-.kpi-pill strong { font: 800 1.15rem/1 var(--type-mono); color: #ffffff; }
-.kpi-pill span:not(.kpi-meter-fill) { font-size: .7rem; line-height: 1.2; color: #cbd5f5; font-weight: 600; }
-.kpi-pill--teal { border-color: #14b8a666; }
-.kpi-pill--teal strong { color: #5ce7d6; }
-.kpi-pill--blue { border-color: #38bdf866; }
-.kpi-pill--blue strong { color: #7dd3fc; }
-.kpi-pill--coral { border-color: #fb923c66; }
-.kpi-pill--coral strong { color: #ffba82; }
-.kpi-meter-track { background: #ffffff18; }
+.kpi-pill strong { font: 800 1.05rem/1 var(--type-mono); color: #172352; }
+.kpi-pill span { font-size: .69rem; line-height: 1.2; color: #475569; font-weight: 600; }
+.kpi-pill--teal { background: #ecfdf5; border-color: #a7f3d0; }
+.kpi-pill--teal strong { color: #047857; }
+.kpi-pill--blue { background: #eff6ff; border-color: #bfdbfe; }
+.kpi-pill--blue strong { color: #1d4ed8; }
+.kpi-pill--coral { background: #fff7ed; border-color: #fed7aa; }
+.kpi-pill--coral strong { color: #c2410c; }
 
 .timeline-role-list {
   display: grid;
-  gap: .72rem;
-  padding-inline-start: .9rem;
-  border-left: 2px solid #5ce7d666;
+  gap: .68rem;
+  padding-inline-start: .85rem;
+  border-left: 2px solid #cbd7f2;
 }
 .timeline-role-card {
   position: relative;
-  padding: .75rem .88rem;
-  border-radius: .74rem;
-  background: #080f29cc;
-  border: 1px solid #3c54a875;
+  padding: .68rem .82rem;
+  border-radius: .68rem;
+  background: #f8faff;
+  border: 1px solid #dce4f5;
 }
 .timeline-role-card::before {
   content: '';
   position: absolute;
-  left: -1.2rem;
-  top: .96rem;
+  left: -1.16rem;
+  top: .92rem;
   width: .52rem;
   height: .52rem;
   border-radius: 50%;
-  background: #5ce7d6;
-  border: 2px solid #0b1230;
-  box-shadow: 0 0 0 2px #5ce7d655;
+  background: #0d9488;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #0d948844;
 }
 .timeline-role-head {
   display: flex;
@@ -4986,109 +4895,82 @@ body::before {
   gap: .2rem .5rem;
   margin-bottom: .25rem;
 }
-.timeline-role-head strong { color: #ffffff; font-size: .89rem; }
-.timeline-role-dates { color: #5ce7d6; font: 700 .62rem/1.3 var(--type-mono); }
-.timeline-role-card p { color: #cbd5f5; font-size: .82rem; line-height: 1.46; margin: 0; }
+.timeline-role-head strong { color: var(--text); font-size: .88rem; }
+.timeline-role-dates { color: #0d9488; font: 700 .62rem/1.3 var(--type-mono); }
+.timeline-role-card p { color: var(--muted); font-size: .82rem; line-height: 1.45; margin: 0; }
 
-.edu-list-cards { display: grid; gap: .68rem; margin-top: .82rem; }
+.profile-card--edu {
+  border-top: 4px solid #7c3aed;
+  background:
+    radial-gradient(ellipse at 92% 10%, #7c3aed12 0, transparent 48%),
+    #fffffff0;
+}
+.edu-list-cards { display: grid; gap: .62rem; margin-top: .78rem; }
 .edu-item-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: .75rem;
-  padding: .74rem .86rem;
-  border-radius: .78rem;
-  background: #080f29cc;
-  border: 1px solid #3c54a875;
-}
-.edu-item-card:hover {
-  border-color: #a855f799;
-  background: #111d49;
+  gap: .7rem;
+  padding: .66rem .78rem;
+  border-radius: .7rem;
+  background: #f8faff;
+  border: 1px solid #dce4f5;
 }
 .edu-item-icon {
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: .6rem;
-  background: #142254;
-  border: 1px solid #6366f188;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: .56rem;
+  background: #ffffff;
+  border: 1px solid #d5dff4;
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 16px #04081c55;
+  box-shadow: 0 5px 12px #1723520e;
 }
-.edu-item-icon svg { width: 1.18rem; height: 1.18rem; display: block; }
-.edu-item-card strong { display: block; color: #ffffff; font-size: .88rem; }
-.edu-item-card p { color: #cbd5f5; font-size: .81rem; line-height: 1.46; margin: .18rem 0 0; }
-.lang-meters { border-top-color: #3c54a866; }
-.lang-meter-top { color: #e2e8f0; }
-.lang-bar-track { background: #1e2d66; }
+.edu-item-icon svg { width: 1.15rem; height: 1.15rem; display: block; }
+.edu-item-card strong { display: block; color: var(--text); font-size: .86rem; }
+.edu-item-card p { color: var(--muted); font-size: .81rem; line-height: 1.44; margin: .18rem 0 0; }
 
-/* Tools & Technical Capabilities -> 2026 Dark Spatial 3D Bento Matrix */
+/* Tools & Technical Capabilities Showcase Upgrade */
 .profile-skills-title { display: grid; gap: .2rem; }
 .profile-pillar-card {
   position: relative;
   overflow: hidden;
-  transform-style: preserve-3d;
-  opacity: .22;
-  transform: perspective(1050px) rotateX(6deg) translateY(24px);
   background:
-    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--pillar-accent, #38bdf8) 26%, transparent) 0%, transparent 56%),
-    linear-gradient(155deg, #0b1332 0%, #152354 60%, #10193f 100%);
-  border: 1.5px solid color-mix(in srgb, var(--pillar-accent, #38bdf8) 42%, #293e86);
-  border-top: 4px solid var(--pillar-accent, #38bdf8);
-  box-shadow: 0 20px 44px #09102a24, inset 0 1px 0 #ffffff1c;
-  color: #f8faff;
-  transition: opacity .52s ease, transform .58s cubic-bezier(.22, .88, .26, 1), box-shadow .24s ease, border-color .24s ease;
-}
-.profile-pillar-card.is-in-view {
-  opacity: 1;
-  transform: perspective(1050px) rotateX(0deg) translateY(0);
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--pillar-accent, #2244d6) 13%, transparent) 0%, transparent 55%),
+    #ffffff;
+  border: 1px solid #d3def6;
+  border-top: 4px solid var(--pillar-accent, #2244d6);
+  box-shadow: 0 14px 32px #1823480d;
 }
 .profile-pillar-card:hover {
-  border-color: var(--pillar-accent, #38bdf8);
-  box-shadow: 0 26px 54px #09102a42, 0 0 24px color-mix(in srgb, var(--pillar-accent, #38bdf8) 28%, transparent);
-}
-.pillar-watermark-num {
-  position: absolute;
-  right: .9rem;
-  bottom: -.35rem;
-  font: 800 clamp(3.6rem, 6vw, 5.4rem)/.85 var(--type-mono);
-  color: color-mix(in srgb, var(--pillar-accent, #38bdf8) 12%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-.profile-pillar-card h3 { color: #ffffff !important; }
-.profile-pillar-summary { color: #cbd5f5 !important; }
-.profile-pillar-kicker { color: #9cebe0 !important; }
-.pillar-icon-coin {
-  background: #142254;
-  border-color: color-mix(in srgb, var(--pillar-accent, #38bdf8) 55%, #ffffff44);
-  box-shadow: 0 8px 18px #04081c66;
+  border-color: color-mix(in srgb, var(--pillar-accent, #2244d6) 55%, #ffffff);
+  box-shadow: 0 22px 44px #18234818;
 }
 .pillar-head-bar { justify-content: space-between; }
 .pillar-head-left { display: flex; align-items: center; gap: .58rem; min-width: 0; }
 .pillar-count-badge {
   flex: none;
-  padding: .2rem .52rem;
+  padding: .2rem .5rem;
   border-radius: 99px;
-  background: color-mix(in srgb, var(--pillar-accent, #38bdf8) 24%, #080f29);
-  border: 1px solid color-mix(in srgb, var(--pillar-accent, #38bdf8) 55%, transparent);
-  color: #e0f2fe;
+  background: color-mix(in srgb, var(--pillar-accent, #2244d6) 11%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--pillar-accent, #2244d6) 28%, transparent);
+  color: var(--pillar-accent, #2244d6);
   font: 700 .59rem/1 var(--type-mono);
   white-space: nowrap;
 }
 .profile-skill-tags li {
   display: inline-flex;
-  border: 1px solid #3c54a875;
+  border: 1px solid #d2dcf5;
   border-radius: 99px;
-  background: #080f29c8;
-  color: #e2e8f0;
-  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  background: #f8faff;
+  color: #172352;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
 }
 .skill-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: .36rem;
-  padding: .3rem .66rem;
+  padding: .28rem .62rem;
   border: 0;
   background: transparent;
   color: inherit;
@@ -5097,18 +4979,120 @@ body::before {
 }
 .profile-skill-tags li:hover {
   transform: translateY(-2px);
-  background: #16265e;
-  color: #ffffff;
-  border-color: var(--tag-dot, #38bdf8);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--tag-dot, #38bdf8) 38%, transparent);
+  background: #ffffff;
+  border-color: var(--tag-dot, #2244d6);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--tag-dot, #2244d6) 20%, transparent);
 }
 .skill-tag-dot {
-  width: .46rem;
-  height: .46rem;
+  width: .44rem;
+  height: .44rem;
   border-radius: 50%;
-  background: var(--tag-dot, #38bdf8);
-  box-shadow: 0 0 8px var(--tag-dot, #38bdf8);
+  background: var(--tag-dot, #2244d6);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tag-dot, #2244d6) 22%, transparent);
   flex: none;
+}
+
+/* Sticky Career Console Embedded Google Flow 6-Stage Kutty Life Relay */
+.career-flow-stage {
+  padding: .68rem;
+  border-radius: .9rem;
+  background: #070d24cc;
+  border: 1px solid #3c54a888;
+  display: grid;
+  gap: .52rem;
+}
+.career-flow-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.career-flow-label {
+  color: #5ce7d6;
+  font: 700 .62rem/1.1 var(--type-mono);
+  letter-spacing: .06em;
+}
+.career-relay-auto {
+  padding: .22rem .55rem;
+  border-radius: 99px;
+  border: 1px solid #93c5fd44;
+  background: #172352;
+  color: #cbd5f5;
+  font: 700 .58rem/1 var(--type-mono);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.career-relay-auto[aria-pressed='true'] {
+  background: linear-gradient(125deg, #2244d6, #e24a34);
+  border-color: #ffffff66;
+  color: #ffffff;
+}
+.career-flow-frame {
+  position: relative;
+  border-radius: .68rem;
+  overflow: hidden;
+  border: 1px solid #415dbb66;
+  background: #050a1d;
+  aspect-ratio: 16 / 9;
+}
+.career-flow-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+.career-flow-expand {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff55;
+  background: #070d24cc;
+  color: #ffffff;
+  font: 700 .78rem/1 var(--type-mono);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.career-flow-expand:hover {
+  background: #e24a34;
+  transform: scale(1.06);
+}
+.career-relay-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .32rem;
+}
+.career-relay-pill {
+  padding: .28rem .34rem;
+  border-radius: .46rem;
+  border: 1px solid #2c408880;
+  background: #0c1436cc;
+  color: #94a3b8;
+  font: 700 .58rem/1.15 var(--type-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.career-relay-pill:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.career-relay-pill.is-relay-active {
+  background: linear-gradient(125deg, #2244d6, #7c3aed);
+  border-color: #9cebe0;
+  color: #ffffff;
+  box-shadow: 0 4px 12px #2244d644;
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-flow-video { display: none; }
 }
 
 /* Kutty Companion Avatar & Hollywood Cinema Landing Stage:
@@ -7261,7 +7245,7 @@ function renderStudioPortfolio(projects) {
               panel('portrait-reel-copy', [
                 line('GOOGLE FLOW · MATCHED MOTION SUITE', 'portrait-reel-kicker'),
                 element('strong', { text: 'Explore Flow Videos Side-by-Side' }),
-                line('Coding laptop, AI holograms, coupe stance & scroll bike ↓', 'portrait-reel-hint')
+                line('Kutty Run -> School -> College -> AI Lead saga, coding & bike ↓', 'portrait-reel-hint')
               ])
             ]
           })
@@ -7298,11 +7282,83 @@ function renderStudioPortfolio(projects) {
   function buildBentoShowreel() {
     const flowClips = [
       {
-        tab: 'Coding',
-        badge: 'FLOW 01 // FULL-STACK ARCHITECTURE',
+        tab: 'Kutty Run',
+        badge: 'FLOW 01 // CHILDHOOD ORIGIN RUN',
+        src: './flow-kutty-origin.mp4',
+        portrait: false,
+        title: '01 · Starting the morning run',
+        desc: '6-year-old Kutty caricature sprinting joyfully along the sunlit garden brick walkway toward the school archway—sparking lifelong curiosity.',
+        bullets: ['Big-head 3D stylized likeness of Vengadeshan', 'Animated cleanly in Google Flow (Omni 1.2 Flash)', 'Golden morning path leading straight to school'],
+        tags: ['Origin', 'Google Flow', '3D Kutty'],
+        cta: 'See Career & Education ↓',
+        href: '#profile'
+      },
+      {
+        tab: 'School -> Run',
+        badge: 'FLOW 02 // STUDY SPARK -> TRACK SPRINT',
+        src: './flow-kutty-school.mp4',
+        portrait: false,
+        title: '02 · School study to forward sprint',
+        desc: 'Eagerly studying geometry books beside a spinning brass globe, bursting with inspiration sparks, closing the book and dashing out onto the track.',
+        bullets: ['Continuous study-to-sprint action shot', 'Classroom desk opens onto sunlit running track', 'Foundation of analytical & creative drive'],
+        tags: ['School Study', 'Flow Video', 'Continuous Run'],
+        cta: 'Watch College Chapter ↓',
+        href: '#profile'
+      },
+      {
+        tab: 'College BBA',
+        badge: 'FLOW 03 // BODINAYAKANUR HILLS -> CAREER',
+        src: './flow-kutty-college.mp4',
+        portrait: false,
+        title: '03 · BBA study & analytics sprint',
+        desc: 'Studying management graphs & holographic charts on laptop across misty Bodinayakanur campus hills before breaking into a career sprint.',
+        bullets: ['May 2018 – May 2021 · BBA Bodinayakanur', 'Lakshmi Bajaj Employee Relationship study', 'Seamless laptop check -> forward run'],
+        tags: ['BBA Graduate', 'Campus Hills', 'Analytics'],
+        cta: 'Explore Timeline ↓',
+        href: '#profile'
+      },
+      {
+        tab: 'ERP & Print',
+        badge: 'FLOW 04 // 99% GRN & CREATIVE DESIGN',
+        src: './flow-kutty-erp-print.mp4',
+        portrait: false,
+        title: '04 · ERP operations & CMYK print lead',
+        desc: 'Running dynamically between emerald 99% stock shelves and luminous CMYK swatches, Pantone fans & CorelDRAW bezier pen workflows.',
+        bullets: ['Sealand Knit Wears (Tiruppur) & Classsic Cards (Coimbatore)', '99% GRN inventory accuracy · +30% faster billing', '20% cost reduction + full print DTP suite'],
+        tags: ['99% GRN', 'CorelDRAW', 'Pantone CMYK'],
+        cta: 'Open Operations Hub ↗',
+        href: projectPath('operations-hub')
+      },
+      {
+        tab: 'Gen AI Lead',
+        badge: 'FLOW 05 // FULL-STACK, CRM & AI LEAD',
+        src: './flow-kutty-ai-lead.mp4',
+        portrait: false,
+        title: '05 · Current Dev, Gen AI & DTP Lead',
+        desc: 'Stepping onto the Coimbatore sunlit atrium pedestal surrounded by floating </> code panels, analytics waves & violet AI stars.',
+        bullets: ['Official showcase site, internal CRM & Android sync', 'Zoho CRM, Deluge scripts & IndiaMART APIs', 'Gen AI & Print production team leadership'],
+        tags: ['Python · React', 'Kotlin · Zoho', 'Gen AI Lead'],
+        cta: 'Open REVOCH CRM ↗',
+        href: projectPath('revoch-crm')
+      },
+      {
+        tab: 'Time Portal',
+        badge: 'FLOW 06 // ENNUM CREATIVE EVOLUTION',
+        src: './flow-kutty-portal.mp4',
+        portrait: false,
+        title: '06 · Infinite sky-bridge evolution relay',
+        desc: 'Sprinting forward along a luminous rainbow glass bridge trailed by four holographic spheres linking books, college arch, art palette & blue coupe.',
+        bullets: ['Multiverse memory portals connected in light', 'Bridges engineering, AI search, design & print', 'Full-speed evolution into next-gen apps'],
+        tags: ['Multiverse', 'Rainbow Bridge', 'Flagship Flow'],
+        cta: 'Browse All 35 Apps ↓',
+        href: '#projects'
+      },
+      {
+        tab: 'Coding Lab',
+        badge: 'FLOW 07 // FULL-STACK ARCHITECTURE',
         src: './flow-coding.mp4',
         portrait: true,
-        title: 'From enquiry to quote',
+        title: 'Interactive workflow engineering',
         desc: 'Architecting offline-capable CRM workflows, FastAPI services, and responsive web catalogues across 35 production-inspired walkthroughs.',
         bullets: ['Python, Flask, FastAPI & TypeScript stacks', 'Zero-login browser synthetic demos', 'Custom internal lead & billing engines'],
         tags: ['Python', 'React', 'Next.js', 'SQLite'],
@@ -7310,65 +7366,17 @@ function renderStudioPortfolio(projects) {
         href: '#selected-work'
       },
       {
-        tab: 'AI studio',
-        badge: 'FLOW 02 // GEN AI & DTP TEAM LEAD',
-        src: './flow-studio-lead.mp4',
-        portrait: false,
-        title: 'Inside the AI studio',
-        desc: 'Leading Generative AI and Desktop Publishing teams in Coimbatore since Feb 2024—uniting AI specs, video production, and brand catalogues.',
-        bullets: ['ChatGPT, Gemini, Claude & Codex flows', 'CorelDRAW, Photoshop, Illustrator & Filmora', 'Brochures, catalogues & export content'],
-        tags: ['Gen AI Lead', 'CorelDRAW', 'Filmora'],
-        cta: 'Ask Vhenix AI ✦',
-        href: '#ai-concierge'
-      },
-      {
-        tab: 'Tech orbs',
-        badge: 'FLOW 03 // INTEGRATIONS & AUTOMATION',
-        src: './flow-orbs.mp4',
-        portrait: true,
-        title: 'Zoho CRM, Deluge & Marketplace APIs',
-        desc: 'Connecting supplier price discovery, automated lead callbacks, and marketplace listings into transparent multi-team pipelines.',
-        bullets: ['Zoho CRM workflows & custom Deluge scripts', 'IndiaMART product catalogues & API bridging', 'Google Apps Script & real-time quote sync'],
-        tags: ['Zoho CRM', 'Deluge', 'IndiaMART API'],
-        cta: 'Explore the tools ↓',
-        href: '#universe'
-      },
-      {
-        tab: 'Executive',
-        badge: 'FLOW 04 // PROVEN BUSINESS IMPACT',
-        src: './flow-car-stance.mp4',
-        portrait: false,
-        title: 'Operations, ERP & Cost Efficiency',
-        desc: 'Grounded in real manufacturing and print-house delivery across Classsic Cards & Sealand Knit Wears before scaling full-stack software.',
-        bullets: ['99% inventory & GRN record accuracy', '30% faster purchase bill processing', '20% lower store & operational costs'],
-        tags: ['ERP Ops', '99% GRN', 'BBA 2018-21'],
-        cta: 'Explore my experience ↓',
-        href: '#profile'
-      },
-      {
-        tab: 'Arrival',
-        badge: 'FLOW 05 // SPEED & EXECUTION',
-        src: './flow-bike-arrive.mp4',
-        portrait: false,
-        title: 'Fast Turnaround & Field Insight',
-        desc: 'Bringing real-world field research (BBA study at Lakshmi Bajaj Showroom) and agile delivery cadence to business operations software.',
-        bullets: ['Plaza arrival shot via Google Flow', 'Rapid prototyping to verified HTML UIs', 'Desktop & Android companion sync'],
-        tags: ['Kotlin', 'Compose', 'CRM Sync'],
-        cta: 'Open REVOCH CRM ↗',
-        href: projectPath('revoch-crm')
-      },
-      {
-        tab: 'The ride',
-        badge: 'FLOW 06 // INTERACTIVE TIMELINE SCRUB',
+        tab: 'Road Ride',
+        badge: 'FLOW 08 // INTERACTIVE TIMELINE SCRUB',
         src: './flow-bike-ride.mp4',
         portrait: false,
         scrub: true,
         title: 'A ride through the boulevard',
-        desc: 'Turn on scroll sync and move down the page to ride forward. Scroll up to retrace the route.',
+        desc: 'Turn on Scroll-Sync or drag the scrubber to ride forward and retrace the coastal route frame-by-frame.',
         bullets: ['Instant bidirectional frame scrubbing', 'Scroll-Sync toggle drives bike as you scroll', 'Click stage anytime for expanded side preview'],
         tags: ['Interactive Scrub', 'Scroll-Sync', '16:9 Flow'],
-        cta: 'Browse 35 App Previews ↓',
-        href: '#projects'
+        cta: 'Explore Speedometer ↓',
+        href: '#profile'
       }
     ];
 
@@ -7520,9 +7528,9 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const miniShowcases = [
-      ['revoch-crm', 'SIDE-BY-SIDE // CODING', './flow-coding.mp4', 'Full-Stack Software Systems', 'Python, React & SQLite workflows alongside live CRM sales & quote UIs.', 'revoch-crm'],
-      ['vhenix-ai', 'SIDE-BY-SIDE // AI STUDIO', './flow-studio-lead.mp4', 'Generative AI & Voice UX', 'Holographic analytics, Tamil/Thanglish/English voice AI & document QA.', 'vhenix-ai'],
-      ['profile', 'SIDE-BY-SIDE // OPERATIONS', './flow-car-stance.mp4', '99% ERP & Print Leadership', '3+ years design, GRN inventory accuracy, billing & DTP campaign execution.', null]
+      ['profile', 'KUTTY FLOW // SCHOOL -> TRACK', './flow-kutty-school.mp4', 'From School Spark to Track Sprint', 'Classroom curiosity turning into an energetic run onto the open track — Google Flow animated scene.', null],
+      ['profile', 'KUTTY FLOW // ERP & PRINT RUN', './flow-kutty-erp-print.mp4', '99% ERP Precision Meets CMYK Print', 'Streamlining inventory checks alongside Pantone swatches, bezier vectors & graphic production.', null],
+      ['revoch-crm', 'KUTTY FLOW // RAINBOW PORTAL', './flow-kutty-portal.mp4', 'Multiverse Evolution Sky-Bridge', 'Childhood study, college hill gate, design palette & sapphire coupe orbiting behind the lead sprint.', 'revoch-crm']
     ].map(([slug, tag, src, title, copy, projSlug]) => {
       const isPortraitClip = src.includes('flow-coding');
       return element('article', {
@@ -7767,7 +7775,6 @@ function renderStudioPortfolio(projects) {
         className: 'profile-pillar-card tilt-glare',
         attrs: { 'data-pillar': pillar.id },
         children: [
-          element('span', { className: 'pillar-watermark-num', text: pillar.num, attrs: { 'aria-hidden': 'true' } }),
           panel('pillar-head-bar', [
             panel('pillar-head-left', [
               element('span', { className: 'pillar-icon-coin', children: [svgBadge(pillar.id)] }),
@@ -7859,10 +7866,10 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const journeyMilestones = [
-      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', 'STAGE 01 · CLASSIC BBA', 2018, 0.06, '#38bdf8', 'GEAR 01 // FOUNDATION'],
-      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', 'STAGE 02 · TURBO ERP', 2021, 0.36, '#14b8a6', 'GEAR 02 // 99% ERP'],
-      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', 'STAGE 03 · PRINT GT', 2023, 0.67, '#f59e0b', 'GEAR 03 // DESIGN + GRN'],
-      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', 'STAGE 04 · AI HYPER', 2026, 0.94, '#e24a34', 'GEAR 04 // FULL-STACK + AI']
+      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', '2018 · CLASSIC BBA', 2018, 0.06, '#38bdf8', 'GEAR 01 // FOUNDATION'],
+      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', '2021 · TURBO ERP', 2021, 0.36, '#14b8a6', 'GEAR 02 // 99% ERP'],
+      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', '2023 · PRINT GT', 2023, 0.67, '#f59e0b', 'GEAR 03 // DESIGN + GRN'],
+      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', '2026 · AI HYPER', 2026, 0.94, '#e24a34', 'GEAR 04 // FULL-STACK + AI']
     ];
 
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -8052,7 +8059,7 @@ function renderStudioPortfolio(projects) {
         ]),
         panel('journey-era-row', [
           element('strong', { className: 'journey-odo-year', text: '2018', attrs: { 'data-journey-year': '' } }),
-          element('span', { className: 'journey-odo-mode', text: 'STAGE 01 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } })
+          element('span', { className: 'journey-odo-mode', text: '2018 · CLASSIC BBA', attrs: { 'data-journey-mode': '' } })
         ]),
         panel('journey-telemetry-grid', [
           panel('journey-stat-cell', [
@@ -8093,7 +8100,7 @@ function renderStudioPortfolio(projects) {
           analogHud
         ]),
         panel('journey-svg-wrap', [
-          panel('journey-runway-3d', [arcSvg]),
+          arcSvg,
           panel('journey-milestones', journeyMilestones.map(([year, title, summary, tag, yNum, stopT, stopColor, gearLabel], idx) => {
             const jCard = element('article', {
               className: `journey-card tilt-glare${idx === 0 ? ' is-active-stop' : ''}`,
@@ -8206,28 +8213,9 @@ function renderStudioPortfolio(projects) {
               panel('career-stage-head', [
                 panel('career-stage-pill', [
                   element('i', { className: 'profile-live-dot', attrs: { 'aria-hidden': 'true' } }),
-                  line('3D SCROLL CHOREOGRAPHY')
+                  line('SCROLL CHOREOGRAPHY')
                 ]),
-                panel('career-head-right', [
-                  panel('career-holo-cube-scene', [
-                    element('div', {
-                      className: 'career-holo-cube',
-                      attrs: { 'data-career-cube': '', 'aria-hidden': 'true' },
-                      children: [
-                        ['front', 'DEV · AI', '2024+'],
-                        ['right', '99% ERP', '21–24'],
-                        ['back', 'BBA + UX', '2018+'],
-                        ['left', 'ZOHO API', 'CRM'],
-                        ['top', '35 APPS', 'LIVE'],
-                        ['bottom', 'PRINT', 'DTP']
-                      ].map(([face, titleTxt, tagTxt]) => element('div', {
-                        className: `career-cube-face career-cube-face--${face}`,
-                        children: [element('strong', { text: titleTxt }), element('span', { text: tagTxt })]
-                      }))
-                    })
-                  ]),
-                  element('span', { className: 'career-stage-count', text: '01 / 03', attrs: { 'data-career-counter': '' } })
-                ])
+                element('span', { className: 'career-stage-count', text: '01 / 03', attrs: { 'data-career-counter': '' } })
               ]),
               panel('career-stage-focus', [
                 panel('career-focus-ring-wrap', [
@@ -8246,6 +8234,23 @@ function renderStudioPortfolio(projects) {
                   element('strong', { className: 'career-focus-title', text: 'Current Role · Dev, Gen AI & DTP Lead', attrs: { 'data-career-stage-title': '' } }),
                   element('p', { className: 'career-focus-sub', text: 'Public product showcase, internal CRM, Android callback companion, Zoho/Deluge APIs & print team lead.', attrs: { 'data-career-stage-sub': '' } })
                 ])
+              ]),
+              panel('career-flow-stage', [
+                panel('career-flow-head', [
+                  element('span', { className: 'career-flow-label', text: '01 · KUTTY ORIGIN RUN', attrs: { 'data-relay-label': '' } }),
+                  element('button', { className: 'career-relay-auto', text: '▶ Saga 01→06', attrs: { type: 'button', 'data-relay-auto': '', 'aria-pressed': 'true' } })
+                ]),
+                panel('career-flow-frame', [
+                  Object.assign(loopVideo('./flow-kutty-origin.mp4'), { className: 'career-flow-video' }),
+                  element('button', { className: 'career-flow-expand', text: '⤢', attrs: { type: 'button', 'data-relay-expand': '', 'aria-label': 'Open active Kutty Flow scene in side preview' } })
+                ]),
+                panel('career-relay-pills', [
+                  '01 Kid Run', '02 School', '03 BBA', '04 ERP/DTP', '05 AI Lead', '06 Portal'
+                ].map((lbl, idx) => element('button', {
+                  className: `career-relay-pill${idx === 0 ? ' is-relay-active' : ''}`,
+                  text: lbl,
+                  attrs: { type: 'button', 'data-relay-step': String(idx), 'aria-pressed': String(idx === 0) }
+                })), { role: 'group', 'aria-label': 'Select Kutty life relay Flow clip' })
               ]),
               panel('career-spine', [
                 element('span', { className: 'career-spine-rail', attrs: { 'aria-hidden': 'true' }, children: [
@@ -9538,9 +9543,137 @@ function attachTrendingShowcase(root, options = {}) {
     const stageSubEl = careerGrid.querySelector('[data-career-stage-sub]');
     const counterEl = careerGrid.querySelector('[data-career-counter]');
     const stageEl = careerGrid.querySelector('.career-sticky-stage');
-    const cubeEl = careerGrid.querySelector('[data-career-cube]');
     const topJumpBtn = careerGrid.querySelector('[data-career-top]');
     const streamEl = careerGrid.querySelector('.career-story-stream');
+
+    const relayVideo = careerGrid.querySelector('.career-flow-video');
+    const relayLabelEl = careerGrid.querySelector('[data-relay-label]');
+    const relayAutoBtn = careerGrid.querySelector('[data-relay-auto]');
+    const relayExpandBtn = careerGrid.querySelector('[data-relay-expand]');
+    const relayPills = [...careerGrid.querySelectorAll('[data-relay-step]')];
+
+    const relayStages = [
+      {
+        src: './flow-kutty-origin.mp4',
+        label: '01 · KUTTY ORIGIN RUN',
+        title: 'Starting the Morning Run',
+        desc: '6-year-old Kutty sprinting down the golden brick walkway toward the sunlit school archway.'
+      },
+      {
+        src: './flow-kutty-school.mp4',
+        label: '02 · SCHOOL STUDY -> TRACK',
+        title: 'From Classroom Sparks to Running Track',
+        desc: 'Studying open geometry books beside a spinning globe, closing up excitedly & dashing outside.'
+      },
+      {
+        src: './flow-kutty-college.mp4',
+        label: '03 · BBA COLLEGE -> CAREER',
+        title: 'Bodinayakanur Hills & Campus Analytics',
+        desc: 'Checking floating laptop graphs across green hills before breaking into a determined sprint forward.'
+      },
+      {
+        src: './flow-kutty-erp-print.mp4',
+        label: '04 · ERP 99% & CMYK PRINT',
+        title: 'Operations Precision & Print Production',
+        desc: 'Running dynamically past emerald 99% GRN stock shelves, Pantone swatches & CorelDRAW bezier pens.'
+      },
+      {
+        src: './flow-kutty-ai-lead.mp4',
+        label: '05 · GEN AI & FULL-STACK LEAD',
+        title: 'Tech Atrium Command & Hero Wave',
+        desc: 'Touching down on the cobalt pedestal surrounded by </>, CRM & AI starburst telemetry.'
+      },
+      {
+        src: './flow-kutty-portal.mp4',
+        label: '06 · RAINBOW PORTAL RELAY',
+        title: 'Infinite Evolution Sky-Bridge',
+        desc: 'Every chapter—books, college arch, art palette & sapphire coupe—flowing into the next breakthrough.'
+      }
+    ];
+
+    let activeRelay = 0;
+    let relayAuto = !reduced.matches;
+
+    function syncRelayUi(idx) {
+      const stageData = relayStages[idx] || relayStages[0];
+      if (relayLabelEl) relayLabelEl.textContent = stageData.label;
+      relayPills.forEach((btn, i) => {
+        const hit = i === idx;
+        btn.classList.toggle('is-relay-active', hit);
+        btn.setAttribute('aria-pressed', String(hit));
+      });
+    }
+
+    function setRelayStage(idx, { forcePlay = false } = {}) {
+      const next = ((idx % relayStages.length) + relayStages.length) % relayStages.length;
+      activeRelay = next;
+      const stageData = relayStages[next];
+      syncRelayUi(next);
+      if (relayVideo) {
+        relayVideo.loop = !relayAuto;
+        const curSrc = relayVideo.getAttribute('src') || '';
+        if (curSrc !== stageData.src) {
+          relayVideo.src = stageData.src;
+          relayVideo.load();
+        }
+        if ((forcePlay || !isPaused()) && !reduced.matches) {
+          relayVideo.play().catch(() => {});
+        }
+      }
+    }
+
+    if (relayVideo) {
+      relayVideo.loop = !relayAuto;
+      relayVideo.addEventListener('ended', () => {
+        if (relayAuto && !reduced.matches) {
+          setRelayStage(activeRelay + 1, { forcePlay: true });
+        }
+      }, { signal });
+      relayVideo.addEventListener('click', () => {
+        const st = relayStages[activeRelay];
+        window.__openFlowSidePreview?.({
+          src: st.src,
+          badge: `GOOGLE FLOW // ${st.label}`,
+          title: st.title,
+          desc: st.desc,
+          cta: 'Jump to Flow Theater ↑',
+          href: '#flow-reel'
+        });
+      }, { signal });
+    }
+
+    relayPills.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.relayStep || 0);
+        setRelayStage(idx, { forcePlay: true });
+      }, { signal });
+    });
+
+    if (relayAutoBtn) {
+      relayAutoBtn.setAttribute('aria-pressed', String(relayAuto));
+      relayAutoBtn.addEventListener('click', () => {
+        relayAuto = !relayAuto;
+        relayAutoBtn.setAttribute('aria-pressed', String(relayAuto));
+        relayAutoBtn.textContent = relayAuto ? '▶ Saga 01→06' : '↻ Single Loop';
+        if (relayVideo) relayVideo.loop = !relayAuto;
+      }, { signal });
+    }
+
+    if (relayExpandBtn) {
+      relayExpandBtn.addEventListener('click', () => {
+        const st = relayStages[activeRelay];
+        window.__openFlowSidePreview?.({
+          src: st.src,
+          badge: `GOOGLE FLOW // ${st.label}`,
+          title: st.title,
+          desc: st.desc,
+          cta: 'Jump to Flow Theater ↑',
+          href: '#flow-reel'
+        });
+      }, { signal });
+    }
+
+    syncRelayUi(0);
 
     const ringCirc = 226.2;
     if (stageArc) {
@@ -9608,12 +9741,6 @@ function attachTrendingShowcase(root, options = {}) {
       activeChapter = safeIdx;
       const meta = chapterMeta[safeIdx];
       if (stageEl) stageEl.dataset.activeChapter = String(safeIdx);
-      if (cubeEl) {
-        const cubeAngles = [['-12deg', '-22deg'], ['-10deg', '-112deg'], ['12deg', '-202deg']];
-        const [rx, ry] = cubeAngles[safeIdx] || cubeAngles[0];
-        cubeEl.style.setProperty('--cube-rx', rx);
-        cubeEl.style.setProperty('--cube-ry', ry);
-      }
       if (counterEl) counterEl.textContent = `0${safeIdx + 1} / 0${chapterMeta.length}`;
       if (ringValEl) ringValEl.textContent = meta.ringLabel;
       if (stageEraEl) stageEraEl.textContent = meta.era;
@@ -9665,6 +9792,8 @@ function attachTrendingShowcase(root, options = {}) {
         targetCard.classList.add('is-in-view');
         if (idx === 1) triggerKpiCountUp();
         setActiveChapter(idx);
+        const chapterRelayMap = [4, 3, 1];
+        setRelayStage(chapterRelayMap[idx] ?? 0, { forcePlay: true });
         targetCard.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
       }, { signal });
     });
@@ -9688,15 +9817,8 @@ function attachTrendingShowcase(root, options = {}) {
         }
       }, { threshold: 0.14 });
       careerCards.forEach(c => careerObserver.observe(c));
-      for (const pCard of root.querySelectorAll('.profile-pillar-card')) {
-        careerObserver.observe(pCard);
-      }
       syncCareerScroll();
     }
-  }
-  const pillarCardsAll = [...root.querySelectorAll('.profile-pillar-card')];
-  if (reduced.matches || typeof IntersectionObserver === 'undefined') {
-    pillarCardsAll.forEach(c => c.classList.add('is-in-view'));
   }
 
   // 5. Interactive Dual-Ring 3D Stack Galaxy + Constellation Canvas
@@ -10805,25 +10927,26 @@ function attachKuttyCompanion(root) {
   const signal = events.signal;
 
   const moods = [
-    ['hero', 'Hero Wave', './flow-avatar-hero.mp4', '#2244d6', 'HERO STAND', 'wave', 'Standing Hero greet — full portrait mode!'],
-    ['coding', 'Coding', './flow-coding.mp4', '#6d28d9', 'CODING LAB', 'code', 'Full-Stack coding on translucent cyan hologram laptop!'],
-    ['studio', 'AI Studio', './flow-studio-lead.mp4', '#d97706', 'AI STUDIO', 'spark', 'Directing holographic telemetry at the glass studio desk!'],
-    ['orbs', '3D Orbs', './flow-orbs.mp4', '#0d9488', 'TECH ORBS', 'orbit', 'Inspecting 3D stack & integration orbits!'],
-    ['car-stance', 'Coupe Pose', './flow-car-stance.mp4', '#2244d6', 'COUPE STANCE', 'bolt', 'Standing confidently beside Sapphire Sports Coupe!'],
+    ['hero', 'Hero', './flow-avatar-hero.mp4', '#2244d6', 'HERO STAND', 'wave', 'Standing Hero greet — full portrait mode!'],
+    ['origin', 'Kutty Run', './flow-kutty-origin.mp4', '#f59e0b', '01 · KUTTY RUN', 'bolt', 'Starting the morning run as little Kutty toward school!'],
+    ['school', 'School', './flow-kutty-school.mp4', '#0284c7', '02 · SCHOOL -> RUN', 'spark', 'Studying books beside the globe — sparking & sprinting to the next track!'],
+    ['college', 'College', './flow-kutty-college.mp4', '#10b981', '03 · BBA COLLEGE', 'orbit', 'Reviewing holographic campus analytics across hills, then sprinting onward!'],
+    ['erp', 'ERP/DTP', './flow-kutty-erp-print.mp4', '#0d9488', '04 · ERP & PRINT', 'cube', '99% GRN warehouse accuracy meeting CMYK print & vector mastery!'],
+    ['lead', 'AI Lead', './flow-kutty-ai-lead.mp4', '#6d28d9', '05 · AI & DEV LEAD', 'code', 'Gliding onto the AI atrium pedestal surrounded by code & dashboards!'],
+    ['portal', 'Portal', './flow-kutty-portal.mp4', '#e24a34', '06 · TIME PORTAL', 'star', 'Running the luminous rainbow sky-bridge trailed by every milestone portal!'],
     ['bike-arrive', 'Bike Stop', './flow-bike-arrive.mp4', '#e24a34', 'BIKE ARRIVAL', 'play', 'Plaza motorcycle arrival & balanced stop!'],
-    ['bike-ride', 'Bike Cruise', './flow-bike-ride.mp4', '#0284c7', 'BIKE CRUISE', 'cube', 'Smooth coastal highway motorcycle cruise!'],
-    ['thumbs', 'Finale', './flow-thumbs.mp4', '#059669', 'THUMBS UP', 'star', 'Ready for your next software, CRM, AI & design challenge!']
+    ['car-stance', 'Coupe', './flow-car-stance.mp4', '#2244d6', 'COUPE STANCE', 'bolt', 'Standing confidently beside Sapphire Sports Coupe!']
   ];
 
   const reactionMap = [
-    ['#studio-title', { tag: 'HERO', pose: 'wave', accent: '#2244d6', icon: 'bolt', mood: 'hero', msg: 'Tap character or ✦ Ask AI anytime!' }],
-    ['#flow-reel', { tag: 'FLOW SUITE', pose: 'play', accent: '#e24a34', icon: 'play', mood: 'coding', msg: 'Click any video or card for Side Preview Box ⤢' }],
-    ['#universe', { tag: '3D GALAXY', pose: 'orbit', accent: '#0d9488', icon: 'orbit', mood: 'orbs', msg: 'Inspecting holographic stack & tool orbits!' }],
-    ['#selected-work', { tag: 'WORKFLOWS', pose: 'focus', accent: '#6d28d9', icon: 'spark', mood: 'coding', msg: '4 live workflow architectures + interactive demos' }],
-    ['#profile', { tag: 'RÉSUMÉ', pose: 'car-stance', accent: '#2244d6', icon: 'code', mood: 'car-stance', msg: '3+ yrs Dev, Gen AI Lead & 99% GRN accuracy!' }],
-    ['#spotlight-wall', { tag: '3D WALL', pose: 'cube', accent: '#0284c7', icon: 'cube', mood: 'bike-arrive', msg: 'Click any screenshot to inspect 3 views on the side!' }],
-    ['#projects', { tag: '35 APPS', pose: 'coding', accent: '#2244d6', icon: 'code', mood: 'bike-ride', msg: 'Click any card image -> opens Side Preview Drawer ⤢' }],
-    ['#finale-credits', { tag: 'THANK YOU', pose: 'star', accent: '#e24a34', icon: 'star', mood: 'thumbs', msg: 'Ready to collaborate — replay Hero or Ask AI!' }]
+    ['#studio-title', { tag: 'HERO', pose: 'wave', accent: '#2244d6', icon: 'bolt', mood: 'hero', msg: 'Tap Kutty Life Relay pills below (Origin -> School -> College -> AI) or ✦ Ask AI!' }],
+    ['#flow-reel', { tag: 'FLOW SAGA', pose: 'play', accent: '#e24a34', icon: 'play', mood: 'origin', msg: 'Watch Kutty Run -> School -> BBA College -> AI Lead side-by-side!' }],
+    ['#universe', { tag: '3D GALAXY', pose: 'orbit', accent: '#0d9488', icon: 'orbit', mood: 'lead', msg: 'Inspecting holographic stack & tool orbits!' }],
+    ['#selected-work', { tag: 'WORKFLOWS', pose: 'focus', accent: '#6d28d9', icon: 'spark', mood: 'erp', msg: '4 live workflow architectures + interactive demos' }],
+    ['#profile', { tag: 'LIFE RELAY', pose: 'car-stance', accent: '#2244d6', icon: 'code', mood: 'school', msg: 'Scroll Experience & Education to watch the Kutty Flow Relay live!' }],
+    ['#spotlight-wall', { tag: '3D WALL', pose: 'cube', accent: '#0284c7', icon: 'cube', mood: 'portal', msg: 'Click any screenshot to inspect 3 views on the side!' }],
+    ['#projects', { tag: '35 APPS', pose: 'coding', accent: '#2244d6', icon: 'code', mood: 'college', msg: 'Click any card image -> opens Side Preview Drawer ⤢' }],
+    ['#finale-credits', { tag: 'MULTIVERSE', pose: 'star', accent: '#e24a34', icon: 'star', mood: 'portal', msg: 'Ready to build together — replay Hero or Ask AI!' }]
   ];
 
   function makeIcon(kind) {
