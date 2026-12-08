@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-Pb5fGDCD8Vw/GqcYpY40uF61BYzmFZ2q9IfKvE4WTUE='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-cAaIkxfv/qHvZ8B0ZP3JRAleJnZMBqIGJcMQI3iA1fE='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -91,6 +91,27 @@
       --soft: #eaf0ff;
       --shell: 73rem;
       font: 16px/1.58 var(--type-sans);
+    }
+    :root[data-theme='indigo'] {
+      --page: #f5f3ff;
+      --line: #d6cffc;
+      --accent: #5b21b6;
+      --accent-hover: #4c1d95;
+      --soft: #ede9fe;
+    }
+    :root[data-theme='emerald'] {
+      --page: #f0fbf7;
+      --line: #bfe8d7;
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --soft: #dcfce7;
+    }
+    :root[data-theme='sunset'] {
+      --page: #fff7f2;
+      --line: #f5d2c0;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --soft: #ffedd5;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; background: var(--page); color: var(--text); font-family: var(--type-sans); }
@@ -3273,17 +3294,111 @@
 }
 .universe-readout {
   margin: 1.2rem auto 0;
-  max-width: 52rem;
-  padding: .85rem 1.15rem;
-  border-radius: .8rem;
-  background: #10193abf;
-  border: 1px solid #ffffff26;
-  text-align: center;
+  max-width: 64rem;
+  padding: clamp(.95rem, 2vw, 1.25rem);
+  border-radius: .95rem;
+  background: linear-gradient(155deg, #0d1636de, #131f4bde);
+  border: 1px solid #ffffff29;
+  box-shadow: 0 18px 40px #060b2038;
   display: grid;
-  gap: .55rem;
+  gap: .95rem;
 }
-.universe-caption { font-size: .89rem; color: #dbe5fc; }
-.universe-matches { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.universe-readout--radar {
+  grid-template-columns: minmax(15rem, .92fr) minmax(0, 1.28fr);
+  align-items: center;
+  text-align: left;
+}
+.universe-radar-card {
+  padding: .68rem .78rem .52rem;
+  border-radius: .82rem;
+  border: 1px solid #3c54a866;
+  background: #09112bb8;
+  display: grid;
+  gap: .35rem;
+}
+.universe-radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.universe-radar-kicker {
+  color: #9cebe0;
+  font: 700 .58rem/1 var(--type-mono);
+  letter-spacing: .07em;
+}
+.universe-radar-score {
+  color: #ffba82;
+  font: 800 .66rem/1 var(--type-mono);
+}
+.universe-radar-svg {
+  display: block;
+  width: 100%;
+  max-width: 16.5rem;
+  height: auto;
+  margin-inline: auto;
+}
+.universe-radar-ring {
+  fill: none;
+  stroke: #ffffff24;
+  stroke-width: 1;
+}
+.universe-radar-spoke {
+  stroke: #ffffff22;
+  stroke-width: 1;
+}
+.universe-radar-label {
+  fill: #cbd5f5;
+  font: 700 8.8px/1 var(--type-mono);
+  letter-spacing: .02em;
+}
+.universe-radar-poly {
+  stroke: #5ce7d6;
+  stroke-width: 1.85;
+  stroke-linejoin: round;
+  transition: opacity .2s ease;
+}
+.universe-radar-dot {
+  fill: #ff9a83;
+  stroke: #09112b;
+  stroke-width: 1.5;
+}
+.universe-readout-info {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+}
+.universe-caption { font-size: .9rem; color: #dbe5fc; line-height: 1.5; }
+.universe-radar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+.universe-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
+  padding: .28rem .58rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff26;
+  background: #172556;
+  color: #dbe5fc;
+  font: 600 .66rem/1.1 var(--type-mono);
+  cursor: pointer;
+  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+.universe-stat-pill:hover, .universe-stat-pill.is-active-pill {
+  border-color: #5ce7d6;
+  background: #1e3578;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.universe-stat-pill strong { color: #5ce7d6; font-weight: 800; }
+.universe-matches { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .4rem; }
+@media (max-width: 52rem) {
+  .universe-readout--radar { grid-template-columns: 1fr; text-align: center; }
+  .universe-radar-stats, .universe-matches { justify-content: center; }
+}
 .universe-match-link {
   display: inline-flex;
   align-items: center;
@@ -3718,13 +3833,44 @@
   padding: .38rem .72rem;
   border-radius: 99px;
   border: 1px solid #7c3aed44;
-  background: linear-gradient(125deg, #2244d6, #7c3aed);
+  background: linear-gradient(125deg, var(--accent, #2244d6), #7c3aed);
   color: #ffffff;
   font: 700 .7rem/1 var(--type-mono);
   white-space: nowrap;
   cursor: pointer;
 }
 .hud-dock-ai:hover { background: #e24a34; border-color: #e24a34; }
+.hud-dock-passport {
+  padding: .34rem .58rem;
+  border-radius: 99px;
+  border: 1px solid #cfd8ef;
+  background: #f4f7ff;
+  color: #172352;
+  font: 700 .64rem/1 var(--type-mono);
+  white-space: nowrap;
+}
+.hud-dock-passport.is-complete {
+  background: #dcfce7;
+  border-color: #34d399;
+  color: #065f46;
+}
+.hud-dock-sound {
+  padding: .36rem .6rem;
+  border-radius: 99px;
+  border: 1px solid #cfd8ef;
+  background: #ffffff;
+  color: #172352;
+  font: 700 .66rem/1 var(--type-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.hud-dock-sound:hover { border-color: var(--accent, #2244d6); color: var(--accent, #2244d6); }
+.hud-dock-sound.is-sound-on {
+  background: #0f173c;
+  border-color: #5ce7d6;
+  color: #5ce7d6;
+}
 
 /* Light Frosted Ctrl+K Command Palette */
 .cmd-backdrop {
@@ -5240,6 +5386,42 @@ body::before {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: .32rem;
 }
+.kutty-story-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  padding: .34rem .48rem;
+  border-radius: .65rem;
+  background: #080e29c9;
+  border: 1px solid #3c54a866;
+}
+.kutty-scrub-step-btn {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  border-radius: 99px;
+  border: 1px solid #415dbb88;
+  background: #142254;
+  color: #ffffff;
+  font: 800 .88rem/1 var(--type-mono);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.kutty-scrub-step-btn:hover { background: var(--story-accent, #e24a34); transform: scale(1.06); }
+.kutty-story-scrubber {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--story-accent, #5ce7d6);
+  cursor: pointer;
+}
+.kutty-story-scrub-index {
+  color: #9cebe0;
+  font: 700 .64rem/1 var(--type-mono);
+  white-space: nowrap;
+  flex: none;
+}
 .kutty-story-pill {
   padding: .34rem .26rem;
   border-radius: .5rem;
@@ -5255,16 +5437,43 @@ body::before {
 }
 .kutty-story-pill:hover { border-color: #38bdf8; color: #ffffff; }
 .kutty-story-pill.is-active-pill {
-  background: linear-gradient(125deg, #2244d6, var(--story-accent, #7c3aed));
+  background: linear-gradient(125deg, var(--accent, #2244d6), var(--story-accent, #7c3aed));
   border-color: #ffffff77;
   color: #ffffff;
 }
 .kutty-story-stream {
+  position: relative;
+  padding-left: 1.45rem;
   display: grid;
   gap: 1.15rem;
   min-width: 0;
 }
+.kutty-story-stream::before {
+  content: '';
+  position: absolute;
+  left: .42rem;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 3px;
+  border-radius: 99px;
+  background: #d5dff4;
+}
+.kutty-story-stream::after {
+  content: '';
+  position: absolute;
+  left: .42rem;
+  top: 1.2rem;
+  width: 3px;
+  height: calc(100% - 2.4rem);
+  transform-origin: top center;
+  transform: scaleY(var(--story-rail-ratio, 0.16));
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--accent, #2244d6), #10b981, #e24a34);
+  box-shadow: 0 0 12px #2244d666;
+  transition: transform .2s ease-out;
+}
 .kutty-story-chapter {
+  position: relative;
   min-height: clamp(19rem, 42vh, 25rem);
   padding: clamp(1.15rem, 2.4vw, 1.65rem);
   border-radius: 1.02rem;
@@ -5277,6 +5486,26 @@ body::before {
   gap: .65rem;
   opacity: .56;
   transition: opacity .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease, transform .28s ease;
+}
+.kutty-story-chapter::before {
+  content: '';
+  position: absolute;
+  left: -1.48rem;
+  top: 50%;
+  width: .78rem;
+  height: .78rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border: 2.5px solid var(--chap-accent, #2244d6);
+  box-shadow: 0 0 0 3px var(--page, #f4f7fd);
+  z-index: 2;
+  transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.kutty-story-chapter.is-active-step::before {
+  background: var(--chap-accent, #2244d6);
+  transform: translateY(-50%) scale(1.22);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--chap-accent, #2244d6) 24%, transparent);
 }
 .kutty-story-chapter.is-active-step {
   opacity: 1;
@@ -5356,8 +5585,106 @@ body::before {
   .kutty-story-grid { grid-template-columns: 1fr; }
   .kutty-story-monitor { position: sticky; top: 4.1rem; z-index: 9; }
   .kutty-story-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kutty-story-stream { padding-left: 1.05rem; }
+  .kutty-story-stream::before, .kutty-story-stream::after { left: .26rem; }
+  .kutty-story-chapter::before { left: -1.12rem; width: .66rem; height: .66rem; }
   .kutty-story-chapter { min-height: 0; opacity: 1; }
   .kutty-story-facts { grid-template-columns: 1fr; }
+}
+
+/* Hero Constellation, Theme Mood Switcher & Surprise Demo Launcher */
+.portrait-opening {
+  position: relative;
+}
+.portrait-opening::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(34rem circle at var(--hx, 64%) var(--hy, 32%), color-mix(in srgb, var(--accent, #2244d6) 11%, transparent) 0%, transparent 62%);
+}
+.hero-constellation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .86;
+}
+.portrait-opening .portrait-layout {
+  position: relative;
+  z-index: 1;
+}
+.portrait-telemetry {
+  flex-wrap: wrap;
+}
+.hero-theme-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .28rem;
+  padding: .22rem .34rem;
+  border-radius: 99px;
+  border: 1px solid var(--line, #d6def2);
+  background: #ffffffcc;
+  backdrop-filter: blur(8px);
+}
+.hero-theme-pill {
+  padding: .24rem .54rem;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #334155;
+  font: 700 .62rem/1.1 var(--type-mono);
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease, transform .14s ease;
+}
+.hero-theme-pill:hover {
+  background: var(--soft, #eaf0ff);
+  color: var(--accent, #2244d6);
+  transform: translateY(-1px);
+}
+.hero-theme-pill.is-active-theme {
+  background: var(--accent, #2244d6);
+  color: #ffffff;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent, #2244d6) 32%, transparent);
+}
+.portrait-frame {
+  box-shadow:
+    0 24px 56px #0b143326,
+    0 0 0 2px color-mix(in srgb, var(--accent, #2244d6) 34%, #ffffff);
+}
+.catalog-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.catalog-search input {
+  flex: 1 1 13rem;
+}
+.catalog-surprise-btn {
+  padding: .62rem .96rem;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--accent, #2244d6) 45%, transparent);
+  background: linear-gradient(125deg, var(--accent, #2244d6), #7c3aed);
+  color: #ffffff;
+  font: 700 .78rem/1.1 var(--type-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent, #2244d6) 28%, transparent);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.catalog-surprise-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.06);
+}
+@media (max-width: 38rem) {
+  .hud-dock-passport, .hud-dock-sound { display: none; }
+  .hero-theme-bar { width: 100%; justify-content: center; }
+  .catalog-surprise-btn { width: 100%; text-align: center; }
 }
 
 /* Kutty Companion Avatar & Hollywood Cinema Landing Stage:
@@ -6468,6 +6795,31 @@ body::before {
       search.addEventListener('input', applyFilters);
       applyFilters();
 
+      let surpriseQueue = [];
+      const surpriseBtn = element('button', {
+        className: 'catalog-surprise-btn',
+        text: '🎲 Surprise Demo',
+        attrs: { type: 'button', 'data-surprise-demo': '' }
+      });
+      surpriseBtn.addEventListener('click', () => {
+        if (!projects.length) return;
+        if (!surpriseQueue.length) {
+          surpriseQueue = [...projects];
+          for (let i = surpriseQueue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [surpriseQueue[i], surpriseQueue[j]] = [surpriseQueue[j], surpriseQueue[i]];
+          }
+        }
+        const chosen = surpriseQueue.pop() || projects[0];
+        if (!chosen) return;
+        count.textContent = `Surprise launch: ${chosen.name} (${chosen.category}) · ${projects.length} apps`;
+        if (typeof window.__openSidePreview === 'function') {
+          window.__openSidePreview(chosen, 0);
+        } else {
+          location.hash = projectPath(chosen.slug);
+        }
+      });
+
       return element('section', {
         className: 'shell collection',
         attrs: { id: 'projects', 'aria-labelledby': 'projects-heading' },
@@ -6475,7 +6827,7 @@ body::before {
           element('div', { className: 'catalog-head', children: [
             heading(2, 'Project library', { id: 'projects-heading', tabindex: '-1' }),
             element('div', { className: 'catalog-search', children: [
-              element('label', { className: 'visually-hidden', text: 'Search projects', attrs: { for: search.id } }), search
+              element('label', { className: 'visually-hidden', text: 'Search projects', attrs: { for: search.id } }), search, surpriseBtn
             ] })
           ] }),
           element('div', { className: 'filter-bar', children: [
@@ -7686,6 +8038,30 @@ function renderStudioPortfolio(projects) {
           element('strong', { text: storyChapters[0].title, attrs: { 'data-story-stage-title': '' } }),
           element('span', { text: '0%', attrs: { 'data-story-pct': '' } })
         ]),
+        panel('kutty-story-scrub-row', [
+          element('button', {
+            className: 'kutty-scrub-step-btn',
+            text: '‹',
+            attrs: { type: 'button', 'data-story-step-dir': '-1', 'aria-label': 'Previous Kutty story chapter' }
+          }),
+          element('input', {
+            className: 'kutty-story-scrubber',
+            attrs: {
+              type: 'range',
+              min: '0',
+              max: String(storyChapters.length * 100 - 1),
+              value: '0',
+              'aria-label': 'Scrub through Kutty 6-chapter Flow journey',
+              'data-story-scrubber': ''
+            }
+          }),
+          element('button', {
+            className: 'kutty-scrub-step-btn',
+            text: '›',
+            attrs: { type: 'button', 'data-story-step-dir': '1', 'aria-label': 'Next Kutty story chapter' }
+          }),
+          element('span', { className: 'kutty-story-scrub-index', text: `01 / 0${storyChapters.length}`, attrs: { 'data-story-scrub-index': '' } })
+        ]),
         panel('kutty-story-pills', storyChapters.map((ch, idx) => element('button', {
           className: `kutty-story-pill${idx === 0 ? ' is-active-pill' : ''}`,
           text: ch.pill,
@@ -8043,6 +8419,101 @@ function renderStudioPortfolio(projects) {
       ['ai', 'Gen AI'],
       ['design', 'DTP & Print']
     ];
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const mkSvg = (tag, attrs = {}) => {
+      const node = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      return node;
+    };
+    const rCx = 130;
+    const rCy = 108;
+    const rMax = 68;
+    const axisAngles = Array.from({ length: 5 }, (_, i) => -Math.PI / 2 + (i * Math.PI * 2) / 5);
+    const axisLabels = [
+      ['Software', 'software'],
+      ['CRM / API', 'crm'],
+      ['Gen AI', 'ai'],
+      ['99% ERP', 'crm'],
+      ['DTP / Video', 'design']
+    ];
+    const radarPt = (idx, ratio) => {
+      const a = axisAngles[idx];
+      return [rCx + Math.cos(a) * rMax * ratio, rCy + Math.sin(a) * rMax * ratio];
+    };
+    const ptsStr = ratios => ratios.map((r, i) => radarPt(i, r).map(n => n.toFixed(1)).join(',')).join(' ');
+    const initRatios = [0.94, 0.96, 0.92, 0.99, 0.95];
+
+    const radarSvg = mkSvg('svg', {
+      class: 'universe-radar-svg',
+      viewBox: '0 0 260 216',
+      role: 'img',
+      'aria-label': '5-axis capability radar across Software, CRM and APIs, Gen AI, ERP Accuracy, and DTP Design'
+    });
+    const radarDefs = mkSvg('defs');
+    const radarGrad = mkSvg('linearGradient', { id: 'universeRadarGrad', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+    radarGrad.append(
+      mkSvg('stop', { offset: '0%', 'stop-color': '#5ce7d6', 'stop-opacity': '0.52' }),
+      mkSvg('stop', { offset: '55%', 'stop-color': '#818cf8', 'stop-opacity': '0.42' }),
+      mkSvg('stop', { offset: '100%', 'stop-color': '#ff9a83', 'stop-opacity': '0.48' })
+    );
+    radarDefs.append(radarGrad);
+    radarSvg.append(radarDefs);
+
+    for (const lvl of [0.34, 0.67, 1]) {
+      radarSvg.append(mkSvg('polygon', {
+        class: 'universe-radar-ring',
+        points: ptsStr([lvl, lvl, lvl, lvl, lvl])
+      }));
+    }
+    axisAngles.forEach((a, idx) => {
+      const [ex, ey] = radarPt(idx, 1);
+      const [lx, ly] = radarPt(idx, 1.24);
+      radarSvg.append(mkSvg('line', {
+        class: 'universe-radar-spoke',
+        x1: rCx,
+        y1: rCy,
+        x2: ex.toFixed(1),
+        y2: ey.toFixed(1)
+      }));
+      const lbl = mkSvg('text', {
+        class: 'universe-radar-label',
+        x: lx.toFixed(1),
+        y: (ly + 3).toFixed(1),
+        'text-anchor': Math.abs(Math.cos(a)) < 0.2 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end')
+      });
+      lbl.textContent = axisLabels[idx][0];
+      radarSvg.append(lbl);
+    });
+
+    const radarPoly = mkSvg('polygon', {
+      class: 'universe-radar-poly',
+      points: ptsStr(initRatios),
+      fill: 'url(#universeRadarGrad)',
+      'data-radar-poly': ''
+    });
+    radarSvg.append(radarPoly);
+
+    initRatios.forEach((ratio, idx) => {
+      const [px, py] = radarPt(idx, ratio);
+      radarSvg.append(mkSvg('circle', {
+        class: 'universe-radar-dot',
+        cx: px.toFixed(1),
+        cy: py.toFixed(1),
+        r: '3.6',
+        'data-radar-dot': String(idx)
+      }));
+    });
+
+    const radarStatChips = axisLabels.map(([name, domainKey], idx) => element('button', {
+      className: 'universe-stat-pill',
+      attrs: { type: 'button', 'data-radar-chip': domainKey, 'data-radar-idx': String(idx) },
+      children: [
+        element('span', { text: name }),
+        element('strong', { text: `${Math.round(initRatios[idx] * 100)}%`, attrs: { 'data-radar-val': String(idx) } })
+      ]
+    }));
+
     return element('section', {
       className: 'universe-band',
       attrs: { id: 'universe', 'aria-labelledby': 'universe-heading' },
@@ -8076,13 +8547,23 @@ function renderStudioPortfolio(projects) {
               ])
             ], { id: 'universeOrbitStage' })
           ]),
-          panel('universe-readout', [
-            element('p', {
-              className: 'universe-caption',
-              text: 'Select a tool to see the projects where I used it.',
-              attrs: { 'data-universe-caption': '', role: 'status', 'aria-live': 'polite' }
-            }),
-            panel('universe-matches', [], { 'data-universe-matches': '' })
+          panel('universe-readout universe-readout--radar', [
+            panel('universe-radar-card', [
+              panel('universe-radar-head', [
+                element('span', { className: 'universe-radar-kicker', text: '5-AXIS CAPABILITY RADAR' }),
+                element('strong', { className: 'universe-radar-score', text: 'OVERALL · 95%', attrs: { 'data-radar-summary': '' } })
+              ]),
+              radarSvg
+            ]),
+            panel('universe-readout-info', [
+              element('p', {
+                className: 'universe-caption',
+                text: 'Select a tool or domain to morph the 5-axis skill radar and jump straight to the matching projects.',
+                attrs: { 'data-universe-caption': '', role: 'status', 'aria-live': 'polite' }
+              }),
+              panel('universe-radar-stats', radarStatChips, { role: 'group', 'aria-label': 'Inspect radar capability pillar' }),
+              panel('universe-matches', [], { 'data-universe-matches': '' })
+            ])
           ])
         ])
       ]
@@ -9461,12 +9942,29 @@ function attachTrendingShowcase(root, options = {}) {
         }
       });
       storyStepCards.forEach((card, i) => card.classList.toggle('is-active-step', i === idx));
+      const storyStreamEl = storyStepCards[0]?.closest('.kutty-story-stream');
+      if (storyStreamEl) {
+        const railRatio = Math.max(0.08, Math.min(1, (idx + u) / Math.max(storyStepCards.length, 1)));
+        storyStreamEl.style.setProperty('--story-rail-ratio', railRatio.toFixed(3));
+      }
+      const storyMon = storyPills[0]?.closest('.kutty-story-monitor');
+      const storyScrubEl = storyMon?.querySelector('[data-story-scrubber]');
+      const storyIdxEl = storyMon?.querySelector('[data-story-scrub-index]');
+      if (storyScrubEl && !storyManualScrub) {
+        storyScrubEl.value = String(Math.max(0, Math.min(storyStepCards.length * 100 - 1, Math.round((idx + u) * 100 - 1))));
+      }
+      if (storyIdxEl) storyIdxEl.textContent = `0${idx + 1} / 0${storyStepCards.length}`;
       storyPills.forEach((pill, i) => {
         const hit = i === idx;
         pill.classList.toggle('is-active-pill', hit);
         pill.setAttribute('aria-pressed', String(hit));
       });
     }
+
+    let storyManualScrub = false;
+    const storyMonWrap = storyPills[0]?.closest('.kutty-story-monitor') || null;
+    const storyScrubInput = storyMonWrap?.querySelector('[data-story-scrubber]') || null;
+    const storyStepBtns = [...(storyMonWrap?.querySelectorAll('[data-story-step-dir]') || [])];
 
     function measureStoryScroll(isMoving) {
       const vh = Math.max(window.innerHeight, 1);
@@ -9534,6 +10032,37 @@ function attachTrendingShowcase(root, options = {}) {
         pulseKuttyStory?.();
       }, { signal });
     });
+
+    storyStepBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dir = Number(btn.dataset.storyStepDir || 0);
+        const nextIdx = Math.max(0, Math.min(storyStepCards.length - 1, activeStoryIdx + dir));
+        const targetCard = storyStepCards[nextIdx];
+        if (!targetCard) return;
+        targetCard.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'center' });
+        pulseKuttyStory?.();
+      }, { signal });
+    });
+
+    if (storyScrubInput) {
+      storyScrubInput.addEventListener('input', () => {
+        storyManualScrub = true;
+        const val = Math.max(0, Math.min(storyStepCards.length * 100 - 1, Number(storyScrubInput.value || 0)));
+        const idx = Math.min(storyStepCards.length - 1, Math.floor(val / 100));
+        const localU = Math.max(0.02, Math.min(0.98, (val % 100) / 100));
+        syncStoryHud(idx, localU, false);
+        const vid = storyVideos[idx];
+        if (vid) {
+          if (!vid.paused) try { vid.pause(); } catch {}
+          const dur = Number.isFinite(vid.duration) && vid.duration > 0.2 ? vid.duration : 4.0;
+          smoothSec = localU * dur;
+          if (!vid.seeking) try { vid.currentTime = smoothSec; } catch {}
+        }
+      }, { signal });
+      storyScrubInput.addEventListener('change', () => {
+        storyManualScrub = false;
+      }, { signal });
+    }
 
     const openStoryPreview = () => {
       const ch = storyChapters[activeStoryIdx] || storyChapters[0];
@@ -9799,9 +10328,46 @@ function attachTrendingShowcase(root, options = {}) {
   let accelValue = 0;
   let dockRef = null;
   let dockMeterEl = null;
+  let dockPassportEl = null;
+  let exploredSections = new Set(['#studio-title']);
   let dockAnchorsRef = [];
   let spyTargetsRef = [];
   let onGlobalAccelPulse = null;
+  let heroObserver = null;
+  let heroRaf = null;
+  let heroCanvasEl = null;
+  let themeBarEl = null;
+  let soundCtx = null;
+  let soundEnabled = false;
+
+  function playUiTone(kind = 'tick') {
+    if (!soundEnabled) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      if (!soundCtx) soundCtx = new AC();
+      if (soundCtx.state === 'suspended') soundCtx.resume().catch(() => {});
+      const now = soundCtx.currentTime;
+      const osc = soundCtx.createOscillator();
+      const gain = soundCtx.createGain();
+      const map = {
+        tick: [620, 740, 0.055],
+        theme: [523.25, 783.99, 0.09],
+        shift: [440, 587.33, 0.07],
+        spark: [659.25, 987.77, 0.11]
+      };
+      const [f1, f2, dur] = map[kind] || map.tick;
+      osc.type = kind === 'spark' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(f1, now);
+      osc.frequency.exponentialRampToValueAtTime(f2, now + dur);
+      gain.gain.setValueAtTime(0.032, now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(soundCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.01);
+    } catch {}
+  }
 
   function pushScrollAccel(magnitude) {
     pulseKuttyStory?.();
@@ -9827,6 +10393,13 @@ function attachTrendingShowcase(root, options = {}) {
     }
     for (const navA of document.querySelectorAll('.nav-links a[href^="#"]')) {
       navA.classList.toggle('is-nav-active', navA.getAttribute('href') === activeId);
+    }
+    exploredSections.add(activeId);
+    if (dockPassportEl) {
+      const done = Math.min(dockAnchorsRef.length, exploredSections.size);
+      const total = dockAnchorsRef.length;
+      dockPassportEl.textContent = done >= total ? `✓ ${done}/${total} EXPLORED` : `🧭 ${done}/${total}`;
+      dockPassportEl.classList.toggle('is-complete', done >= total);
     }
   }
 
@@ -10562,6 +11135,66 @@ function attachTrendingShowcase(root, options = {}) {
 
   let tiles = [];
   const coreEl = stage?.querySelector('.universe-core') || null;
+  const radarPoly = root.querySelector('[data-radar-poly]');
+  const radarDots = [...root.querySelectorAll('[data-radar-dot]')];
+  const radarValEls = [...root.querySelectorAll('[data-radar-val]')];
+  const radarSummaryEl = root.querySelector('[data-radar-summary]');
+  const radarChips = [...root.querySelectorAll('[data-radar-chip]')];
+  const radarAngles = Array.from({ length: 5 }, (_, i) => -Math.PI / 2 + (i * Math.PI * 2) / 5);
+  const radarDomainVectors = {
+    all: [0.94, 0.96, 0.92, 0.99, 0.95],
+    software: [0.99, 0.86, 0.89, 0.84, 0.72],
+    crm: [0.88, 0.99, 0.84, 0.99, 0.70],
+    ai: [0.91, 0.88, 0.99, 0.85, 0.86],
+    design: [0.76, 0.72, 0.90, 0.82, 0.99]
+  };
+  let radarCurrent = [...radarDomainVectors.all];
+  let radarTarget = [...radarDomainVectors.all];
+
+  function paintRadarGeometry() {
+    if (!radarPoly) return;
+    const pts = radarCurrent.map((r, i) => {
+      const a = radarAngles[i];
+      return [130 + Math.cos(a) * 68 * r, 108 + Math.sin(a) * 68 * r];
+    });
+    radarPoly.setAttribute('points', pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
+    radarDots.forEach((dot, i) => {
+      const p = pts[i];
+      if (!p) return;
+      dot.setAttribute('cx', p[0].toFixed(1));
+      dot.setAttribute('cy', p[1].toFixed(1));
+    });
+  }
+
+  function setRadarProfile(domainKey, tileBiasIdx = -1) {
+    const base = radarDomainVectors[domainKey] || radarDomainVectors.all;
+    radarTarget = base.map((v, i) => (i === tileBiasIdx ? 0.99 : v));
+    radarValEls.forEach((el, i) => {
+      el.textContent = `${Math.round((radarTarget[i] || 0) * 100)}%`;
+    });
+    const avg = Math.round((radarTarget.reduce((s, v) => s + v, 0) / radarTarget.length) * 100);
+    if (radarSummaryEl) {
+      const tag = domainKey === 'all' ? 'OVERALL' : domainKey.toUpperCase();
+      radarSummaryEl.textContent = `${tag} · ${avg}%`;
+    }
+    radarChips.forEach((chip, i) => {
+      const hit = domainKey !== 'all' && chip.dataset.radarChip === domainKey && (tileBiasIdx < 0 || tileBiasIdx === i);
+      chip.classList.toggle('is-active-pill', hit);
+    });
+    if (reduced.matches || !stageVisible) {
+      radarCurrent = [...radarTarget];
+      paintRadarGeometry();
+    }
+  }
+
+  radarChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const key = chip.dataset.radarChip || 'all';
+      const targetBtn = focusButtons.find(b => b.dataset.universeFocus === key);
+      targetBtn?.click();
+    }, { signal });
+  });
+
   if (stage) {
     if (coreEl && !coreEl.querySelector('.universe-core-emblem')) {
       const crest = createTechLogo('ai');
@@ -10584,6 +11217,8 @@ function attachTrendingShowcase(root, options = {}) {
         }
         for (const b of focusButtons) b.setAttribute('aria-pressed', String(b.dataset.universeFocus === domain));
         if (universeCaption) universeCaption.textContent = `${label}: ${note}`;
+        const domBias = { software: 0, crm: 1, ai: 2, design: 4 };
+        setRadarProfile(domain, domBias[domain] ?? -1);
         showUniverseMatches(keywords);
       }, { signal });
       stage.append(el);
@@ -10622,6 +11257,7 @@ function attachTrendingShowcase(root, options = {}) {
           item.el.classList.toggle('is-dimmed', domain !== 'all' && !match);
         }
         if (universeCaption) universeCaption.textContent = domainSummaries[domain] || domainSummaries.all;
+        setRadarProfile(domain);
         if (domain === 'all') showUniverseMatches([]);
         else {
           const domKeys = { software: ['python', 'react', 'kotlin'], crm: ['zoho', 'deluge', 'quote'], ai: ['ai', 'document', 'research'], design: ['scene', 'catalogue', 'design'] };
@@ -10842,6 +11478,15 @@ function attachTrendingShowcase(root, options = {}) {
   function frame() {
     rafId = null;
     const paused = isPaused();
+    let radarMoving = false;
+    for (let i = 0; i < radarCurrent.length; i++) {
+      const d = (radarTarget[i] ?? 0.9) - radarCurrent[i];
+      if (Math.abs(d) > 0.002) {
+        radarCurrent[i] += d * 0.14;
+        radarMoving = true;
+      }
+    }
+    if (radarMoving) paintRadarGeometry();
     if (!paused && stageVisible) {
       layoutOrbit(0.0048);
       drawConstellation(true);
@@ -10869,6 +11514,178 @@ function attachTrendingShowcase(root, options = {}) {
     }
     if (!reduced.matches) rafId = window.requestAnimationFrame(frame);
   }
+
+  // 5B. Hero Interactive Constellation Canvas & 4-Mood Theme Switcher
+  const heroOpening = root.querySelector('.portrait-opening');
+  const telemetryBar = heroOpening?.querySelector('.portrait-telemetry');
+  const themeSpecs = [
+    ['daylight', '☀ Daylight', 'rgba(34, 68, 214, 0.34)', 'rgba(226, 74, 52, 0.32)'],
+    ['indigo', '◈ Indigo', 'rgba(91, 33, 182, 0.38)', 'rgba(6, 182, 212, 0.36)'],
+    ['emerald', '⚡ Emerald', 'rgba(4, 120, 87, 0.36)', 'rgba(245, 158, 11, 0.34)'],
+    ['sunset', '🔥 Sunset', 'rgba(194, 65, 12, 0.38)', 'rgba(234, 88, 12, 0.34)']
+  ];
+  let activeThemeId = 'daylight';
+  try {
+    const saved = sessionStorage.getItem('vhenix-theme');
+    if (saved && themeSpecs.some(([id]) => id === saved)) activeThemeId = saved;
+  } catch {}
+  document.documentElement.dataset.theme = activeThemeId;
+
+  if (heroOpening && telemetryBar) {
+    const tBar = document.createElement('div');
+    tBar.className = 'hero-theme-bar';
+    tBar.setAttribute('role', 'group');
+    tBar.setAttribute('aria-label', 'Switch portfolio visual mood');
+    const tButtons = themeSpecs.map(([id, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `hero-theme-pill hero-theme-pill--${id}${id === activeThemeId ? ' is-active-theme' : ''}`;
+      b.dataset.themeChoice = id;
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String(id === activeThemeId));
+      b.addEventListener('click', () => {
+        activeThemeId = id;
+        document.documentElement.dataset.theme = id;
+        try { sessionStorage.setItem('vhenix-theme', id); } catch {}
+        tButtons.forEach(btn => {
+          const hit = btn.dataset.themeChoice === id;
+          btn.classList.toggle('is-active-theme', hit);
+          btn.setAttribute('aria-pressed', String(hit));
+        });
+        playUiTone('theme');
+      }, { signal });
+      return b;
+    });
+    tBar.append(...tButtons);
+    telemetryBar.append(tBar);
+    themeBarEl = tBar;
+
+    const hCanvas = document.createElement('canvas');
+    hCanvas.className = 'hero-constellation-canvas';
+    hCanvas.setAttribute('aria-hidden', 'true');
+    heroOpening.prepend(hCanvas);
+    heroCanvasEl = hCanvas;
+
+    const hCtx = hCanvas.getContext('2d');
+    const hCount = window.innerWidth < 640 ? 18 : 34;
+    const hNodes = Array.from({ length: hCount }, (_, idx) => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00042,
+      vy: (Math.random() - 0.5) * 0.00042,
+      r: 1.4 + (idx % 3) * 0.65
+    }));
+    let heroPtr = null;
+    let heroVisible = true;
+
+    const sizeHeroCanvas = () => {
+      const w = Math.max(heroOpening.clientWidth || 800, 1);
+      const h = Math.max(heroOpening.clientHeight || 520, 1);
+      if (hCanvas.width !== w || hCanvas.height !== h) {
+        hCanvas.width = w;
+        hCanvas.height = h;
+      }
+    };
+
+    const drawHeroField = move => {
+      if (!hCtx) return;
+      const w = hCanvas.width;
+      const h = hCanvas.height;
+      hCtx.clearRect(0, 0, w, h);
+      const spec = themeSpecs.find(s => s[0] === activeThemeId) || themeSpecs[0];
+      const primaryStroke = spec[2];
+      const accentStroke = spec[3];
+
+      const pts = [];
+      for (const n of hNodes) {
+        if (move) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0.02 || n.x > 0.98) n.vx *= -1;
+          if (n.y < 0.04 || n.y > 0.96) n.vy *= -1;
+        }
+        const px = n.x * w;
+        const py = n.y * h;
+        pts.push([px, py, n.r]);
+      }
+
+      const maxDist = w < 640 ? 92 : 138;
+      hCtx.lineWidth = 0.85;
+      for (let i = 0; i < pts.length; i++) {
+        const [x1, y1, r1] = pts[i];
+        hCtx.fillStyle = i % 3 === 0 ? accentStroke : primaryStroke;
+        hCtx.beginPath();
+        hCtx.arc(x1, y1, r1, 0, Math.PI * 2);
+        hCtx.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          const [x2, y2] = pts[j];
+          const dist = Math.hypot(x1 - x2, y1 - y2);
+          if (dist < maxDist) {
+            hCtx.strokeStyle = primaryStroke;
+            hCtx.globalAlpha = (1 - dist / maxDist) * 0.45;
+            hCtx.beginPath();
+            hCtx.moveTo(x1, y1);
+            hCtx.lineTo(x2, y2);
+            hCtx.stroke();
+          }
+        }
+        if (heroPtr) {
+          const pd = Math.hypot(x1 - heroPtr.x, y1 - heroPtr.y);
+          if (pd < 165) {
+            hCtx.strokeStyle = accentStroke;
+            hCtx.globalAlpha = (1 - pd / 165) * 0.72;
+            hCtx.beginPath();
+            hCtx.moveTo(x1, y1);
+            hCtx.lineTo(heroPtr.x, heroPtr.y);
+            hCtx.stroke();
+          }
+        }
+      }
+      hCtx.globalAlpha = 1;
+    };
+
+    const tickHero = () => {
+      heroRaf = null;
+      if (heroVisible && !reduced.matches) {
+        drawHeroField(true);
+        heroRaf = window.requestAnimationFrame(tickHero);
+      }
+    };
+
+    sizeHeroCanvas();
+    drawHeroField(false);
+    if (finePointer.matches && !reduced.matches) {
+      heroOpening.addEventListener('pointermove', ev => {
+        const r = heroOpening.getBoundingClientRect();
+        heroPtr = { x: ev.clientX - r.left, y: ev.clientY - r.top };
+        heroOpening.style.setProperty('--hx', `${((heroPtr.x / Math.max(r.width, 1)) * 100).toFixed(1)}%`);
+        heroOpening.style.setProperty('--hy', `${((heroPtr.y / Math.max(r.height, 1)) * 100).toFixed(1)}%`);
+      }, { signal, passive: true });
+      heroOpening.addEventListener('pointerleave', () => {
+        heroPtr = null;
+      }, { signal });
+    }
+    if (typeof IntersectionObserver !== 'undefined') {
+      heroObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          heroVisible = entry.isIntersecting;
+          if (heroVisible && !reduced.matches && heroRaf === null) {
+            heroRaf = window.requestAnimationFrame(tickHero);
+          }
+        }
+      }, { threshold: 0.03 });
+      heroObserver.observe(heroOpening);
+    } else if (!reduced.matches) {
+      heroRaf = window.requestAnimationFrame(tickHero);
+    }
+  }
+
+  root.addEventListener('click', ev => {
+    if (!soundEnabled) return;
+    if (ev.target?.closest?.('[data-surprise-demo]')) playUiTone('spark');
+    else if (ev.target?.closest?.('[data-universe-focus], [data-radar-chip], .orbit-tile')) playUiTone('tick');
+    else if (ev.target?.closest?.('[data-story-pill], [data-story-step-dir]')) playUiTone('shift');
+  }, { signal });
 
   // 6. Floating Bottom Scroll-Spy Dock & Ctrl+K / Cmd+K Quick Finder Palette
   const dockLinks = [
@@ -10911,11 +11728,30 @@ function attachTrendingShowcase(root, options = {}) {
   dockMeterLink.href = '#profile';
   dockMeterLink.textContent = '⚡ 36 KM/H · G1';
   dockMeterLink.setAttribute('aria-label', 'Live scroll speedometer: jump to Analog Chrono Journey');
-  dock.append(dockMeterLink, dockFindBtn, dockAiBtn);
+  const dockPassport = document.createElement('span');
+  dockPassport.className = 'hud-dock-passport';
+  dockPassport.setAttribute('data-passport', '');
+  dockPassport.textContent = `🧭 1/${dockAnchors.length}`;
+  const dockSoundBtn = document.createElement('button');
+  dockSoundBtn.type = 'button';
+  dockSoundBtn.className = 'hud-dock-sound';
+  dockSoundBtn.textContent = '🔇 SFX';
+  dockSoundBtn.setAttribute('aria-pressed', 'false');
+  dockSoundBtn.setAttribute('aria-label', 'Toggle subtle tactile UI sound effects');
+  dockSoundBtn.setAttribute('data-sound-toggle', '');
+  dockSoundBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    dockSoundBtn.setAttribute('aria-pressed', String(soundEnabled));
+    dockSoundBtn.classList.toggle('is-sound-on', soundEnabled);
+    dockSoundBtn.textContent = soundEnabled ? '🔊 SFX' : '🔇 SFX';
+    if (soundEnabled) playUiTone('spark');
+  }, { signal });
+  dock.append(dockMeterLink, dockPassport, dockSoundBtn, dockFindBtn, dockAiBtn);
   root.append(dock);
 
   dockRef = dock;
   dockMeterEl = dockMeterLink;
+  dockPassportEl = dockPassport;
   dockAnchorsRef = dockAnchors;
   spyTargetsRef = ['#studio-title', '#kutty-story', '#flow-reel', '#universe', '#selected-work', '#profile', '#projects']
     .map(sel => root.querySelector(sel))
@@ -11535,18 +12371,24 @@ function attachTrendingShowcase(root, options = {}) {
 
   return () => {
     events.abort();
+    heroObserver?.disconnect();
     journeyObserver?.disconnect();
     careerObserver?.disconnect();
     universeObserver?.disconnect();
     resizeObserver?.disconnect();
     for (const stopKeyed of keyedControllers) stopKeyed();
+    if (heroRaf !== null) window.cancelAnimationFrame(heroRaf);
     if (journeyRaf !== null) window.cancelAnimationFrame(journeyRaf);
     if (storyRaf !== null) window.cancelAnimationFrame(storyRaf);
     window.clearTimeout(storyIdleTimer);
     if (kpiRaf !== null) window.cancelAnimationFrame(kpiRaf);
     if (rafId !== null) window.cancelAnimationFrame(rafId);
     if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
+    try { soundCtx?.close?.(); } catch {}
+    soundEnabled = false;
     window.__openCmdWithQuery = null;
+    heroCanvasEl?.remove();
+    themeBarEl?.remove();
     dock.remove();
     cmdBackdrop.remove();
     aiBackdrop?.remove();
