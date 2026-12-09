@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-hpbCm+qGjWtceCxTPs9cTCdrG0fkdtvBcqIYzSBjBtQ='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-RIHrUEvRP/ufwVhGcLQYOz1yswDqsBIGp9B8FJF/Ots='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -114,7 +114,7 @@
       --soft: #ffedd5;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    html { scroll-behavior: auto; }
     body { margin: 0; background: var(--page); color: var(--text); font-family: var(--type-sans); }
     p, h1, h2, h3, ul, dl, dd { margin: 0; }
     h1, h2 { font-family: var(--type-display); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; }
@@ -959,10 +959,9 @@
   display: flex;
   justify-content: flex-end;
   padding: clamp(.65rem, 1.5vw, 1.15rem);
-  background: #0d142eb0;
-  backdrop-filter: blur(10px);
+  background: #0d142ed9;
   opacity: 0;
-  transition: opacity .22s ease;
+  transition: opacity .18s ease;
 }
 .side-preview-backdrop.is-open { opacity: 1; }
 .side-preview-drawer {
@@ -1030,8 +1029,7 @@
   height: 2.3rem;
   border-radius: 50%;
   border: 1px solid #ffffff66;
-  background: #101836cc;
-  backdrop-filter: blur(8px);
+  background: #101836eb;
   color: #ffffff;
   font-size: 1.35rem;
   line-height: 1;
@@ -1146,8 +1144,7 @@
   position: sticky;
   z-index: 20;
   top: 0;
-  background: #f8faffeb;
-  backdrop-filter: blur(18px);
+  background: #f8fafff7;
   border-color: #d6def2;
 }
 .scroll-progress {
@@ -1188,8 +1185,7 @@
 .studio-ticker {
   overflow: hidden;
   border-bottom: 1px solid #ddd6c7;
-  background: #ffffffbf;
-  backdrop-filter: blur(10px);
+  background: #fffffff2;
   padding-block: .86rem;
   mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
@@ -1405,7 +1401,6 @@
   .studio-scene[data-studio-active='true'] { opacity: var(--studio-opacity, 1); z-index: 1; }
   .studio-scene .studio-figure {
     transform: perspective(960px) translate3d(calc(var(--studio-direction, 0) * 86px), var(--studio-shift, 0px), 0) rotateY(calc(var(--studio-direction, 0) * -7deg)) scale(var(--studio-scale, 1));
-    filter: brightness(calc(.78 + var(--studio-light, 1) * .22));
   }
   .studio-scene-caption { position: absolute; inset: auto 1.1rem .95rem; display: none; justify-content: space-between; gap: 1rem; color: #cad8f0; font: 500 .74rem/1.2 var(--type-mono); }
   .studio-scene[data-studio-active='true'] .studio-scene-caption { display: flex; }
@@ -1572,8 +1567,7 @@
   padding: clamp(1.15rem, 2.6vw, 1.9rem);
   border: 1px solid var(--line);
   border-radius: .92rem;
-  background: #ffffffd9;
-  backdrop-filter: blur(8px);
+  background: #fffffff2;
   box-shadow: 0 12px 30px #1823480b;
 }
 .profile-card--experience {
@@ -1788,6 +1782,89 @@
   .wordmark { font-size: .71rem; }
   .nav-links { gap: .34rem; }
   .nav-links a { font-size: .65rem; }
+}
+
+.studio-real-stage {
+  width: 100%;
+  max-width: 44rem;
+  border-radius: .82rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--scene-accent, #5ce7d6) 44%, #3c4f82);
+  background: #0d1633;
+  box-shadow: 0 22px 46px #070d2699, 0 0 26px color-mix(in srgb, var(--scene-accent, #5ce7d6) 22%, transparent);
+}
+.studio-real-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #091026;
+  cursor: pointer;
+  overflow: hidden;
+}
+.studio-real-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform .22s ease;
+}
+.studio-real-frame:hover .studio-real-shot { transform: scale(1.015); }
+.studio-real-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .65rem;
+  padding: .52rem .78rem;
+  background: #131e42;
+  border-top: 1px solid #2b3e70;
+}
+.studio-real-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+.studio-real-dot {
+  padding: .24rem .52rem;
+  border-radius: 99px;
+  border: 1px solid #41568c;
+  background: #1b2a56;
+  color: #cbd5e1;
+  font: 650 .64rem/1.1 var(--type-mono);
+  cursor: pointer;
+}
+.studio-real-dot[aria-pressed='true'] {
+  background: var(--scene-accent, #59e7c2);
+  border-color: var(--scene-accent, #59e7c2);
+  color: #0b142c;
+}
+.studio-real-tech {
+  color: #93a7d1;
+  font: 650 .64rem/1 var(--type-mono);
+  margin-left: auto;
+}
+.studio-real-zoom {
+  padding: .28rem .64rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff38;
+  background: #ffffff14;
+  color: #ffffff;
+  font: 700 .65rem/1.1 var(--type-mono);
+  cursor: pointer;
+}
+.studio-real-zoom:hover { background: var(--scene-accent, #59e7c2); color: #0b142c; border-color: transparent; }
+
+.portrait-bgm-btn {
+  background: #0f173c;
+  border-color: #344788;
+  color: #f8fafc;
+}
+.portrait-bgm-btn:hover { background: #1e2d6b; color: #5ce7d6; }
+.portrait-bgm-btn.is-bgm-on {
+  background: linear-gradient(125deg, #059669, #0d9488);
+  border-color: #5ce7d6;
+  color: #ffffff;
+  box-shadow: 0 8px 20px #0d948844;
 }
 
 .portrait-opening {
@@ -2231,8 +2308,7 @@
   padding: .34rem .68rem .34rem .38rem;
   border-radius: 99px;
   border: 1px solid color-mix(in srgb, var(--chip-dot) 30%, #ffffff);
-  background: #fffffff0;
-  backdrop-filter: blur(12px);
+  background: #fffffff6;
   color: #141c35;
   font: 650 .69rem/1.2 var(--type-mono);
   white-space: nowrap;
@@ -3162,19 +3238,13 @@
   overflow: clip;
 }
 .universe-orbs-side video,
-.universe-orbs-side .flow-keyed-canvas {
+.universe-orbs-side .flow-clean-video {
   display: block;
   width: 100%;
   aspect-ratio: 9 / 14;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: .78rem;
-  background: transparent;
-}
-.universe-orbs-side .flow-keyed-source {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+  background: #0d1638;
 }
 .universe-orbs-cap {
   display: block;
@@ -3765,10 +3835,9 @@
   padding: .34rem .42rem;
   border-radius: 99px;
   border: 1px solid #d5ccb9;
-  background: #fffffff2;
-  backdrop-filter: blur(18px) saturate(1.3);
+  background: #fffffff8;
   box-shadow: 0 16px 38px #17235224, 0 2px 8px #17235212;
-  transition: opacity .28s ease, transform .28s cubic-bezier(.22, .85, .28, 1);
+  transition: opacity .2s ease, transform .2s cubic-bezier(.22, .85, .28, 1);
 }
 .hud-dock.is-shown {
   opacity: 1;
@@ -3872,6 +3941,23 @@
   border-color: #5ce7d6;
   color: #5ce7d6;
 }
+.hud-dock-bgm {
+  padding: .36rem .62rem;
+  border-radius: 99px;
+  border: 1px solid #cfd8ef;
+  background: #ffffff;
+  color: #172352;
+  font: 700 .66rem/1 var(--type-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+.hud-dock-bgm:hover { border-color: #059669; color: #059669; }
+.hud-dock-bgm.is-bgm-on {
+  background: linear-gradient(125deg, #059669, #0d9488);
+  border-color: #5ce7d6;
+  color: #ffffff;
+}
 
 /* Light Frosted Ctrl+K Command Palette */
 .cmd-backdrop {
@@ -3881,8 +3967,7 @@
   display: grid;
   place-items: start center;
   padding: clamp(3rem, 10vh, 6rem) 1rem 1rem;
-  background: #1723524d;
-  backdrop-filter: blur(8px);
+  background: #17235266;
 }
 .cmd-dialog {
   width: min(calc(100vw - 1.5rem), 40rem);
@@ -3979,8 +4064,7 @@
   gap: 1.6rem 2.5rem;
   padding: clamp(1.25rem, 2.8vw, 2.2rem);
   border-radius: 1rem;
-  background: #fffffff2;
-  backdrop-filter: blur(14px);
+  background: #fffffff8;
   border: 1px solid #ffffff;
   box-shadow: 0 18px 42px #141b3316;
 }
@@ -4044,19 +4128,15 @@
   overflow: visible;
 }
 .finale-avatar-video,
-.finale-avatar-wrap .flow-keyed-canvas {
+.finale-avatar-wrap .flow-clean-video {
   width: 100%;
   aspect-ratio: 9 / 14;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid #d5ddf2;
   display: block;
-  background: transparent;
-  filter: drop-shadow(0 16px 28px #1622522e);
-}
-.finale-avatar-wrap .flow-keyed-source {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+  background: #f8faff;
+  box-shadow: 0 14px 28px #16225222;
 }
 
 /* Built-In Vhenix AI Concierge Side Drawer + 3D Scroll Reveal + Conic Glow */
@@ -4165,12 +4245,12 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, 22px, -16px) rotateX(4.5deg) scale(.975);
-    transition: opacity .52s cubic-bezier(.16, 1, .3, 1), transform .58s cubic-bezier(.16, 1, .3, 1);
+    transform: translate3d(0, 12px, 0);
+    transition: opacity .22s cubic-bezier(.16, 1, .3, 1), transform .24s cubic-bezier(.16, 1, .3, 1);
   }
   [data-reveal][data-revealed='true'] {
     opacity: 1;
-    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 @media (max-width: 44rem) {
@@ -4271,8 +4351,7 @@
 }
 .portrait-opening { overflow: clip; }
 .portrait-chip {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px) saturate(1.4);
+  background: rgba(255, 255, 255, 0.96);
   border: 1.5px solid #ffffff;
   box-shadow:
     0 12px 28px #141d461f,
@@ -4298,9 +4377,8 @@
 .portrait-proof-item {
   position: relative;
   overflow: hidden;
-  backdrop-filter: blur(10px);
   box-shadow: 0 10px 26px #16225210;
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .portrait-proof-item::before {
   content: '';
@@ -5278,8 +5356,7 @@ body::before {
   padding: .22rem .34rem;
   border-radius: 99px;
   border: 1px solid var(--line, #d6def2);
-  background: #ffffffcc;
-  backdrop-filter: blur(8px);
+  background: #fffffff2;
 }
 .hero-theme-pill {
   padding: .24rem .54rem;
@@ -5341,14 +5418,14 @@ body::before {
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-prep] {
     opacity: 0;
-    transform: translate3d(0, 16px, 0) scale(.988);
+    transform: translate3d(0, 10px, 0);
     transition:
-      opacity .56s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
-      transform .62s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+      opacity .22s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+      transform .24s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
   }
   [data-scroll-prep].is-scroll-revealed {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 .portrait-reel-card {
@@ -5790,8 +5867,7 @@ body::before {
   padding: .52rem .75rem .56rem;
   border-radius: .86rem .86rem .2rem .86rem;
   border: 1px solid color-mix(in srgb, var(--kutty-accent) 30%, #ded7c9);
-  background: #fffffff4;
-  backdrop-filter: blur(18px) saturate(1.25);
+  background: #fffffff8;
   box-shadow: 0 14px 32px #1723521c;
   max-width: 15.6rem;
   margin-bottom: .28rem;
@@ -5940,7 +6016,7 @@ body::before {
   opacity: 1;
 }
 .kutty-mini-img {
-  display: none;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -6330,12 +6406,11 @@ body::before {
   padding: .34rem .72rem;
   border: 1px solid color-mix(in srgb, var(--road-stop-accent, #f8d8be) 58%, transparent);
   border-radius: 99px;
-  background: #191026d6;
-  backdrop-filter: blur(8px);
+  background: #191026ee;
   color: #fff3e3;
   font: 650 .68rem/1.2 var(--type-mono);
-  opacity: .88;
-  transition: opacity .2s ease, transform .2s ease, background-color .2s ease;
+  opacity: .92;
+  transition: opacity .16s ease, transform .16s ease, background-color .16s ease;
 }
 .kutty-road-scene:hover .kutty-road-scene-label {
   opacity: 1;
@@ -6736,8 +6811,7 @@ body::before {
   padding: .22rem .56rem;
   border: 1px solid color-mix(in srgb, var(--run-era-colour, #f4bc79) 68%, transparent);
   border-radius: 99px;
-  background: #171022eb;
-  backdrop-filter: blur(8px);
+  background: #171022f0;
   box-shadow: 0 8px 20px #07050fb0;
   color: var(--run-era-colour, #f4bc79);
   white-space: nowrap;
@@ -8295,6 +8369,7 @@ function renderStudioPortfolio(projects) {
           panel('portrait-actions', [
             element('button', { className: 'studio-button portrait-primary magnetic-cta', attrs: { type: 'button', 'data-studio-enter': '', 'aria-controls': 'selected-work' }, children: [line('Explore selected work'), line('↓', 'studio-arrow')] }),
             element('button', { className: 'studio-button portrait-ai-cta magnetic-cta', text: '✦ Ask Vhenix AI', attrs: { type: 'button', 'data-ai-open': '' } }),
+            element('button', { className: 'studio-button portrait-bgm-btn magnetic-cta', text: '♪ Play BGM', attrs: { type: 'button', 'data-bgm-toggle': '', 'aria-pressed': 'false', 'aria-label': 'Play or pause Aane Wala Star background music' } }),
             link(`All ${projects.length} projects →`, '#projects', 'portrait-directory'),
             link('Experience ↓', '#profile', 'portrait-directory')
           ]),
@@ -9574,7 +9649,56 @@ function renderStudioPortfolio(projects) {
   }
 
   function makeVisual(chapter) {
-    return panel('studio-figure', [chapter.preview(chapter.project)]);
+    const project = chapter.project;
+    let activeIdx = 0;
+    const shotSrc = idx => `./apps/${project.slug}-${idx + 1}.webp`;
+    const img = element('img', {
+      className: 'studio-real-shot',
+      attrs: {
+        src: shotSrc(0),
+        alt: `${project.name} live software screen`,
+        width: '1280',
+        height: '720',
+        loading: 'eager',
+        decoding: 'async'
+      }
+    });
+    const frame = panel('studio-real-frame', [img]);
+    frame.addEventListener('click', () => {
+      if (typeof window.__openSidePreview === 'function') window.__openSidePreview(project, activeIdx);
+    });
+    const viewLabels = ['Overview', 'Workflow', 'Mobile'];
+    const dots = [0, 1, 2].map(idx => {
+      const btn = element('button', {
+        className: 'studio-real-dot',
+        text: `0${idx + 1} · ${viewLabels[idx]}`,
+        attrs: { type: 'button', 'aria-pressed': String(idx === 0) }
+      });
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        activeIdx = idx;
+        img.src = shotSrc(idx);
+        dots.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+      });
+      return btn;
+    });
+    const zoomBtn = element('button', {
+      className: 'studio-real-zoom',
+      text: 'Side Preview ⤢',
+      attrs: { type: 'button', 'data-zoom-app': '' }
+    });
+    zoomBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (typeof window.__openSidePreview === 'function') window.__openSidePreview(project, activeIdx);
+    });
+    const bar = panel('studio-real-bar', [
+      panel('studio-real-dots', dots),
+      line(project.stack[0] || project.category, 'studio-real-tech'),
+      zoomBtn
+    ]);
+    return panel('studio-figure', [
+      panel('studio-real-stage', [frame, bar])
+    ]);
   }
 
   function windowFrame(anyClass, name, content) {
@@ -9789,7 +9913,7 @@ function renderKuttyRoad(projectCount) {
     const titleId = `kutty-road-heading-${index}`;
     const poster = `./kutty-road-${chapter.scene}.webp`;
     const motionCanvas = element('canvas', { className: 'kutty-road-motion', attrs: {
-      'data-road-frames': `./kutty-road-frames-${chapter.scene}.webp`, width: '560', height: '315'
+      'data-road-frames': `./kutty-road-frames-${chapter.scene}.webp`, width: '420', height: '236'
     } });
     const scene = element('button', {
       className: 'kutty-road-scene',
@@ -10078,7 +10202,7 @@ function attachKuttyRoad(section) {
       sheet.addEventListener('load', queue, { once: true, signal });
       sheet.src = scene.canvas.dataset.roadFrames;
     }
-    const frame = Math.min(47, Math.max(0, Math.floor(Math.max(0, Math.min(0.999, progress)) * 48)));
+    const frame = Math.min(23, Math.max(0, Math.floor(Math.max(0, Math.min(0.999, progress)) * 24)));
     if (!scene.sheet.complete || !scene.sheet.naturalWidth) return;
     scene.canvas.classList.add('is-live');
     if (scene.frame === frame) return;
@@ -10155,7 +10279,8 @@ function attachKuttyRoad(section) {
     if (smoothReach === null || motion.matches || rect.top > screen * 1.45) {
       smoothReach = targetReach;
     } else {
-      smoothReach += (targetReach - smoothReach) * 0.16;
+      smoothReach += (targetReach - smoothReach) * 0.46;
+      if (Math.abs(targetReach - smoothReach) < 1.1) smoothReach = targetReach;
     }
 
     const diff = targetReach - smoothReach;
@@ -10195,10 +10320,9 @@ function attachKuttyRoad(section) {
       document.body.dataset.kuttyEra = chapter.runner;
       if (wasSet && !motion.matches) {
         runner.classList.remove('is-morphing');
-        void runner.offsetWidth;
-        runner.classList.add('is-morphing');
+        requestAnimationFrame(() => runner.classList.add('is-morphing'));
         window.clearTimeout(morphTimer);
-        morphTimer = window.setTimeout(() => runner.classList.remove('is-morphing'), 520);
+        morphTimer = window.setTimeout(() => runner.classList.remove('is-morphing'), 280);
       }
       stops.forEach((stop, index) => {
         stop.dataset.current = String(index === active);
@@ -10228,8 +10352,8 @@ function attachKuttyRoad(section) {
         drawScene(scenes[index], (smoothReach - markerY[index] + halfSpan) / (2 * halfSpan));
       }
 
-      if (Math.abs(diff) > 0.38) {
-        settleFrames = 3;
+      if (Math.abs(diff) > 1.05) {
+        settleFrames = 1;
         frameId = requestAnimationFrame(paint);
       } else if (settleFrames > 0) {
         settleFrames--;
@@ -10418,8 +10542,8 @@ function attachStudioMotion(root) {
     }, { signal: controls.signal });
   }
 
-  // 3D Scroll-Triggered Card & Section Perspective Reveals
-  const revealEls = [...document.querySelectorAll('[data-reveal], .project-card')];
+  // 3D Scroll-Triggered Section Perspective Reveals (fast, zero card grid stagger lag)
+  const revealEls = [...document.querySelectorAll('[data-reveal]')];
   let revealObserver = null;
   if (revealEls.length) {
     if (preference.matches || typeof IntersectionObserver === 'undefined') {
@@ -10991,6 +11115,61 @@ function attachTrendingShowcase(root, options = {}) {
   let themeBarEl = null;
   let soundCtx = null;
   let soundEnabled = false;
+  let bgmAudio = null;
+  let bgmPlaying = false;
+
+  function syncBgmUi() {
+    for (const btn of document.querySelectorAll('[data-bgm-toggle]')) {
+      btn.setAttribute('aria-pressed', String(bgmPlaying));
+      btn.classList.toggle('is-bgm-on', bgmPlaying);
+      if (btn.classList.contains('hud-dock-bgm')) {
+        btn.textContent = bgmPlaying ? '♫ BGM On' : '♪ BGM';
+      } else {
+        btn.textContent = bgmPlaying ? '♫ Pause BGM' : '♪ Play BGM';
+      }
+    }
+  }
+
+  function toggleBgm() {
+    if (typeof Audio !== 'function') return;
+    if (!bgmAudio) {
+      bgmAudio = new Audio('./bgm-theme.mp3');
+      bgmAudio.loop = true;
+      bgmAudio.preload = 'none';
+      bgmAudio.volume = 0.42;
+      bgmAudio.addEventListener('ended', () => {
+        bgmPlaying = false;
+        syncBgmUi();
+      }, { signal });
+      bgmAudio.addEventListener('pause', () => {
+        bgmPlaying = false;
+        syncBgmUi();
+      }, { signal });
+      bgmAudio.addEventListener('play', () => {
+        bgmPlaying = true;
+        syncBgmUi();
+      }, { signal });
+    }
+    if (bgmAudio.paused) {
+      const p = bgmAudio.play();
+      bgmPlaying = true;
+      syncBgmUi();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          bgmPlaying = false;
+          syncBgmUi();
+        });
+      }
+    } else {
+      bgmAudio.pause();
+      bgmPlaying = false;
+      syncBgmUi();
+    }
+  }
+
+  root.addEventListener('click', ev => {
+    if (ev.target?.closest?.('[data-bgm-toggle]')) toggleBgm();
+  }, { signal });
 
   function playUiTone(kind = 'tick') {
     if (!soundEnabled) return;
@@ -11937,7 +12116,7 @@ function attachTrendingShowcase(root, options = {}) {
   }
 
   const ctx = canvas?.getContext('2d');
-  const particleCount = window.innerWidth < 640 ? 20 : 42;
+  const particleCount = window.innerWidth < 640 ? 12 : 22;
   const dots = Array.from({ length: particleCount }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -12132,20 +12311,27 @@ function attachTrendingShowcase(root, options = {}) {
     }
   }
 
-  function frame() {
+  let lastOrbitTick = 0;
+  function frame(now = 0) {
     rafId = null;
+    if (document.hidden || !stageVisible) return;
+    if (now && lastOrbitTick && (now - lastOrbitTick) < 36) {
+      if (!reduced.matches) rafId = window.requestAnimationFrame(frame);
+      return;
+    }
+    lastOrbitTick = now;
     const paused = isPaused();
     let radarMoving = false;
     for (let i = 0; i < radarCurrent.length; i++) {
       const d = (radarTarget[i] ?? 0.9) - radarCurrent[i];
       if (Math.abs(d) > 0.002) {
-        radarCurrent[i] += d * 0.14;
+        radarCurrent[i] += d * 0.2;
         radarMoving = true;
       }
     }
     if (radarMoving) paintRadarGeometry();
     if (!paused && stageVisible) {
-      layoutOrbit(0.0048);
+      layoutOrbit(0.0075);
       drawConstellation(true);
     }
     if (!reduced.matches && stageVisible) rafId = window.requestAnimationFrame(frame);
@@ -12224,12 +12410,12 @@ function attachTrendingShowcase(root, options = {}) {
     heroCanvasEl = hCanvas;
 
     const hCtx = hCanvas.getContext('2d');
-    const hCount = window.innerWidth < 640 ? 18 : 34;
+    const hCount = window.innerWidth < 640 ? 12 : 20;
     const hNodes = Array.from({ length: hCount }, (_, idx) => ({
       x: Math.random(),
       y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00042,
-      vy: (Math.random() - 0.5) * 0.00042,
+      vx: (Math.random() - 0.5) * 0.00058,
+      vy: (Math.random() - 0.5) * 0.00058,
       r: 1.4 + (idx % 3) * 0.65
     }));
     let heroPtr = null;
@@ -12301,10 +12487,14 @@ function attachTrendingShowcase(root, options = {}) {
       hCtx.globalAlpha = 1;
     };
 
-    const tickHero = () => {
+    let lastHeroTick = 0;
+    const tickHero = (now = 0) => {
       heroRaf = null;
-      if (heroVisible && !reduced.matches) {
-        drawHeroField(true);
+      if (heroVisible && !reduced.matches && !document.hidden) {
+        if (!lastHeroTick || (now - lastHeroTick) >= 40) {
+          lastHeroTick = now;
+          drawHeroField(true);
+        }
         heroRaf = window.requestAnimationFrame(tickHero);
       }
     };
@@ -12403,7 +12593,15 @@ function attachTrendingShowcase(root, options = {}) {
     dockSoundBtn.textContent = soundEnabled ? '🔊 SFX' : '🔇 SFX';
     if (soundEnabled) playUiTone('spark');
   }, { signal });
-  dock.append(dockMeterLink, dockPassport, dockSoundBtn, dockFindBtn, dockAiBtn);
+  const dockBgmBtn = document.createElement('button');
+  dockBgmBtn.type = 'button';
+  dockBgmBtn.className = 'hud-dock-bgm';
+  dockBgmBtn.textContent = '♪ BGM';
+  dockBgmBtn.setAttribute('aria-pressed', 'false');
+  dockBgmBtn.setAttribute('aria-label', 'Play or pause Aane Wala Star BGM');
+  dockBgmBtn.setAttribute('data-bgm-toggle', '');
+  dock.append(dockMeterLink, dockPassport, dockBgmBtn, dockSoundBtn, dockFindBtn, dockAiBtn);
+  syncBgmUi();
   root.append(dock);
 
   dockRef = dock;
@@ -12859,146 +13057,30 @@ function attachTrendingShowcase(root, options = {}) {
 
   const keyedControllers = [];
   function mountKeyedFlowVideo(container, vid) {
-    if (!container || !vid || reduced.matches) return;
-    vid.preload = 'auto';
-    vid.classList.add('flow-keyed-source');
-    const outCanvas = document.createElement('canvas');
-    outCanvas.className = 'flow-keyed-canvas';
-    outCanvas.setAttribute('aria-hidden', 'true');
-    const outCtx = outCanvas.getContext('2d', { willReadFrequently: true });
-    if (!outCtx) {
-      vid.classList.remove('flow-keyed-source');
+    if (!container || !vid) return;
+    vid.preload = 'metadata';
+    vid.classList.add('flow-clean-video');
+    if (reduced.matches) {
+      vid.pause();
       return;
     }
-
-    const workCanvas = document.createElement('canvas');
-    const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
-    if (!workCtx) {
-      vid.classList.remove('flow-keyed-source');
-      return;
-    }
-
-    container.insertBefore(outCanvas, vid);
-
-    let active = false;
-    let raf = null;
-    let lastDraw = 0;
-    let drewOnce = false;
-    let queue = new Int32Array(0);
-    let visited = new Uint8Array(0);
-
-    function renderSingleFrame() {
-      if (vid.readyState < 2) return false;
-      const vw = vid.videoWidth || 280;
-      const vh = vid.videoHeight || 435;
-      const w = Math.min(vw, 240);
-      const h = Math.max(1, Math.round(w * (vh / vw)));
-      if (workCanvas.width !== w || workCanvas.height !== h) {
-        workCanvas.width = w;
-        workCanvas.height = h;
-        outCanvas.width = w;
-        outCanvas.height = h;
-        queue = new Int32Array(w * h);
-        visited = new Uint8Array(w * h);
-      }
-      try {
-        workCtx.drawImage(vid, 0, 0, w, h);
-        const frame = workCtx.getImageData(0, 0, w, h);
-        const d = frame.data;
-        visited.fill(0);
-        let head = 0;
-        let tail = 0;
-        const floorRow = Math.floor(h * 0.87);
-        const isBg = idx => {
-          const p = idx * 4;
-          const r = d[p];
-          const g = d[p + 1];
-          const b = d[p + 2];
-          const mx = Math.max(r, g, b);
-          const mn = Math.min(r, g, b);
-          const cy = (idx / w) | 0;
-          if (cy >= floorRow && mn >= 178 && (mx - mn) <= 22) return true;
-          return mx >= 216 && mn >= 200 && (mx - mn) <= 34;
-        };
-        const seed = idx => {
-          if (!visited[idx] && isBg(idx)) {
-            visited[idx] = 1;
-            queue[tail++] = idx;
-          }
-        };
-        for (let x = 0; x < w; x++) {
-          seed(x);
-          seed((h - 1) * w + x);
-        }
-        for (let y = 1; y < h - 1; y++) {
-          seed(y * w);
-          seed(y * w + (w - 1));
-        }
-        while (head < tail) {
-          const cur = queue[head++];
-          d[cur * 4 + 3] = 0;
-          const cx = cur % w;
-          const cy = (cur / w) | 0;
-          if (cx > 0) seed(cur - 1);
-          if (cx + 1 < w) seed(cur + 1);
-          if (cy > 0) seed(cur - w);
-          if (cy + 1 < h) seed(cur + w);
-        }
-        for (let idx = 0; idx < w * h; idx++) {
-          if (visited[idx]) continue;
-          const p = idx * 4;
-          const avg = (d[p] + d[p + 1] + d[p + 2]) / 3;
-          const cx = idx % w;
-          const cy = (idx / w) | 0;
-          const edgeBg = (cx > 0 && visited[idx - 1]) || (cx + 1 < w && visited[idx + 1]) || (cy > 0 && visited[idx - w]) || (cy + 1 < h && visited[idx + w]);
-          if (edgeBg && avg >= 170) d[p + 3] = Math.min(d[p + 3], 80);
-        }
-        outCtx.putImageData(frame, 0, 0);
-        drewOnce = true;
-        return true;
-      } catch {
-        vid.classList.remove('flow-keyed-source');
-        return false;
-      }
-    }
-
-    function drawFrame(now) {
-      raf = null;
-      if (!active || vid.paused || vid.ended || vid.readyState < 2) {
-        if (!drewOnce) renderSingleFrame();
-        if (active) raf = window.requestAnimationFrame(drawFrame);
-        return;
-      }
-      if (now - lastDraw >= 32 || !drewOnce) {
-        lastDraw = now;
-        renderSingleFrame();
-      }
-      if (active) raf = window.requestAnimationFrame(drawFrame);
-    }
-
-    vid.addEventListener('loadeddata', renderSingleFrame, { signal, once: true });
-    if (vid.readyState >= 2) renderSingleFrame();
-
     const obs = typeof IntersectionObserver !== 'undefined'
       ? new IntersectionObserver(entries => {
         for (const entry of entries) {
-          active = entry.isIntersecting;
-          if (active && raf === null) raf = window.requestAnimationFrame(drawFrame);
+          if (entry.isIntersecting) {
+            const p = vid.play?.();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            vid.pause?.();
+          }
         }
-      }, { threshold: 0.02 })
+      }, { threshold: 0.05 })
       : null;
     if (obs) obs.observe(container);
-    else {
-      active = true;
-      raf = window.requestAnimationFrame(drawFrame);
-    }
-
     keyedControllers.push(() => {
-      active = false;
       obs?.disconnect();
-      if (raf !== null) window.cancelAnimationFrame(raf);
-      outCanvas.remove();
-      vid.classList.remove('flow-keyed-source');
+      vid.pause?.();
+      vid.classList.remove('flow-clean-video');
     });
   }
 
@@ -13027,7 +13109,7 @@ function attachTrendingShowcase(root, options = {}) {
   mountKeyedFlowVideo(fAvatarWrap, fAvatarVid);
 
   let revealObserver = null;
-  const revealNodes = [...root.querySelectorAll('.bento-side-card, .studio-step, .journey-card, .career-chapter-card, .edu-item-card, .pillar-card, .project-card')];
+  const revealNodes = [...root.querySelectorAll('.bento-side-card, .studio-step, .journey-card, .career-chapter-card, .edu-item-card, .pillar-card')];
   if (!reduced.matches && typeof IntersectionObserver !== 'undefined' && revealNodes.length) {
     const vhNow = Math.max(window.innerHeight || 800, 1);
     revealObserver = new IntersectionObserver(entries => {
@@ -13039,7 +13121,7 @@ function attachTrendingShowcase(root, options = {}) {
       }
     }, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
     revealNodes.forEach((node, idx) => {
-      node.style.setProperty('--reveal-delay', `${Math.min(240, (idx % 4) * 55)}ms`);
+      node.style.setProperty('--reveal-delay', `${Math.min(110, (idx % 3) * 35)}ms`);
       const rect = node.getBoundingClientRect();
       if (rect.top > vhNow * 0.96) {
         node.setAttribute('data-scroll-prep', '');
@@ -13066,6 +13148,8 @@ function attachTrendingShowcase(root, options = {}) {
     if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
     try { soundCtx?.close?.(); } catch {}
     soundEnabled = false;
+    try { bgmAudio?.pause?.(); if (bgmAudio) bgmAudio.src = ''; } catch {}
+    bgmPlaying = false;
     window.__openCmdWithQuery = null;
     heroCanvasEl?.remove();
     themeBarEl?.remove();
@@ -13360,14 +13444,6 @@ function attachKuttyCompanion(root) {
   groundShadow.setAttribute('aria-hidden', 'true');
   const frame = document.createElement('div');
   frame.className = 'kutty-avatar-frame';
-  const miniVideo = buildFlowVideo('./flow-avatar-hero.mp4', 'kutty-mini-video-source', true);
-  const KEY_W = 144;
-  const KEY_H = 256;
-  const miniCanvas = document.createElement('canvas');
-  miniCanvas.className = 'kutty-mini-canvas';
-  miniCanvas.width = KEY_W;
-  miniCanvas.height = KEY_H;
-  miniCanvas.setAttribute('aria-hidden', 'true');
   const miniImg = document.createElement('img');
   miniImg.className = 'kutty-mini-img';
   miniImg.src = './kutty-avatar.webp';
@@ -13375,91 +13451,13 @@ function attachKuttyCompanion(root) {
   miniImg.width = 183;
   miniImg.height = 520;
   miniImg.decoding = 'async';
-  frame.append(miniCanvas, miniImg);
-
-  const offCanvas = document.createElement('canvas');
-  offCanvas.width = KEY_W;
-  offCanvas.height = KEY_H;
-  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
-  const keyCtx = miniCanvas.getContext('2d');
-  const totalPx = KEY_W * KEY_H;
-  const visitedMask = new Uint8Array(totalPx);
-  const floodQueue = new Int32Array(totalPx);
+  frame.append(miniImg);
   let keyRaf = null;
-  let lastKeyTick = 0;
-
-  function renderKeyedAvatarFrame(now) {
-    if (events.signal.aborted) {
-      keyRaf = null;
-      return;
-    }
-    if (!reduced.matches && offCtx && keyCtx && companion.classList.contains('is-visible') && miniVideo.readyState >= 2) {
-      if (now - lastKeyTick >= 30) {
-        lastKeyTick = now;
-        offCtx.drawImage(miniVideo, 0, 0, KEY_W, KEY_H);
-        const imgData = offCtx.getImageData(0, 0, KEY_W, KEY_H);
-        const d = imgData.data;
-        visitedMask.fill(0);
-        let head = 0;
-        let tail = 0;
-
-        const isStudioBg = idx => {
-          const o = idx * 4;
-          const r = d[o], g = d[o + 1], b = d[o + 2];
-          const maxc = r > g ? (r > b ? r : b) : (g > b ? g : b);
-          const minc = r < g ? (r < b ? r : b) : (g < b ? g : b);
-          const luma = (r * 77 + g * 150 + b * 29) >> 8;
-          return luma >= 208 && (maxc - minc) <= 30;
-        };
-
-        for (let x = 0; x < KEY_W; x++) {
-          if (isStudioBg(x)) { visitedMask[x] = 1; floodQueue[tail++] = x; }
-          const bot = (KEY_H - 1) * KEY_W + x;
-          if (!visitedMask[bot] && isStudioBg(bot)) { visitedMask[bot] = 1; floodQueue[tail++] = bot; }
-        }
-        for (let y = 1; y < KEY_H - 1; y++) {
-          const left = y * KEY_W;
-          if (!visitedMask[left] && isStudioBg(left)) { visitedMask[left] = 1; floodQueue[tail++] = left; }
-          const right = left + KEY_W - 1;
-          if (!visitedMask[right] && isStudioBg(right)) { visitedMask[right] = 1; floodQueue[tail++] = right; }
-        }
-
-        while (head < tail) {
-          const cur = floodQueue[head++];
-          d[cur * 4 + 3] = 0;
-          const cx = cur % KEY_W;
-          const cy = (cur - cx) / KEY_W;
-          if (cx > 0) { const n = cur - 1; if (!visitedMask[n] && isStudioBg(n)) { visitedMask[n] = 1; floodQueue[tail++] = n; } }
-          if (cx + 1 < KEY_W) { const n = cur + 1; if (!visitedMask[n] && isStudioBg(n)) { visitedMask[n] = 1; floodQueue[tail++] = n; } }
-          if (cy > 0) { const n = cur - KEY_W; if (!visitedMask[n] && isStudioBg(n)) { visitedMask[n] = 1; floodQueue[tail++] = n; } }
-          if (cy + 1 < KEY_H) { const n = cur + KEY_W; if (!visitedMask[n] && isStudioBg(n)) { visitedMask[n] = 1; floodQueue[tail++] = n; } }
-        }
-
-        for (let idx = KEY_W + 1; idx < totalPx - KEY_W - 1; idx++) {
-          if (visitedMask[idx]) continue;
-          if (visitedMask[idx - 1] || visitedMask[idx + 1] || visitedMask[idx - KEY_W] || visitedMask[idx + KEY_W]) {
-            const o = idx * 4;
-            const r = d[o], g = d[o + 1], b = d[o + 2];
-            const maxc = r > g ? (r > b ? r : b) : (g > b ? g : b);
-            const minc = r < g ? (r < b ? r : b) : (g < b ? g : b);
-            const luma = (r * 77 + g * 150 + b * 29) >> 8;
-            if (luma >= 180 && (maxc - minc) <= 38) {
-              d[o + 3] = Math.max(24, Math.min(220, Math.round((234 - luma) * 3.8)));
-            }
-          }
-        }
-        keyCtx.putImageData(imgData, 0, 0);
-        if (!miniCanvas.classList.contains('is-ready')) miniCanvas.classList.add('is-ready');
-      }
-    }
-    keyRaf = window.requestAnimationFrame(renderKeyedAvatarFrame);
-  }
-  keyRaf = window.requestAnimationFrame(renderKeyedAvatarFrame);
 
   const badge = document.createElement('span');
   badge.className = 'kutty-reaction-badge';
   badge.append(makeIcon('bolt'));
-  avatarBtn.append(groundShadow, frame, miniVideo, badge);
+  avatarBtn.append(groundShadow, frame, badge);
   cornerRow.append(aiTrigger, avatarBtn);
   companion.append(bubble, cornerRow);
   root.append(companion);
@@ -13491,9 +13489,6 @@ function attachKuttyCompanion(root) {
     stopShatterLoop();
     companion.classList.add('is-visible');
     syncAvatarReaction();
-    if (!reduced.matches && !window.workflowPreviewsPaused) {
-      miniVideo.play().catch(() => {});
-    }
     if (!introStage) return;
     introStage.classList.add('is-leaving');
     removeTimer = window.setTimeout(() => {
@@ -13740,18 +13735,14 @@ function attachKuttyCompanion(root) {
     launchIntroStage();
   } else {
     companion.classList.add('is-visible');
-    if (!reduced.matches && !window.workflowPreviewsPaused) {
-      miniVideo.play().catch(() => {});
-    }
   }
 
   let popTimer = null;
   function triggerPop() {
     companion.classList.remove('is-popping');
-    void companion.offsetWidth;
-    companion.classList.add('is-popping');
+    window.requestAnimationFrame(() => companion.classList.add('is-popping'));
     window.clearTimeout(popTimer);
-    popTimer = window.setTimeout(() => companion.classList.remove('is-popping'), 480);
+    popTimer = window.setTimeout(() => companion.classList.remove('is-popping'), 320);
   }
 
   let currentKey = '';
