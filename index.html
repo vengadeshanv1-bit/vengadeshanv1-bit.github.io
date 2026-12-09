@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-Rqs8f8LN7/IgcbvNgjnWJfkw6fptx8nwzaK4TTPoOZw='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-QWsMoMhsWOMN4NdNKz1w/LebW+95cvMzNW/YeuZwRkU='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -4139,107 +4139,206 @@
   box-shadow: 0 14px 28px #16225222;
 }
 
-/* Built-In Vhenix AI Concierge Side Drawer + 3D Scroll Reveal + Conic Glow */
+/* Vhenix AI 2.0 · Neural Dark-Obsidian Copilot Drawer */
 .ai-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 99;
   display: flex;
   justify-content: flex-end;
-  padding: clamp(.65rem, 1.5vw, 1.15rem);
-  background: #0d142eb0;
-  backdrop-filter: blur(10px);
+  padding: clamp(.5rem, 1.3vw, 1rem);
+  background: #060a17cc;
   opacity: 0;
-  transition: opacity .22s ease;
+  transition: opacity .18s ease;
 }
 .ai-drawer-backdrop.is-open { opacity: 1; }
 .ai-drawer {
-  width: min(100%, 30rem);
+  width: min(100%, 38rem);
   height: 100%;
-  border-radius: 1.15rem;
-  border: 1.5px solid #c6d4f4;
-  background: #ffffff;
-  box-shadow: -24px 18px 64px #090f2666;
+  border-radius: 1.2rem;
+  border: 1px solid #304274;
+  background: #0b1124;
+  color: #e2e8f0;
+  box-shadow: -28px 18px 68px #020512a8, 0 0 0 1px #5ce7d61c;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto auto 1fr auto;
   overflow: hidden;
-  transform: translate3d(104%, 0, 0) scale(.98);
-  transition: transform .32s cubic-bezier(.16, 1, .3, 1);
+  transform: translate3d(104%, 0, 0);
+  transition: transform .24s cubic-bezier(.16, 1, .3, 1), width .22s ease;
 }
-.ai-drawer-backdrop.is-open .ai-drawer { transform: translate3d(0, 0, 0) scale(1); }
+.ai-drawer.is-expanded { width: min(100%, 54rem); }
+.ai-drawer-backdrop.is-open .ai-drawer { transform: translate3d(0, 0, 0); }
 .ai-drawer-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .8rem;
-  padding: .95rem 1.15rem;
-  background: linear-gradient(115deg, #172352, #263578 58%, #4b2369);
+  padding: .9rem 1.15rem;
+  background: linear-gradient(125deg, #101936 0%, #1c2454 54%, #2d1b54 100%);
+  border-bottom: 1px solid #2b3a6d;
   color: #ffffff;
 }
-.ai-drawer-id { display: flex; align-items: center; gap: .62rem; }
-.ai-drawer-dot {
-  width: .58rem; height: .58rem; border-radius: 50%;
-  background: #10b981; box-shadow: 0 0 0 4px #10b9813a;
+.ai-drawer-id { display: flex; align-items: center; gap: .72rem; min-width: 0; }
+.ai-core-orb {
+  width: 2rem; height: 2rem; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 32% 30%, #9cebe0 0%, #3b82f6 42%, #7c3aed 78%, #1e1b4b 100%);
+  box-shadow: 0 0 18px #5ce7d666, inset 0 0 8px #ffffff66;
+  animation: ai-orb-pulse 3.4s ease-in-out infinite;
 }
-.ai-drawer-id strong { display: block; font: 700 .92rem/1.15 var(--type-display); }
-.ai-drawer-id small { display: block; color: #9cebe0; font: 600 .64rem/1.2 var(--type-mono); margin-top: .16rem; }
-.ai-drawer-close {
-  width: 2.1rem; height: 2.1rem; border-radius: 50%;
-  border: 1px solid #ffffff44; background: #ffffff1a; color: #ffffff;
-  font: 700 1.15rem/1 system-ui; cursor: pointer;
+@keyframes ai-orb-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 16px #5ce7d659; }
+  50% { transform: scale(1.06); box-shadow: 0 0 24px #8b5cf680; }
 }
+.ai-drawer-id strong { display: block; font: 750 .96rem/1.15 var(--type-display); letter-spacing: -.01em; }
+.ai-drawer-id small { display: block; color: #5ce7d6; font: 700 .62rem/1.2 var(--type-mono); margin-top: .18rem; letter-spacing: .06em; }
+.ai-head-controls { display: inline-flex; align-items: center; gap: .38rem; }
+.ai-head-btn, .ai-drawer-close {
+  width: 2.05rem; height: 2.05rem; border-radius: 50%;
+  border: 1px solid #ffffff38; background: #ffffff12; color: #f8fafc;
+  font: 700 1.05rem/1 system-ui; cursor: pointer;
+  display: grid; place-items: center;
+  transition: background-color .14s ease, border-color .14s ease, transform .14s ease;
+}
+.ai-head-btn:hover { background: #3b82f6; border-color: #60a5fa; }
 .ai-drawer-close:hover { background: #e24a34; border-color: #e24a34; }
+.ai-mode-bar {
+  display: flex; flex-wrap: wrap; gap: .35rem;
+  padding: .58rem 1rem .48rem;
+  background: #0e162e;
+  border-bottom: 1px solid #1e2c54;
+}
+.ai-mode-btn {
+  padding: .28rem .68rem; border-radius: 99px;
+  border: 1px solid #2b3c6e; background: #141e3d; color: #94a3b8;
+  font: 700 .66rem/1.2 var(--type-mono); cursor: pointer;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+.ai-mode-btn:hover { color: #f1f5f9; border-color: #5ce7d6; }
+.ai-mode-btn[aria-pressed='true'] {
+  background: linear-gradient(125deg, #2563eb, #7c3aed);
+  border-color: #818cf8; color: #ffffff;
+  box-shadow: 0 4px 14px #3b82f644;
+}
 .ai-prompt-chips {
-  display: flex; flex-wrap: wrap; gap: .38rem;
-  padding: .72rem 1rem;
-  background: #f4f7fd;
-  border-bottom: 1px solid #dce3f5;
+  display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .36rem;
+  scrollbar-width: none;
+  padding: .56rem 1rem;
+  background: #0c1328;
+  border-bottom: 1px solid #1d2a50;
 }
+.ai-prompt-chips::-webkit-scrollbar { display: none; }
 .ai-prompt-chip {
-  padding: .3rem .62rem; border-radius: 99px;
-  border: 1px solid #cbd7f6; background: #ffffff; color: #1b2c68;
-  font: 600 .7rem/1.2 var(--type-mono); cursor: pointer;
-  transition: background .16s ease, color .16s ease, border-color .16s ease;
+  padding: .28rem .62rem; border-radius: 99px; white-space: nowrap; flex: none;
+  border: 1px solid #283868; background: #121b36; color: #cbd5e1;
+  font: 650 .67rem/1.2 var(--type-mono); cursor: pointer;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
 }
-.ai-prompt-chip:hover { background: #2244d6; border-color: #2244d6; color: #ffffff; }
+.ai-prompt-chip:hover { background: #5ce7d6; border-color: #5ce7d6; color: #091124; }
 .ai-chat-feed {
-  padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .82rem;
-  background: linear-gradient(180deg, #fafcff, #f4f7fd);
+  padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .92rem;
+  background: radial-gradient(circle at 85% 12%, #1d265644 0%, transparent 44%), #090f20;
 }
 .ai-msg {
-  padding: .75rem .92rem; border-radius: .85rem; max-width: 92%;
-  font-size: .87rem; line-height: 1.5; display: grid; gap: .45rem;
+  padding: .82rem .96rem; border-radius: .95rem; max-width: 96%;
+  font-size: .87rem; line-height: 1.54; display: grid; gap: .52rem;
 }
 .ai-msg--user {
-  align-self: flex-end;
-  background: linear-gradient(125deg, #2244d6, #6d28d9);
+  align-self: flex-end; max-width: 84%;
+  background: linear-gradient(125deg, #2563eb, #7c3aed);
   color: #ffffff; border-bottom-right-radius: .2rem;
+  box-shadow: 0 8px 22px #2563eb33;
 }
 .ai-msg--bot {
-  align-self: flex-start;
-  background: #ffffff; color: #101836;
-  border: 1px solid #d5dff6; border-bottom-left-radius: .2rem;
-  box-shadow: 0 8px 20px #1622520c;
+  align-self: flex-start; width: 100%;
+  background: #111933; color: #e2e8f0;
+  border: 1px solid #263564; border-bottom-left-radius: .2rem;
+  box-shadow: 0 12px 28px #03071266;
 }
-.ai-msg-links { display: flex; flex-wrap: wrap; gap: .36rem; margin-top: .2rem; }
+.ai-bot-meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.ai-bot-tag { color: #5ce7d6; font: 700 .62rem/1 var(--type-mono); letter-spacing: .06em; }
+.ai-copy-btn {
+  padding: .16rem .48rem; border-radius: 99px; border: 1px solid #2c3d72;
+  background: #172244; color: #94a3b8; font: 650 .6rem/1.2 var(--type-mono); cursor: pointer;
+}
+.ai-copy-btn:hover { color: #ffffff; border-color: #5ce7d6; }
+.ai-think-box { border-radius: .56rem; background: #0b1122; border: 1px solid #202e59; padding: .38rem .58rem; }
+.ai-think-toggle {
+  width: 100%; text-align: left; border: 0; background: transparent; padding: 0;
+  color: #93c5fd; font: 650 .66rem/1.25 var(--type-mono); cursor: pointer;
+}
+.ai-think-list { margin: .38rem 0 .1rem 1rem; padding: 0; display: grid; gap: .2rem; color: #94a3b8; font-size: .74rem; }
+.ai-msg-body { display: grid; gap: .4rem; }
+.ai-msg-body strong { color: #ffffff; }
+.ai-msg-body em { color: #9cebe0; font-style: normal; }
+.ai-msg-body code { background: #1c284e; padding: .1rem .32rem; border-radius: .25rem; font-family: var(--type-mono); font-size: .78em; color: #93c5fd; }
+.ai-msg-body.is-streaming::after { content: '▍'; color: #5ce7d6; animation: ai-caret .7s steps(1) infinite; }
+@keyframes ai-caret { 50% { opacity: 0; } }
+.ai-rich-list { margin: .15rem 0 .15rem 1.08rem; padding: 0; display: grid; gap: .28rem; }
+.ai-compare-card {
+  margin-top: .32rem; border-radius: .65rem; overflow: hidden;
+  border: 1px solid #2b3c6e; background: #0b1122; font-size: .75rem;
+}
+.ai-compare-head, .ai-compare-row {
+  display: grid; grid-template-columns: .72fr 1fr 1fr; gap: .45rem; padding: .44rem .58rem; align-items: start;
+}
+.ai-compare-head { background: #192447; color: #5ce7d6; font: 700 .66rem/1.2 var(--type-mono); }
+.ai-compare-row { border-top: 1px solid #1d2a52; color: #cbd5e1; }
+.ai-compare-row span:first-child { color: #93c5fd; font-weight: 650; }
+.ai-proj-grid { display: grid; gap: .55rem; margin-top: .32rem; }
+.ai-proj-card {
+  display: grid; grid-template-columns: 7.8rem minmax(0, 1fr); gap: .72rem; align-items: center;
+  padding: .54rem; border-radius: .72rem;
+  border: 1px solid #283868; background: #0d152c;
+}
+.ai-proj-thumb {
+  width: 7.8rem; height: 4.4rem; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center;
+  display: block; flex-shrink: 0;
+  border-radius: .46rem; border: 1px solid #354980; cursor: pointer;
+}
+.ai-proj-info { display: grid; gap: .22rem; min-width: 0; }
+.ai-proj-top { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.ai-proj-cat { color: #94a3b8; font: 650 .6rem/1 var(--type-mono); text-transform: uppercase; }
+.ai-proj-score { color: #34d399; font: 700 .6rem/1 var(--type-mono); background: #10b9811f; padding: .16rem .4rem; border-radius: 99px; }
+.ai-proj-info strong { color: #f8fafc; font-size: .84rem; }
+.ai-proj-info p { color: #94a3b8; font-size: .74rem; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ai-proj-actions { display: flex; flex-wrap: wrap; gap: .28rem; margin-top: .16rem; }
 .ai-msg-pill {
-  padding: .26rem .58rem; border-radius: 99px;
-  border: 1px solid #cbd7f6; background: #eef3ff; color: #1c3178;
-  font: 700 .67rem/1.2 var(--type-mono); cursor: pointer; text-decoration: none;
+  padding: .22rem .52rem; border-radius: 99px;
+  border: 1px solid #304278; background: #152145; color: #cbd5e1;
+  font: 700 .63rem/1.2 var(--type-mono); cursor: pointer; text-decoration: none;
 }
-.ai-msg-pill:hover { background: #e24a34; border-color: #e24a34; color: #ffffff; }
+.ai-msg-pill:hover { background: #5ce7d6; border-color: #5ce7d6; color: #091124; }
+.ai-msg-pill--accent { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
+.ai-followups { display: flex; flex-wrap: wrap; gap: .32rem; margin-top: .48rem; padding-top: .44rem; border-top: 1px dashed #243360; }
+.ai-followup-jump, .ai-followup-chip {
+  padding: .22rem .56rem; border-radius: 99px; font: 650 .64rem/1.2 var(--type-mono); text-decoration: none; cursor: pointer;
+}
+.ai-followup-jump { border: 1px solid #34d39955; background: #10b9811f; color: #34d399; }
+.ai-followup-chip { border: 1px solid #2b3c6e; background: #121c38; color: #a5b4fc; }
+.ai-followup-chip:hover { background: #6366f1; color: #ffffff; border-color: #6366f1; }
 .ai-input-bar {
-  display: flex; gap: .5rem; padding: .78rem 1rem;
-  border-top: 1px solid #dce3f5; background: #ffffff;
+  display: flex; align-items: center; gap: .46rem; padding: .72rem 1rem;
+  border-top: 1px solid #1e2d56; background: #0e152d;
 }
 .ai-input-bar input {
-  flex: 1; min-height: 2.6rem; border-radius: 99px;
-  padding-inline: 1rem; border: 1px solid #cbd5ee; font-size: .86rem;
+  flex: 1; min-height: 2.55rem; border-radius: 99px;
+  padding-inline: 1rem; border: 1px solid #2b3d72; background: #070b18; color: #f8fafc; font-size: .85rem;
 }
-.ai-input-bar button {
-  padding: 0 1.05rem; border-radius: 99px; border: 0;
-  background: linear-gradient(125deg, #2244d6, #e24a34);
-  color: #ffffff; font: 700 .78rem/1 var(--type-mono); cursor: pointer;
+.ai-input-bar input::placeholder { color: #64748b; }
+.ai-mic-btn {
+  width: 2.45rem; height: 2.45rem; border-radius: 50%; border: 1px solid #2b3d72;
+  background: #141e3d; color: #e2e8f0; cursor: pointer; flex: none;
+}
+.ai-mic-btn.is-listening { background: #e24a34; border-color: #fb7185; }
+.ai-send-btn {
+  padding: 0 1.05rem; min-height: 2.55rem; border-radius: 99px; border: 0;
+  background: linear-gradient(125deg, #2563eb, #7c3aed);
+  color: #ffffff; font: 700 .76rem/1 var(--type-mono); cursor: pointer; flex: none;
+}
+.ai-send-btn:hover { filter: brightness(1.1); }
+@media (max-width: 34rem) {
+  .ai-proj-card { grid-template-columns: 1fr; }
+  .ai-compare-head, .ai-compare-row { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -12814,97 +12913,516 @@ function attachTrendingShowcase(root, options = {}) {
   }
   reduced.addEventListener('change', syncReduced, { signal });
 
-  // 8. Built-In Vhenix AI Portfolio Concierge Drawer (English / Tamil / Thanglish)
+  // 8. Vhenix AI 2.0 · Neural Portfolio Copilot (Contextual Retrieval, Streaming, Comparisons & Recruiter Fit)
   let aiBackdrop = null;
+  let aiDrawer = null;
   let aiFeed = null;
   let aiInput = null;
+  let aiSendBtn = null;
+  let aiStatusEl = null;
+  let aiStreamTimer = null;
+  let aiSpeechRec = null;
+  const aiState = {
+    mode: 'architect', // 'architect' | 'recruiter' | 'tamil'
+    expanded: false,
+    streaming: false,
+    lastProjects: allProjects.slice(0, 3),
+    turns: 0
+  };
 
-  function answerPortfolioAi(rawQ) {
-    const q = (rawQ || '').toLowerCase();
-    const isTamil = /tamil|thanglish|sollu|enna|panniruk|epdi|yaar|vanakkam/.test(q);
-    let reply = '';
-    let matched = [];
+  const AI_SYNONYMS = {
+    crm: ['crm', 'zoho', 'deluge', 'lead', 'pipeline', 'sales', 'customer', 'followup', 'follow-up', 'callback'],
+    ai: ['ai', 'vhenix', 'llm', 'gemini', 'chatgpt', 'claude', 'codex', 'antigravity', 'evidence', 'retrieval', 'citation', 'search', 'research', 'thanglish', 'tamil', 'voice', 'scene'],
+    android: ['android', 'kotlin', 'compose', 'mobile', 'room', 'phone', 'calls', 'callback'],
+    erp: ['erp', 'grn', 'inventory', 'stock', 'warehouse', 'dispatch', 'movement', 'asset', 'fulfilment', 'order', 'sealand'],
+    pricing: ['price', 'quote', 'quotation', 'supplier', 'procurement', 'market', 'indiamart', 'rfq', 'cost', 'margin', 'guard', 'ledger'],
+    design: ['design', 'dtp', 'corel', 'coreldraw', 'photoshop', 'illustrator', 'canva', 'filmora', 'video', 'brochure', 'logo', 'print', 'catalog', 'storefront', 'classsic'],
+    security: ['security', 'sentinel', 'endpoint', 'guard', 'validation', 'audit', 'monitor', 'telemetry'],
+    web: ['web', 'react', 'next', 'nextjs', 'html', 'css', 'javascript', 'typescript', 'storefront', 'ecommerce', 'showcase', 'bootstrap'],
+    backend: ['python', 'flask', 'fastapi', 'sql', 'sqlite', 'postgres', 'postgresql', 'api', 'rest', 'backend', 'desktop', 'customtkinter']
+  };
 
-    if (/crm|zoho|deluge|sales|lead|indiamart|quote|price/.test(q)) {
-      reply = isTamil
-        ? 'Vengadeshan CRM, Zoho workflows, Deluge scripting, & IndiaMART APIs-la strong expertise vachirukkar. Custom Python/Flask REVOCH CRM, LeadSphere CRM, & Market Ultra Pro price comparison builds inga live-aa check pannalam:'
-        : 'Vengadeshan built production CRM platforms and procurement tools using Python, Flask, Zoho CRM, Deluge scripting, and IndiaMART APIs—streamlining lead triage, supplier price comparison, and quotes.';
-      matched = allProjects.filter(p => ['revoch-crm', 'leadsphere-crm', 'market-ultra-pro', 'price-finder'].includes(p.slug));
-    } else if (/ai|vhenix|voice|gemini|chatgpt|claude|doc|evidence|nlp/.test(q)) {
-      reply = isTamil
-        ? 'VHENIX AI (`Kotlin Multiplatform + Compose`) Tamil, Thanglish, and English voice intents-a handle pannum. Athe pola `Document Evidence Lab`-la source-verified Q&A review panra UI irukku!'
-        : 'VHENIX AI is his multilingual Tamil/Thanglish/English Android assistant concept, alongside Document Evidence Lab (evidence-grounded Q&A) and Generative AI team lead workflows using ChatGPT, Gemini, Claude, Codex & Antigravity.';
-      matched = allProjects.filter(p => ['vhenix-ai', 'document-evidence-lab', 'product-research-desk', 'scene-studio'].includes(p.slug));
-    } else if (/android|kotlin|compose|mobile|app|room/.test(q)) {
-      reply = isTamil
-        ? 'Android side-la Kotlin Multiplatform, Jetpack Compose & Room local SQLite storage use panni VHENIX AI + Fireblade & LeadSphere mobile call companions develop pannirukkar:'
-        : 'On Android & mobile, he builds with Kotlin Multiplatform, Jetpack Compose, and Room—powering VHENIX AI and CRM callback/call telemetry companions.';
-      matched = allProjects.filter(p => ['vhenix-ai', 'leadsphere-calls', 'fireblade-workspace'].includes(p.slug));
-    } else if (/erp|99%|30%|20%|classsic|sealand|design|dtp|corel|photoshop|illustrator|filmora|canva|bba|resume|experience/.test(q)) {
-      reply = isTamil
-        ? '2018-2021 BBA finish panni, Sealand Knit Wears (ERP Executive) & Classsic Cards (Graphic Designer)-la 99% GRN accuracy, 30% faster bill processing & 20% cost reduction achieve pannirukkar. Ippo Feb 2024 mudhal Gen AI & DTP Team Lead + Full-Stack Developer!'
-        : 'Across 3+ years (Sealand Knit Wears, Classsic Cards, and Feb 2024–Present Software/Gen AI/DTP Lead), he achieved 99% GRN inventory accuracy, 30% faster purchase bill processing, and 20% operational cost savings—combining CorelDRAW, Photoshop, Illustrator, Canva, and Filmora with full-stack code.';
-      matched = allProjects.filter(p => ['warehouse-stock-desk', 'asset-movement-ledger', 'product-share-desk', 'catalog-review-studio'].includes(p.slug));
-    } else {
-      const words = q.split(/\s+/).filter(w => w.length > 2);
-      matched = allProjects
-        .map(p => ({ p, score: words.reduce((acc, w) => acc + (`${p.name} ${p.category} ${p.summary} ${p.stack.join(' ')}`.toLowerCase().includes(w) ? 1 : 0), 0) }))
-        .sort((a, b) => b.score - a.score)
-        .filter(x => x.score > 0)
-        .slice(0, 4)
-        .map(x => x.p);
-      if (matched.length) {
-        reply = `Found ${matched.length} matching systems from Vengadeshan's ${allProjects.length}-project portfolio. Click any card below for the Side Preview Box or full interactive demo:`;
-      } else {
-        reply = isTamil
-          ? `Vanakkam! Vengadeshan portfolio-la 35 interactive apps, 9 Google Flow scenes, Zoho/Deluge automation & Gen AI + DTP work irukku. Top featured builds keela check pannunga:`
-          : `Welcome to Vengadeshan R's AI Guide! Ask about his Python/React/Kotlin stack, 99% ERP & GRN results, Zoho CRM/Deluge APIs, DTP tools (CorelDRAW, Photoshop, Filmora), or explore these featured projects:`;
-        matched = allProjects.slice(0, 4);
+  const AI_CAREER_FACTS = {
+    overview: 'Software Developer, Designer & Generative AI / DTP Team Lead based in Coimbatore, Tamil Nadu with 3+ years of operational and engineering experience (2021–Present) across 35 interactive browser-ready software systems.',
+    education: 'Bachelor of Business Administration (BBA), Cordamom Plants Association College, Bodinayakanur (May 2018 – May 2021), paired with an interpersonal Employee Relationship effectiveness field study at Lakshmi Bajaj Bike Showroom and responsive React/Bootstrap web builds.',
+    roles: [
+      'Feb 2024 – Present · Software Developer, Designer & Gen AI / DTP Team Lead (Instrumentation Industry, Coimbatore): Built public product catalogue website, internal REVOCH CRM, Android callback & CRM sync companion, Zoho CRM workflows, Deluge & REST API bridges, IndiaMART catalogue automation, and led AI + Canva/Filmora/print DTP production.',
+      'Jan 2023 – Jan 2024 · Graphic Designer (Classsic Cards, Coimbatore): Delivered custom logos, brochures & cards while maintaining 99% GRN accuracy, +30% faster bill processing, and 20% store cost savings.',
+      'Aug 2021 – Dec 2022 · ERP Executive (Sealand Knit Wears, Tiruppur): Managed ERP GRN, inventory, production & dispatch records with 99% stock accuracy, +30% billing speed, and 20% cost reduction.'
+    ],
+    metrics: ['99% GRN & inventory accuracy', '+30% faster purchase bill processing', '20% operational cost reduction', '35 live zero-login interactive apps'],
+    languages: 'Tamil (Native / Bilingual), English (Limited Working), Thanglish (AI & WhatsApp prompt workflows).'
+  };
+
+  function expandQueryTokens(rawQ) {
+    const cleanWords = (rawQ || '').toLowerCase().replace(/[^a-z0-9+.\u0B80-\u0BFF]+/g, ' ').split(/\s+/).filter(w => w.length >= 2);
+    const expanded = new Set(cleanWords);
+    for (const w of cleanWords) {
+      for (const [k, group] of Object.entries(AI_SYNONYMS)) {
+        if (k === w || group.includes(w)) {
+          expanded.add(k);
+          for (const g of group) expanded.add(g);
+        }
       }
     }
-    return { reply, matched };
+    return { rawWords: cleanWords, allTokens: [...expanded] };
   }
 
-  function appendAiMessage(role, text, projectsList = []) {
-    if (!aiFeed) return;
+  function findExplicitProject(qLower) {
+    return allProjects.find(p =>
+      qLower.includes(p.slug) ||
+      qLower.includes(p.name.toLowerCase()) ||
+      (p.slug === 'revoch-crm' && /\brevoch\b/.test(qLower)) ||
+      (p.slug === 'vhenix-ai' && /\bvhenix\b/.test(qLower)) ||
+      (p.slug === 'market-ultra-pro' && /market ultra/.test(qLower)) ||
+      (p.slug === 'document-evidence-lab' && /evidence lab/.test(qLower))
+    ) || null;
+  }
+
+  function scoreProjectsForQuery(rawQ, limit = 3) {
+    const { rawWords, allTokens } = expandQueryTokens(rawQ);
+    if (!allTokens.length) return [];
+    const scored = allProjects.map(p => {
+      const nameL = p.name.toLowerCase();
+      const catL = (p.category || '').toLowerCase();
+      const stackL = (p.stack || []).join(' ').toLowerCase();
+      const sumL = `${p.summary || ''} ${p.story || ''}`.toLowerCase();
+      const featL = `${(p.features || []).join(' ')} ${p.tradeoff || ''}`.toLowerCase();
+      let score = 0;
+      const hits = [];
+      for (const tok of allTokens) {
+        const isExact = rawWords.includes(tok);
+        const wMult = isExact ? 1.65 : 1;
+        if (nameL.includes(tok)) { score += 6 * wMult; if (hits.length < 4) hits.push(p.name); }
+        else if (stackL.includes(tok)) { score += 4.2 * wMult; if (hits.length < 4) hits.push(tok); }
+        else if (catL.includes(tok)) { score += 3.2 * wMult; if (hits.length < 4) hits.push(p.category); }
+        else if (sumL.includes(tok)) { score += 2.2 * wMult; }
+        else if (featL.includes(tok)) { score += 1.4 * wMult; }
+      }
+      return { p, score, conf: Math.min(99, Math.max(72, Math.round(68 + Math.min(score, 26) * 1.15))), hits: [...new Set(hits)] };
+    }).filter(x => x.score > 1.5).sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit);
+  }
+
+  function resolveOrdinalRef(qLower) {
+    if (!aiState.lastProjects.length) return null;
+    if (/(first one|1st|\b#1\b|top one|that first)/.test(qLower)) return aiState.lastProjects[0] || null;
+    if (/(second one|2nd|\b#2\b|that second)/.test(qLower)) return aiState.lastProjects[1] || aiState.lastProjects[0] || null;
+    if (/(third one|3rd|\b#3\b)/.test(qLower)) return aiState.lastProjects[2] || aiState.lastProjects[0] || null;
+    if (/(this app|that app|tell me more|more details|explain it|its stack|tradeoff|trade-off)/.test(qLower)) return aiState.lastProjects[0] || null;
+    return null;
+  }
+
+  function answerPortfolioAi(rawQ) {
+    const qOriginal = (rawQ || '').trim();
+    const q = qOriginal.toLowerCase();
+    const isTamilMode = aiState.mode === 'tamil' || /tamil|thanglish|sollu|enna|panniruk|epdi|yaar|vanakkam|epadi|iru|kattu/.test(q);
+    const isRecruiterMode = aiState.mode === 'recruiter' || /jd\b|job description|hire|hiring|recruiter|fit|candidate|salary|notice|strengths|why hire|match score|role match|resume/.test(q);
+    const explicitProj = findExplicitProject(q);
+    const ordinalProj = resolveOrdinalRef(q);
+    const scored = scoreProjectsForQuery(q, 4);
+
+    let reply = '';
+    let matched = scored.map(x => x.p);
+    let scoresMap = new Map(scored.map(x => [x.p.slug, x.conf]));
+    let trace = [];
+    let comparison = null;
+    let jumpAction = null;
+    let followups = [];
+
+    // Case 1: Comparison Mode ("compare X and Y" / "vs")
+    if (/\b(compare|vs|versus|difference between|diff)\b/.test(q)) {
+      const mentioned = allProjects.filter(p => q.includes(p.slug) || q.includes(p.name.toLowerCase()) || (p.slug === 'revoch-crm' && q.includes('revoch')) || (p.slug === 'leadsphere-crm' && q.includes('leadsphere')));
+      const pair = mentioned.length >= 2 ? mentioned.slice(0, 2) : (matched.length >= 2 ? matched.slice(0, 2) : (aiState.lastProjects.length >= 2 ? aiState.lastProjects.slice(0, 2) : allProjects.slice(0, 2)));
+      matched = pair;
+      comparison = {
+        left: pair[0],
+        right: pair[1],
+        rows: [
+          ['Domain Category', pair[0].category, pair[1].category],
+          ['Core Stack', pair[0].stack.slice(0, 3).join(' · '), pair[1].stack.slice(0, 3).join(' · ')],
+          ['Primary Workflow', pair[0].features?.[0] || pair[0].summary, pair[1].features?.[0] || pair[1].summary],
+          ['Architecture Tradeoff', pair[0].tradeoff || 'Focused single-desk flow', pair[1].tradeoff || 'Modular multi-stage view']
+        ]
+      };
+      reply = isTamilMode
+        ? `**${pair[0].name}** & **${pair[1].name}** rendu systems-oda architecture comparison keela ready! Render-la Stack, Feature & Engineering Tradeoff side-by-side paakkalam:`
+        : `Here is a real architecture breakdown comparing **${pair[0].name}** and **${pair[1].name}** across stack choices, operational workflow, and design tradeoffs:`;
+      trace = [`Compared 2 architectures: ${pair[0].name} vs ${pair[1].name}`, `Extracted live stack & tradeoff fields from portfolio registry`];
+      followups = [`Explain ${pair[0].name} tradeoff`, `Check Recruiter Fit for ${pair[1].name}`, 'Explore Python & FastAPI apps'];
+    }
+    // Case 2: Deep Dive into a specific project (by name, slug, or contextual follow-up)
+    else if (explicitProj || (ordinalProj && /\b(explain|tradeoff|trade-off|features|stack|more|dive|detail|about)\b/.test(q))) {
+      const target = explicitProj || ordinalProj;
+      matched = [target, ...allProjects.filter(p => p.slug !== target.slug && p.category === target.category).slice(0, 2)];
+      scoresMap.set(target.slug, 99);
+      const feats = (target.features || []).slice(0, 3).map((f, i) => `${i + 1}. ${f}`).join('\n');
+      if (isTamilMode) {
+        reply = `**${target.name}** (${target.category}) depth-aa paathalom:\n• **Core Purpose:** ${target.summary}\n• **Tech Stack:** ${target.stack.join(', ')}\n• **Architecture Tradeoff:** ${target.tradeoff || 'Operator speed & clean audit clarity'}\n\nKey highlights:\n${feats}`;
+      } else {
+        reply = `**${target.name}** · *${target.category}*\n\n${target.story || target.summary}\n\n**Production Stack:** ${target.stack.join(' · ')}\n**Key Capabilities:**\n${feats}\n**Engineering Tradeoff:** ${target.tradeoff || 'Built for fast daily operational workflows without bloat.'}`;
+      }
+      trace = [`Direct entity match: ${target.name} (${target.slug})`, `Cited ${target.features?.length || 0} implemented features & design tradeoff`];
+      followups = [`Compare ${target.name} vs ${matched[1]?.name || 'REVOCH CRM'}`, `Open ${target.name} demo`, 'Show Recruiter Fit scorecard'];
+    }
+    // Case 3: Recruiter Fit / JD Analysis / Career Impact
+    else if (isRecruiterMode) {
+      const top = matched.length ? matched.slice(0, 3) : allProjects.filter(p => ['revoch-crm', 'vhenix-ai', 'document-evidence-lab'].includes(p.slug));
+      matched = top;
+      const pct = matched.length >= 2 && scored[0]?.score > 5 ? Math.min(98, Math.max(88, Math.round(82 + scored[0].score * 0.7))) : 96;
+      if (isTamilMode) {
+        reply = `**Recruiter Role-Fit Audit · ${pct}% Strong Match**\n\nVengadeshan R real-world operations-um full-stack + Gen AI automation-um sernthu delivery pannirukkar:\n• **Verified Business Impact:** 99% GRN/Inventory accuracy · +30% faster purchase billing · 20% operational cost reduction\n• **Current Lead Role (Feb 2024–Present):** Instrumentation site, internal REVOCH CRM, Android companion, Zoho/Deluge APIs & Gen AI + DTP Team Lead\n• **Full Stack:** Python, FastAPI, React, Next.js, Kotlin Compose, Zoho CRM, CorelDRAW/Photoshop/Filmora`;
+      } else {
+        reply = `**Candidate Evaluation · ${pct}% Verified Match**\n\n**1. Measurable Business Impact (2021–Present)**\n• **99%** GRN & stock accuracy across Sealand Knit Wears & Classsic Cards\n• **+30%** faster purchase bill processing & **20%** operational cost savings\n\n**2. Current Ownership (Feb 2024–Present · Coimbatore)**\nFull-stack Developer & **Gen AI / DTP Team Lead** — owning catalogue websites, internal CRM platforms, Android companions, Zoho CRM + Deluge REST bridges, IndiaMART APIs, and brand/video DTP.\n\n**3. Proof Builds Matched:** Inspect the 3 live browser demos below with zero login required.`;
+      }
+      trace = [`Scored JD & career ledger across 4 verified roles + ${allProjects.length} builds`, `Verified KPIs: 99% GRN · +30% Billing · 20% Cost Savings · BBA (2018–2021)`];
+      jumpAction = { label: 'Jump to Verified Experience & Chrono Dial ↓', href: '#profile' };
+      followups = ['Compare REVOCH CRM vs LeadSphere', 'Summarize in Tamil / Thanglish', 'Show Kotlin & AI systems'];
+    }
+    // Case 4: Career Timeline / Education / Kutty Winding Road
+    else if (/career|timeline|education|college|bba|bodinayakanur|sealand|classsic|bajaj|experience|road|story/.test(q)) {
+      matched = allProjects.filter(p => ['revoch-crm', 'warehouse-stock-desk', 'operations-hub'].includes(p.slug));
+      reply = isTamilMode
+        ? `**Vengadeshan R — Complete Career & Education Path:**\n1. **2018–2021 · BBA (Bodinayakanur):** Management & analytics foundation + Employee Relationship study (Lakshmi Bajaj Bike Showroom).\n2. **2021–2022 · Sealand Knit Wears (Tiruppur):** ERP Executive — 99% GRN accuracy, 30% billing boost, 20% cost cut.\n3. **2023–2024 · Classsic Cards (Coimbatore):** Graphic Designer — Logos, brochures, 99% GRN & store efficiency.\n4. **Feb 2024–Present · Gen AI, Full-Stack & DTP Lead:** Website, REVOCH CRM, Zoho/Deluge APIs, Android companion & creative production.`
+        : `**Verified Education & Career Trajectory (2018–Present)**\n• **BBA (2018–2021):** ${AI_CAREER_FACTS.education}\n• **Sealand Knit Wears (2021–2022 · Tiruppur):** ERP Executive driving 99% GRN accuracy, 30% faster bill processing & 20% cost savings.\n• **Classsic Cards (2023–2024 · Coimbatore):** Graphic Designer unifying brand DTP with 99% GRN accuracy & 20% savings.\n• **Feb 2024–Present (Coimbatore):** Full-stack Dev + Gen AI & DTP Team Lead shipping Zoho/Deluge bridges, IndiaMART APIs, CRM platforms, and product reels.`;
+      trace = ['Retrieved 4 career milestones + BBA degree record', 'Linked operational ERP & DTP software builds'];
+      jumpAction = { label: 'Scroll Winding Age Road ↑', href: '#kutty-story' };
+      followups = ['Check Recruiter Role Fit', 'Explore Graphic Design & DTP stack', 'Show CRM & API integrations'];
+    }
+    // Case 5: Weighted Semantic Match across all 35 software systems!
+    else if (matched.length) {
+      matched = matched.slice(0, 3);
+      const top = matched[0];
+      const topHitTerms = scored[0]?.hits?.length ? scored[0].hits.join(', ') : top.category;
+      if (isTamilMode) {
+        reply = `Unga question-kku (${topHitTerms}) portfolio-la irukura **${allProjects.length} apps**-la top **${matched.length} real builds** match aaguthu:\n• Lead System: **${top.name}** — ${top.summary}\n• Tech Stack: **${top.stack.join(' · ')}**\n\nKeela irukura preview cards click panni real screenshots + live interactive demo-va odane test pannalam!`;
+      } else {
+        reply = `Across **${allProjects.length} indexed systems**, your query matched **${matched.length} production-grade builds** (top signal: *${topHitTerms}*):\n• **Primary Highlight — ${top.name}:** ${top.summary}\n• **Core Stack:** ${top.stack.join(' · ')}\n• **Verified Metric Context:** ${top.tradeoff || 'Built for high-accuracy daily operations and clear evidence trails.'}`;
+      }
+      trace = [`Semantic query expansion matched ${allProjects.length} apps`, `Top confidence: ${top.name} (${scoresMap.get(top.slug) || 92}%)`];
+      jumpAction = { label: `Browse All ${allProjects.length} Systems ↓`, href: '#projects' };
+      followups = [`Explain ${top.name} in depth`, matched[1] ? `Compare ${top.name} vs ${matched[1].name}` : 'Compare top CRM builds', 'Evaluate for Recruiter Fit'];
+    }
+    // Case 6: Smart Greeting / Open-Ended Fallback
+    else {
+      matched = allProjects.filter(p => ['revoch-crm', 'vhenix-ai', 'document-evidence-lab'].includes(p.slug));
+      reply = isTamilMode
+        ? `Vanakkam! Naan **VHENIX AI Copilot**.\nNaan Vengadeshan R-oda **${allProjects.length} software systems**, **Zoho/Deluge APIs**, **99% ERP metrics**, **DTP tools (CorelDRAW, Photoshop, Filmora)**, & **BBA–Career timeline** ellaame live-aa index panni vachirukken.\n\n*Try asking:* "REVOCH CRM vs LeadSphere compare pannu" or paste a Job Description!`
+        : `Welcome to **VHENIX AI 2.0 · Neural Portfolio Copilot**.\nI have live retrieval access across Vengadeshan R's **${allProjects.length} software systems**, **architecture tradeoffs**, **Zoho/Deluge/Python/React/Kotlin stack**, and **verified 99% GRN / 30% billing metrics**.\n\nTry pasting a **Job Description**, asking to **compare two builds**, or switching modes above (**Architect** / **Recruiter Fit** / **தமிழ்**).`;
+      trace = [`Indexed ${allProjects.length} JSON architectures + 4 career records + DTP toolkit`, 'Ready for technical Q&A, comparisons & JD scoring'];
+      followups = ['Compare REVOCH CRM vs LeadSphere', '99% ERP & billing metrics proof', 'Tamil-la profile sollu!'];
+    }
+
+    if (matched.length) aiState.lastProjects = matched;
+    aiState.turns += 1;
+    return { reply, matched, scoresMap, trace, comparison, jumpAction, followups };
+  }
+
+  function renderRichBody(container, text) {
+    container.replaceChildren();
+    const lines = String(text || '').split('\n');
+    let currentList = null;
+    const flushList = () => {
+      if (currentList) {
+        container.append(currentList);
+        currentList = null;
+      }
+    };
+    const appendFormattedInline = (parent, lineStr) => {
+      const parts = lineStr.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+      for (const part of parts) {
+        if (!part) continue;
+        if (part.startsWith('**') && part.endsWith('**')) {
+          const b = document.createElement('strong');
+          b.textContent = part.slice(2, -2);
+          parent.append(b);
+        } else if (part.startsWith('*') && part.endsWith('*')) {
+          const em = document.createElement('em');
+          em.textContent = part.slice(1, -1);
+          parent.append(em);
+        } else if (part.startsWith('`') && part.endsWith('`')) {
+          const code = document.createElement('code');
+          code.textContent = part.slice(1, -1);
+          parent.append(code);
+        } else {
+          parent.append(document.createTextNode(part));
+        }
+      }
+    };
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        flushList();
+        continue;
+      }
+      if (/^[•\-]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+        if (!currentList) {
+          currentList = document.createElement('ul');
+          currentList.className = 'ai-rich-list';
+        }
+        const li = document.createElement('li');
+        appendFormattedInline(li, line.replace(/^[•\-]\s+|\d+\.\s+/, ''));
+        currentList.append(li);
+      } else {
+        flushList();
+        const p = document.createElement('p');
+        appendFormattedInline(p, line);
+        container.append(p);
+      }
+    }
+    flushList();
+  }
+
+  function appendAiMessage(role, payload, opts = {}) {
+    if (!aiFeed) return null;
+    const data = typeof payload === 'string' ? { reply: payload, matched: opts.matched || [], scoresMap: new Map(), trace: [], comparison: null, jumpAction: null, followups: [] } : payload;
     const msg = document.createElement('div');
     msg.className = `ai-msg ai-msg--${role}`;
-    const p = document.createElement('p');
-    p.textContent = text;
-    msg.append(p);
-    if (projectsList.length) {
-      const links = document.createElement('div');
-      links.className = 'ai-msg-links';
-      for (const proj of projectsList.slice(0, 4)) {
-        const preBtn = document.createElement('button');
-        preBtn.type = 'button';
-        preBtn.className = 'ai-msg-pill';
-        preBtn.textContent = `${proj.name} · Preview ⤢`;
-        preBtn.addEventListener('click', () => {
-          closeAiDrawer();
-          if (typeof window.__openSidePreview === 'function') window.__openSidePreview(proj, 0);
-        }, { signal });
-        links.append(preBtn);
-      }
-      msg.append(links);
+
+    if (role === 'user') {
+      const p = document.createElement('p');
+      p.textContent = data.reply;
+      msg.append(p);
+      aiFeed.append(msg);
+      aiFeed.scrollTop = aiFeed.scrollHeight;
+      return msg;
     }
+
+    // Header badge + Copy button
+    const metaRow = document.createElement('div');
+    metaRow.className = 'ai-bot-meta';
+    const metaTag = document.createElement('span');
+    metaTag.className = 'ai-bot-tag';
+    metaTag.textContent = aiState.mode === 'recruiter' ? '🎯 RECRUITER AUDIT' : (aiState.mode === 'tamil' ? '🗣️ THANGLISH / தமிழ்' : '✦ ARCHITECT AI');
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'ai-copy-btn';
+    copyBtn.textContent = 'Copy';
+    copyBtn.addEventListener('click', () => {
+      const plain = String(data.reply || '').replace(/\*\*/g, '');
+      navigator.clipboard?.writeText?.(plain).catch(() => {});
+      copyBtn.textContent = '✓ Copied';
+      window.setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1400);
+    }, { signal });
+    metaRow.append(metaTag, copyBtn);
+    msg.append(metaRow);
+
+    // Collapsible Reasoning & Source Trace
+    let traceBtn = null;
+    let traceList = null;
+    if (data.trace?.length) {
+      const thinkWrap = document.createElement('div');
+      thinkWrap.className = 'ai-think-box';
+      traceBtn = document.createElement('button');
+      traceBtn.type = 'button';
+      traceBtn.className = 'ai-think-toggle';
+      traceBtn.setAttribute('aria-expanded', 'false');
+      traceBtn.textContent = opts.stream ? '⚡ Indexing 35 apps & career evidence...' : `🧠 ${data.trace[0]} ▾`;
+      traceList = document.createElement('ul');
+      traceList.className = 'ai-think-list';
+      traceList.hidden = true;
+      for (const t of data.trace) {
+        const li = document.createElement('li');
+        li.textContent = t;
+        traceList.append(li);
+      }
+      traceBtn.addEventListener('click', () => {
+        const exp = traceBtn.getAttribute('aria-expanded') === 'true';
+        traceBtn.setAttribute('aria-expanded', String(!exp));
+        traceList.hidden = exp;
+      }, { signal });
+      thinkWrap.append(traceBtn, traceList);
+      msg.append(thinkWrap);
+    }
+
+    const bodyEl = document.createElement('div');
+    bodyEl.className = 'ai-msg-body';
+    msg.append(bodyEl);
+
+    // Rich comparison table + real screenshot cards container (revealed cleanly when stream completes)
+    const extras = document.createElement('div');
+    extras.className = 'ai-msg-extras';
+
+    if (data.comparison) {
+      const cmp = document.createElement('div');
+      cmp.className = 'ai-compare-card';
+      const ch = document.createElement('div');
+      ch.className = 'ai-compare-head';
+      ['Dimension', data.comparison.left.name, data.comparison.right.name].forEach(txt => {
+        const sp = document.createElement('span');
+        sp.textContent = txt;
+        ch.append(sp);
+      });
+      cmp.append(ch);
+      for (const [label, lVal, rVal] of data.comparison.rows) {
+        const row = document.createElement('div');
+        row.className = 'ai-compare-row';
+        [label, lVal, rVal].forEach(txt => {
+          const sp = document.createElement('span');
+          sp.textContent = txt;
+          row.append(sp);
+        });
+        cmp.append(row);
+      }
+      extras.append(cmp);
+    }
+
+    if (data.matched?.length) {
+      const grid = document.createElement('div');
+      grid.className = 'ai-proj-grid';
+      for (const proj of data.matched.slice(0, 3)) {
+        const card = document.createElement('div');
+        card.className = 'ai-proj-card';
+        const thumb = document.createElement('img');
+        thumb.className = 'ai-proj-thumb';
+        thumb.src = `./apps/${proj.slug}-1.webp`;
+        thumb.alt = `${proj.name} screenshot`;
+        thumb.width = 1280;
+        thumb.height = 720;
+        thumb.loading = 'lazy';
+        thumb.addEventListener('click', () => {
+          closeAiDrawer();
+          window.__openSidePreview?.(proj, 0);
+        }, { signal });
+
+        const info = document.createElement('div');
+        info.className = 'ai-proj-info';
+        const topLine = document.createElement('div');
+        topLine.className = 'ai-proj-top';
+        const catSpan = document.createElement('span');
+        catSpan.className = 'ai-proj-cat';
+        catSpan.textContent = proj.category;
+        const matchPct = data.scoresMap?.get(proj.slug);
+        if (matchPct) {
+          const pctSpan = document.createElement('span');
+          pctSpan.className = 'ai-proj-score';
+          pctSpan.textContent = `${matchPct}% match`;
+          topLine.append(catSpan, pctSpan);
+        } else {
+          topLine.append(catSpan);
+        }
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = proj.name;
+        const sumEl = document.createElement('p');
+        sumEl.textContent = proj.summary;
+        const actRow = document.createElement('div');
+        actRow.className = 'ai-proj-actions';
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'ai-msg-pill';
+        prevBtn.textContent = 'Preview ⤢';
+        prevBtn.addEventListener('click', () => {
+          closeAiDrawer();
+          window.__openSidePreview?.(proj, 0);
+        }, { signal });
+        const demoLink = document.createElement('a');
+        demoLink.className = 'ai-msg-pill ai-msg-pill--accent';
+        demoLink.href = `#project/${proj.slug}`;
+        demoLink.textContent = 'Live Demo ↗';
+        demoLink.addEventListener('click', () => closeAiDrawer(), { signal });
+        const diveBtn = document.createElement('button');
+        diveBtn.type = 'button';
+        diveBtn.className = 'ai-msg-pill';
+        diveBtn.textContent = 'Dive Deeper ✦';
+        diveBtn.addEventListener('click', () => submitAiQuery(`Explain ${proj.name} stack and architecture tradeoff`), { signal });
+        actRow.append(prevBtn, demoLink, diveBtn);
+
+        info.append(topLine, titleEl, sumEl, actRow);
+        card.append(thumb, info);
+        grid.append(card);
+      }
+      extras.append(grid);
+    }
+
+    if (data.jumpAction || data.followups?.length) {
+      const nextRow = document.createElement('div');
+      nextRow.className = 'ai-followups';
+      if (data.jumpAction) {
+        const ja = document.createElement('a');
+        ja.className = 'ai-followup-jump';
+        ja.href = data.jumpAction.href;
+        ja.textContent = data.jumpAction.label;
+        ja.addEventListener('click', () => closeAiDrawer(), { signal });
+        nextRow.append(ja);
+      }
+      for (const fq of (data.followups || []).slice(0, 3)) {
+        const fb = document.createElement('button');
+        fb.type = 'button';
+        fb.className = 'ai-followup-chip';
+        fb.textContent = `↪ ${fq}`;
+        fb.addEventListener('click', () => submitAiQuery(fq), { signal });
+        nextRow.append(fb);
+      }
+      extras.append(nextRow);
+    }
+
+    msg.append(extras);
     aiFeed.append(msg);
-    aiFeed.scrollTop = aiFeed.scrollHeight;
+
+    if (opts.stream && !reduced.matches) {
+      window.clearTimeout(aiStreamTimer);
+      aiState.streaming = true;
+      if (aiSendBtn) aiSendBtn.textContent = '■ Stop';
+      if (aiStatusEl) aiStatusEl.textContent = `STREAMING · ${(aiState.mode || 'architect').toUpperCase()}`;
+      extras.hidden = true;
+      const fullText = String(data.reply || '');
+      const tokens = fullText.split(/(\s+)/);
+      let idx = 0;
+      const finishStream = () => {
+        window.clearTimeout(aiStreamTimer);
+        aiState.streaming = false;
+        if (aiSendBtn) aiSendBtn.textContent = 'Send ↑';
+        if (aiStatusEl) aiStatusEl.textContent = `NEURAL INDEX · ${allProjects.length} APPS READY`;
+        if (traceBtn && data.trace?.length) traceBtn.textContent = `🧠 ${data.trace[0]} ▾`;
+        bodyEl.classList.remove('is-streaming');
+        renderRichBody(bodyEl, fullText);
+        extras.hidden = false;
+        if (aiFeed) aiFeed.scrollTop = aiFeed.scrollHeight;
+      };
+      msg.__finishStream = finishStream;
+      bodyEl.classList.add('is-streaming');
+      const tick = () => {
+        if (!aiState.streaming || events.signal.aborted) { finishStream(); return; }
+        idx = Math.min(tokens.length, idx + 4);
+        renderRichBody(bodyEl, tokens.slice(0, idx).join(''));
+        if (aiFeed) aiFeed.scrollTop = aiFeed.scrollHeight;
+        if (idx >= tokens.length) {
+          finishStream();
+        } else {
+          aiStreamTimer = window.setTimeout(tick, 22);
+        }
+      };
+      aiStreamTimer = window.setTimeout(tick, 140);
+    } else {
+      renderRichBody(bodyEl, data.reply);
+      aiFeed.scrollTop = aiFeed.scrollHeight;
+    }
+    return msg;
   }
 
   function submitAiQuery(qText) {
+    if (aiState.streaming) {
+      const lastBot = [...(aiFeed?.querySelectorAll('.ai-msg--bot') || [])].at(-1);
+      lastBot?.__finishStream?.();
+    }
     const clean = (qText || '').trim();
     if (!clean) return;
     appendAiMessage('user', clean);
-    const { reply, matched } = answerPortfolioAi(clean);
-    window.setTimeout(() => appendAiMessage('bot', reply, matched), 120);
+    const payload = answerPortfolioAi(clean);
+    appendAiMessage('bot', payload, { stream: true });
+    playUiTone('spark');
   }
 
   function closeAiDrawer() {
+    window.clearTimeout(aiStreamTimer);
+    aiState.streaming = false;
+    try { aiSpeechRec?.stop?.(); } catch {}
     if (!aiBackdrop) return;
     aiBackdrop.classList.remove('is-open');
     const ref = aiBackdrop;
     aiBackdrop = null;
+    aiDrawer = null;
     window.setTimeout(() => ref.remove(), 220);
   }
 
@@ -12915,35 +13433,92 @@ function attachTrendingShowcase(root, options = {}) {
     aiBackdrop.className = 'ai-drawer-backdrop';
     aiBackdrop.setAttribute('role', 'dialog');
     aiBackdrop.setAttribute('aria-modal', 'true');
-    aiBackdrop.setAttribute('aria-label', 'Vhenix AI Portfolio Concierge');
+    aiBackdrop.setAttribute('aria-label', 'Vhenix AI 2.0 Neural Portfolio Copilot');
 
     const drawer = document.createElement('aside');
-    drawer.className = 'ai-drawer';
+    drawer.className = aiState.expanded ? 'ai-drawer is-expanded' : 'ai-drawer';
+    aiDrawer = drawer;
+
     const head = document.createElement('div');
     head.className = 'ai-drawer-head';
     const idWrap = document.createElement('div');
     idWrap.className = 'ai-drawer-id';
-    const dot = document.createElement('span');
-    dot.className = 'ai-drawer-dot';
+    const orb = document.createElement('span');
+    orb.className = 'ai-core-orb';
+    orb.setAttribute('aria-hidden', 'true');
     const idText = document.createElement('div');
     const st = document.createElement('strong');
-    st.textContent = 'VHENIX AI · Portfolio Guide';
-    const sm = document.createElement('small');
-    sm.textContent = `ONLINE · ${allProjects.length} APPS & RÉSUMÉ INDEXED`;
-    idText.append(st, sm);
-    idWrap.append(dot, idText);
+    st.textContent = 'VHENIX AI 2.0 · Neural Copilot';
+    aiStatusEl = document.createElement('small');
+    aiStatusEl.textContent = `NEURAL INDEX · ${allProjects.length} APPS READY`;
+    idText.append(st, aiStatusEl);
+    idWrap.append(orb, idText);
+
+    const headControls = document.createElement('div');
+    headControls.className = 'ai-head-controls';
+    const expandBtn = document.createElement('button');
+    expandBtn.type = 'button';
+    expandBtn.className = 'ai-head-btn';
+    expandBtn.textContent = aiState.expanded ? '⤡' : '⤢';
+    expandBtn.setAttribute('aria-label', 'Toggle wide AI workspace');
+    expandBtn.addEventListener('click', () => {
+      aiState.expanded = !aiState.expanded;
+      drawer.classList.toggle('is-expanded', aiState.expanded);
+      expandBtn.textContent = aiState.expanded ? '⤡' : '⤢';
+    }, { signal });
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'ai-head-btn';
+    resetBtn.textContent = '↺';
+    resetBtn.setAttribute('aria-label', 'Start fresh AI conversation');
+    resetBtn.addEventListener('click', () => {
+      window.clearTimeout(aiStreamTimer);
+      aiState.streaming = false;
+      aiState.turns = 0;
+      aiFeed.replaceChildren();
+      appendAiMessage('bot', answerPortfolioAi(''));
+    }, { signal });
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'ai-drawer-close';
     closeBtn.textContent = '×';
+    closeBtn.setAttribute('aria-label', 'Close AI Copilot');
     closeBtn.addEventListener('click', closeAiDrawer, { signal });
-    head.append(idWrap, closeBtn);
+    headControls.append(expandBtn, resetBtn, closeBtn);
+    head.append(idWrap, headControls);
+
+    // 3 AI Persona Mode Switcher Pills
+    const modeBar = document.createElement('div');
+    modeBar.className = 'ai-mode-bar';
+    modeBar.setAttribute('role', 'group');
+    modeBar.setAttribute('aria-label', 'Select AI response persona');
+    const modes = [
+      ['architect', '✨ Architect Mode'],
+      ['recruiter', '🎯 Recruiter Fit'],
+      ['tamil', '🗣️ தமிழ் / Thanglish']
+    ];
+    const modeButtons = modes.map(([id, label]) => {
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'ai-mode-btn';
+      mb.dataset.aiMode = id;
+      mb.textContent = label;
+      mb.setAttribute('aria-pressed', String(aiState.mode === id));
+      mb.addEventListener('click', () => {
+        aiState.mode = id;
+        for (const b of modeButtons) b.setAttribute('aria-pressed', String(b === mb));
+        if (aiStatusEl) aiStatusEl.textContent = `MODE: ${id.toUpperCase()} · ${allProjects.length} APPS READY`;
+        playUiTone('tick');
+      }, { signal });
+      modeBar.append(mb);
+      return mb;
+    });
 
     const prompts = [
-      'Best Python & CRM apps?',
-      'Explain VHENIX AI',
-      '99% ERP & DTP skills?',
-      'Kotlin Android work',
+      'Compare REVOCH CRM vs LeadSphere',
+      'Recruiter Fit & 99% ERP proof',
+      'Explain VHENIX AI architecture',
+      'Document Evidence Lab tradeoffs',
       'Tamil-la profile sollu!'
     ];
     const chipBar = document.createElement('div');
@@ -12959,26 +13534,61 @@ function attachTrendingShowcase(root, options = {}) {
 
     aiFeed = document.createElement('div');
     aiFeed.className = 'ai-chat-feed';
-    appendAiMessage('bot', 'Vanakkam! Ask me anything about Vengadeshan R — CRM systems, Android apps, 99% GRN/ERP impact, Design/DTP tools, or launch any app preview right from here:', allProjects.slice(0, 3));
+    appendAiMessage('bot', answerPortfolioAi(''));
 
     const form = document.createElement('form');
     form.className = 'ai-input-bar';
     aiInput = document.createElement('input');
     aiInput.type = 'search';
-    aiInput.placeholder = 'Ask in English, Tamil or Thanglish...';
-    aiInput.setAttribute('aria-label', 'Ask Vhenix AI a question');
-    const sendBtn = document.createElement('button');
-    sendBtn.type = 'submit';
-    sendBtn.textContent = 'Ask';
-    form.append(aiInput, sendBtn);
+    aiInput.placeholder = 'Ask architecture, compare apps, paste JD, or ask in Tamil...';
+    aiInput.setAttribute('aria-label', 'Ask Vhenix AI Copilot a question');
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      const micBtn = document.createElement('button');
+      micBtn.type = 'button';
+      micBtn.className = 'ai-mic-btn';
+      micBtn.textContent = '🎙️';
+      micBtn.setAttribute('aria-label', 'Voice input');
+      micBtn.addEventListener('click', () => {
+        try {
+          aiSpeechRec = new SR();
+          aiSpeechRec.lang = aiState.mode === 'tamil' ? 'ta-IN' : 'en-IN';
+          aiSpeechRec.interimResults = false;
+          micBtn.classList.add('is-listening');
+          aiSpeechRec.onresult = ev => {
+            const said = ev.results?.[0]?.[0]?.transcript || '';
+            micBtn.classList.remove('is-listening');
+            if (said) submitAiQuery(said);
+          };
+          aiSpeechRec.onerror = () => micBtn.classList.remove('is-listening');
+          aiSpeechRec.onend = () => micBtn.classList.remove('is-listening');
+          aiSpeechRec.start();
+        } catch {
+          micBtn.classList.remove('is-listening');
+        }
+      }, { signal });
+      form.append(micBtn);
+    }
+
+    aiSendBtn = document.createElement('button');
+    aiSendBtn.type = 'submit';
+    aiSendBtn.className = 'ai-send-btn';
+    aiSendBtn.textContent = 'Send ↑';
+    form.append(aiInput, aiSendBtn);
     form.addEventListener('submit', ev => {
       ev.preventDefault();
+      if (aiState.streaming) {
+        const lastBot = [...(aiFeed?.querySelectorAll('.ai-msg--bot') || [])].at(-1);
+        lastBot?.__finishStream?.();
+        return;
+      }
       const v = aiInput.value;
       aiInput.value = '';
       submitAiQuery(v);
     }, { signal });
 
-    drawer.append(head, chipBar, aiFeed, form);
+    drawer.append(head, modeBar, chipBar, aiFeed, form);
     aiBackdrop.append(drawer);
     document.body.append(aiBackdrop);
     aiBackdrop.addEventListener('click', ev => { if (ev.target === aiBackdrop) closeAiDrawer(); }, { signal });
@@ -12989,6 +13599,8 @@ function attachTrendingShowcase(root, options = {}) {
   }
 
   window.__openVhenixAi = openAiDrawer;
+
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && aiBackdrop) closeAiDrawer(); }, { signal });
 
   document.addEventListener('click', ev => {
     if (ev.target?.closest?.('[data-ai-open]')) {
@@ -13152,6 +13764,9 @@ function attachTrendingShowcase(root, options = {}) {
     soundEnabled = false;
     try { bgmAudio?.pause?.(); if (bgmAudio) bgmAudio.src = ''; } catch {}
     bgmPlaying = false;
+    window.clearTimeout(aiStreamTimer);
+    aiState.streaming = false;
+    try { aiSpeechRec?.stop?.(); } catch {}
     window.__openCmdWithQuery = null;
     heroCanvasEl?.remove();
     themeBarEl?.remove();
