@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-QWsMoMhsWOMN4NdNKz1w/LebW+95cvMzNW/YeuZwRkU='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-tHL0usUUoWIeTrxAIg2w0COlYHPwoUch0FiLTzI3wRg='">
   <meta property="og:title" content="Vengadeshan R | Software Project Portfolio">
   <meta property="og:image" content="https://vengadeshanv1-bit.github.io/vengadeshan-portrait.webp">
   <meta property="og:description" content="Explore 35 case studies and interactive sample workflows for CRM, AI, procurement, and software development.">
@@ -1498,14 +1498,14 @@
   align-items: center;
   gap: clamp(1rem, 2.8vw, 2.2rem);
   margin-top: 1.45rem;
-  padding: clamp(1.15rem, 2.5vw, 1.75rem);
-  border: 1px solid #c6d4f4;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem);
+  border: 1px solid #35548a;
   border-radius: 1.05rem;
   background:
-    radial-gradient(circle at 92% 16%, #ffd2c466 0, transparent 42%),
-    radial-gradient(circle at 12% 88%, #c7deff77 0, transparent 45%),
-    #ffffff;
-  box-shadow: 0 16px 38px #17235212;
+    linear-gradient(112deg, #091129f5 44%, #0d1a3ee0 74%, #0d2f34b8 100%),
+    url('./studio-hero.webp') right center / cover no-repeat;
+  box-shadow: 0 20px 44px #0911292e;
+  color: #f8fafc;
 }
 .profile-exec-photo {
   width: clamp(6.4rem, 11vw, 9.2rem);
@@ -1514,21 +1514,22 @@
   border-radius: .92rem;
   object-fit: cover;
   object-position: center top;
-  border: 2px solid #ffffff;
-  box-shadow: 0 12px 26px #2244d628;
+  border: 2px solid #5ce7d688;
+  box-shadow: 0 12px 26px #00000055;
 }
 .profile-exec-copy {
   display: grid;
   gap: .45rem;
   min-width: 0;
 }
+.profile-exec-banner .profile-badge { color: #5ce7d6; }
 .profile-exec-copy h3 {
   font: 800 clamp(1.25rem, 2.2vw, 1.72rem)/1.1 var(--type-serif);
-  color: var(--text);
+  color: #ffffff;
   letter-spacing: -.03em;
 }
 .profile-exec-copy p {
-  color: var(--muted);
+  color: #cbd5e1;
   font-size: .92rem;
   line-height: 1.56;
   max-width: 68ch;
@@ -1540,12 +1541,12 @@
   margin-top: .2rem;
 }
 .profile-exec-metrics span {
-  padding: .24rem .62rem;
+  padding: .26rem .64rem;
   border-radius: 99px;
-  border: 1px solid #cbd7f6;
-  background: #f3f7ff;
-  color: #1a2d6b;
-  font: 700 .69rem/1.2 var(--type-mono);
+  border: 1px solid #5ce7d644;
+  background: #13234ed9;
+  color: #e2e8f0;
+  font: 650 .68rem/1.2 var(--type-mono);
 }
 @media (max-width: 42rem) {
   .profile-exec-banner { grid-template-columns: 1fr; }
@@ -1865,6 +1866,21 @@
   border-color: #5ce7d6;
   color: #ffffff;
   box-shadow: 0 8px 20px #0d948844;
+}
+.portrait-bgm-btn.is-bgm-armed {
+  border-color: #5ce7d6;
+  box-shadow: 0 0 0 2px #5ce7d633;
+}
+.portrait-tour-btn {
+  background: linear-gradient(125deg, #e24a34, #d97706);
+  border-color: #fdba7466;
+  color: #ffffff;
+}
+.portrait-tour-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.portrait-tour-btn.is-tour-on {
+  background: linear-gradient(125deg, #2563eb, #7c3aed);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 22px #2563eb44;
 }
 
 .portrait-opening {
@@ -3735,7 +3751,8 @@
   background:
     radial-gradient(circle at 82% 16%, #6d28d944 0, transparent 42%),
     radial-gradient(circle at 18% 82%, #0d948838 0, transparent 44%),
-    linear-gradient(158deg, #182557 0%, #243370 55%, #362260 100%);
+    linear-gradient(158deg, #0d1636f0 0%, #172456e3 55%, #2b184ee8 100%),
+    url('./orbit-atlas.webp') center / cover no-repeat;
   color: #f4f7ff;
   box-shadow: 0 22px 48px #16225229;
   overflow: clip;
@@ -3828,11 +3845,11 @@
   z-index: 45;
   display: flex;
   align-items: center;
-  gap: .28rem;
+  gap: .2rem;
   max-width: calc(100vw - 1.2rem);
   overflow-x: auto;
   scrollbar-width: none;
-  padding: .34rem .42rem;
+  padding: .28rem .38rem;
   border-radius: 99px;
   border: 1px solid #d5ccb9;
   background: #fffffff8;
@@ -3958,6 +3975,27 @@
   border-color: #5ce7d6;
   color: #ffffff;
 }
+.hud-dock-bgm.is-bgm-armed {
+  border-color: #5ce7d6;
+  color: #0f766e;
+}
+.hud-dock-tour {
+  padding: .36rem .62rem;
+  border-radius: 99px;
+  border: 1px solid #f59e0b55;
+  background: linear-gradient(125deg, #fff7ed, #ffedd5);
+  color: #9a3412;
+  font: 700 .66rem/1 var(--type-mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+.hud-dock-tour:hover { border-color: #e24a34; color: #e24a34; }
+.hud-dock-tour.is-tour-on {
+  background: linear-gradient(125deg, #e24a34, #f97316);
+  border-color: #fed7aa;
+  color: #ffffff;
+}
 
 /* Light Frosted Ctrl+K Command Palette */
 .cmd-backdrop {
@@ -4051,11 +4089,12 @@
   position: relative;
   overflow: clip;
   border-radius: 1.2rem;
-  border: 1px solid #d5ccb9;
+  border: 1px solid #30447a;
   padding: clamp(1.6rem, 3.8vw, 3.2rem);
   background:
-    linear-gradient(128deg, #faf7f0 0% 56%, #182557 56.1% 82%, #e24a34 82.1% 100%);
-  box-shadow: 0 24px 52px #1723521c;
+    linear-gradient(128deg, #faf7f0eb 0% 54%, #0f193cd9 54.1% 100%),
+    url('./cinematic-night.webp') right center / cover no-repeat;
+  box-shadow: 0 24px 52px #17235224;
 }
 .finale-inner {
   display: grid;
@@ -4118,25 +4157,98 @@
   border-color: #e24a34;
   color: #ffffff;
 }
-.finale-avatar-wrap {
+.finale-night-card {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(7rem, 13vw, 9.6rem);
-  padding: 0;
-  background: transparent;
-  overflow: visible;
-}
-.finale-avatar-video,
-.finale-avatar-wrap .flow-clean-video {
-  width: 100%;
-  aspect-ratio: 9 / 14;
-  object-fit: cover;
+  width: clamp(10.5rem, 17vw, 13.5rem);
+  aspect-ratio: 4 / 5;
   border-radius: 1rem;
-  border: 1px solid #d5ddf2;
+  border: 1px solid #5ce7d655;
+  padding: .9rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .65rem;
+  background:
+    linear-gradient(180deg, #09102688 0%, #0a122ae8 100%),
+    url('./cinematic-night.webp') center / cover no-repeat;
+  box-shadow: 0 18px 38px #070d2644;
+  overflow: hidden;
+}
+.finale-exec-seal {
+  width: clamp(5rem, 8.2vw, 6.6rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 2.5px solid #5ce7d6;
+  box-shadow: 0 8px 24px #00000066;
+}
+.finale-night-badge {
+  padding: .24rem .62rem;
+  border-radius: 99px;
+  border: 1px solid #ffffff38;
+  background: #0d1636cc;
+  color: #5ce7d6;
+  font: 700 .58rem/1.1 var(--type-mono);
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+.bento-filmstrip-card {
+  margin-top: 1.35rem;
+  padding: .9rem 1.05rem 1.05rem;
+  border-radius: 1rem;
+  border: 1px solid #2b3f74;
+  background: linear-gradient(135deg, #0c1430 0%, #17214a 100%);
+  color: #f8fafc;
+  display: grid;
+  gap: .62rem;
+  box-shadow: 0 16px 36px #0b112826;
+}
+.bento-filmstrip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+}
+.bento-filmstrip-kicker {
+  color: #5ce7d6;
+  font: 700 .64rem/1 var(--type-mono);
+  letter-spacing: .09em;
+}
+.bento-filmstrip-sub {
+  color: #cbd5e1;
+  font-size: .78rem;
+}
+.bento-filmstrip-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .68rem;
+}
+.bento-trio-tile {
+  position: relative;
+  border-radius: .65rem;
+  overflow: hidden;
+  border: 1px solid #ffffff28;
+  background: #080e24;
+}
+.bento-filmstrip-img {
   display: block;
-  background: #f8faff;
-  box-shadow: 0 14px 28px #16225222;
+  width: 100%;
+  height: clamp(6.4rem, 11vw, 9.2rem);
+  object-fit: cover;
+}
+.bento-trio-cap {
+  display: block;
+  padding: .34rem .55rem;
+  color: #cbd5e1;
+  font: 650 .64rem/1.2 var(--type-mono);
+  background: #0c1430;
+}
+@media (max-width: 42rem) {
+  .bento-filmstrip-trio { grid-template-columns: 1fr; }
 }
 
 /* Vhenix AI 2.0 · Neural Dark-Obsidian Copilot Drawer */
@@ -4354,7 +4466,7 @@
 }
 @media (max-width: 44rem) {
   .finale-inner { grid-template-columns: 1fr; text-align: left; }
-  .finale-avatar-wrap { justify-self: start; width: 5.2rem; }
+  .finale-night-card { justify-self: start; width: 8.5rem; }
 }
 
 /* Reveal safety */
@@ -4783,8 +4895,8 @@ body::before {
   transition: transform .12s linear;
 }
 .profile-exec-banner {
-  border: 1px solid #b8c9f2;
-  box-shadow: 0 20px 44px #17235214, inset 0 1px 0 #ffffff;
+  border: 1px solid #35548a;
+  box-shadow: 0 20px 44px #0911292e;
 }
 .career-cinema-grid {
   display: grid;
@@ -6300,8 +6412,15 @@ body::before {
   text-underline-offset: .35em;
 }
 
-.kutty-road-start {
+.kutty-road-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
   margin-top: 1.2rem;
+}
+
+.kutty-road-start {
   padding: .55rem 1.15rem;
   color: #271b22;
   border-radius: 2rem;
@@ -6310,6 +6429,29 @@ body::before {
 }
 
 .kutty-road-start:hover { color: #271b22; background: #ffd5bf; }
+
+.kutty-road-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .52rem 1.15rem;
+  border-radius: 2rem;
+  border: 1px solid color-mix(in srgb, var(--road-active-accent, #38bdf8) 58%, transparent);
+  background: linear-gradient(125deg, #0f1c3f, #1d2d66);
+  color: #9cebe0;
+  font-family: var(--type-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .16s ease, filter .16s ease, background .16s ease;
+}
+.kutty-road-tour-btn:hover { transform: translateY(-1px); filter: brightness(1.12); color: #ffffff; }
+.kutty-road-tour-btn.is-tour-on {
+  background: linear-gradient(125deg, #e24a34, #f97316);
+  border-color: #fed7aa;
+  color: #ffffff;
+}
 .kutty-road-link:hover { color: #ffc8af; }
 .kutty-road :focus-visible { outline: 2px solid #ffccaa; outline-offset: 6px; }
 .kutty-road-nav {
@@ -8470,7 +8612,8 @@ function renderStudioPortfolio(projects) {
           panel('portrait-actions', [
             element('button', { className: 'studio-button portrait-primary magnetic-cta', attrs: { type: 'button', 'data-studio-enter': '', 'aria-controls': 'selected-work' }, children: [line('Explore selected work'), line('↓', 'studio-arrow')] }),
             element('button', { className: 'studio-button portrait-ai-cta magnetic-cta', text: '✦ Ask Vhenix AI', attrs: { type: 'button', 'data-ai-open': '' } }),
-            element('button', { className: 'studio-button portrait-bgm-btn magnetic-cta', text: '♪ Play BGM', attrs: { type: 'button', 'data-bgm-toggle': '', 'aria-pressed': 'false', 'aria-label': 'Play or pause Aane Wala Star background music' } }),
+            element('button', { className: 'studio-button portrait-bgm-btn magnetic-cta', text: '♪ BGM · Auto', attrs: { type: 'button', 'data-bgm-toggle': '', 'aria-pressed': 'false', 'aria-label': 'Play or pause Aane Wala Star background music' } }),
+            element('button', { className: 'studio-button portrait-tour-btn magnetic-cta', text: '🎬 Auto Tour + BGM', attrs: { type: 'button', 'data-tour-toggle': '', 'aria-pressed': 'false', 'aria-label': 'Auto scroll portfolio tour synchronized with BGM' } }),
             link(`All ${projects.length} projects →`, '#projects', 'portrait-directory'),
             link('Experience ↓', '#profile', 'portrait-directory')
           ]),
@@ -8784,7 +8927,24 @@ function renderStudioPortfolio(projects) {
             panel('', [], { 'data-global-playback-slot': '' })
           ])
         ]),
-        panel('bento-grid', [theaterCard, sideCol, ...miniShowcases])
+        panel('bento-grid', [theaterCard, sideCol, ...miniShowcases]),
+        panel('bento-filmstrip-card tilt-glare', [
+          panel('bento-filmstrip-head', [
+            element('span', { className: 'bento-filmstrip-kicker', text: 'ATELIER VISUAL SIGNATURE SERIES' }),
+            element('span', { className: 'bento-filmstrip-sub', text: 'Kinetic Glass Craft · Holographic Systems · Coimbatore Dusk Studio' })
+          ]),
+          panel('bento-filmstrip-trio', [
+            ['./studio-hero.webp', 'Glass Infinity Craft · UI Precision'],
+            ['./orbit-atlas.webp', 'Kinetic System Architecture · 35 Builds'],
+            ['./cinematic-night.webp', 'Coimbatore Twilight Atelier · Tamil Nadu']
+          ].map(([src, caption]) => panel('bento-trio-tile', [
+            element('img', {
+              className: 'bento-filmstrip-img',
+              attrs: { src, alt: caption, width: '640', height: '360', loading: 'lazy', decoding: 'async' }
+            }),
+            element('span', { className: 'bento-trio-cap', text: caption })
+          ])))
+        ])
       ]
     });
   }
@@ -8914,8 +9074,8 @@ function renderStudioPortfolio(projects) {
           ]),
           panel('universe-main-split', [
             panel('universe-orbs-side tilt-glare', [
-              loopVideo('./flow-orbs.mp4'),
-              element('span', { className: 'universe-orbs-cap', text: 'FLOW // HOLOGRAPHIC STACK INSPECTOR' })
+              loopVideo('./flow-kutty-ai-lead.mp4'),
+              element('span', { className: 'universe-orbs-cap', text: 'FLOW // NEURAL STACK ENGINE' })
             ]),
             panel('universe-stage', [
               panel('universe-halo', [], { 'aria-hidden': 'true' }),
@@ -9172,7 +9332,7 @@ function renderStudioPortfolio(projects) {
       panel('profile-exec-copy', [
         element('span', { className: 'profile-badge', text: 'VERIFIED RÉSUMÉ SUMMARY · 3+ YEARS EXPERIENCE' }),
         heading(3, 'Vengadeshan R · Software Developer, Creative & Gen AI Lead'),
-        element('p', { text: 'Full-stack developer, Graphic Designer & Digital Marketing Executive blending Python/React/Kotlin engineering with Zoho CRM automation, Generative AI leadership, CorelDRAW/Photoshop/Illustrator DTP, Filmora video production, and 99%-accurate ERP & GRN operations across Coimbatore and Tiruppur.' }),
+        element('p', { text: 'Uniting industrial ERP precision and commercial print craft with full-stack software engineering, Zoho API automation, and multilingual AI systems across Coimbatore & Tiruppur.' }),
         panel('profile-exec-metrics', [
           line('99% Inventory & GRN Accuracy'),
           line('30% Faster Purchase Bill Processing'),
@@ -9184,10 +9344,10 @@ function renderStudioPortfolio(projects) {
     ]);
 
     const journeyMilestones = [
-      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Bachelor of Business Administration at Cordamom Plants Association College, Bodinayakanur (analytical problem-solving & team leadership) + Employee Relationship study at Lakshmi Bajaj Bike Showroom.', '2018 · CLASSIC BBA', 2018, 0.06, '#38bdf8', 'GEAR 01 // FOUNDATION'],
-      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Tiruppur: streamlined GRN, production & dispatch for 99% inventory accuracy, 30% bill processing efficiency gain, and 20% operational cost savings.', '2021 · TURBO ERP', 2021, 0.36, '#14b8a6', 'GEAR 02 // 99% ERP'],
-      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Coimbatore: greeting cards, brochures & logos alongside 99% GRN accuracy, quality production checks, and 20% store cost savings.', '2023 · PRINT GT', 2023, 0.67, '#f59e0b', 'GEAR 03 // DESIGN + GRN'],
-      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Instrumentation industry, Coimbatore: public product showcase website, custom internal CRM, Android companion, Zoho/Deluge/IndiaMART APIs & print production lead.', '2026 · AI HYPER', 2026, 0.94, '#e24a34', 'GEAR 04 // FULL-STACK + AI']
+      ['MAY 2018 – MAY 2021', 'BBA Foundation', 'Graduated in Business Administration (Bodinayakanur) and led an employee–employer effectiveness field study at Lakshmi Bajaj.', '2018 · CLASSIC BBA', 2018, 0.06, '#38bdf8', 'GEAR 01 // FOUNDATION'],
+      ['AUG 2021 – DEC 2022', 'ERP Executive · Sealand Knit Wears', 'Ran Tiruppur knitwear GRN, inventory & dispatch records—lifting billing velocity by 30% while holding 99% stock accuracy.', '2021 · TURBO ERP', 2021, 0.36, '#14b8a6', 'GEAR 02 // 99% ERP'],
+      ['JAN 2023 – JAN 2024', 'Graphic Designer · Classsic Cards', 'Delivered print brand suites in Coimbatore alongside store GRN governance that trimmed operational overheads by 20%.', '2023 · PRINT GT', 2023, 0.67, '#f59e0b', 'GEAR 03 // DESIGN + GRN'],
+      ['FEB 2024 – PRESENT', 'Dev, Gen AI & DTP Lead', 'Architected public catalog web, REVOCH internal CRM, Android callback companion, Deluge/IndiaMART integrations & Gen AI media.', '2026 · AI HYPER', 2026, 0.94, '#e24a34', 'GEAR 04 // FULL-STACK + AI']
     ];
 
     const svgNS = 'http://www.w3.org/2000/svg';
@@ -9495,9 +9655,9 @@ function renderStudioPortfolio(projects) {
     });
 
     const valuePillars = [
-      ['01 // SOFTWARE SYSTEMS', 'Full-Stack Web, Desktop & Android Apps', 'Custom internal CRMs, quotation desks, and mobile callback tools built in Python, React, Next.js, and Kotlin Multiplatform.', 'software'],
-      ['02 // CRM & AUTOMATION', 'Zoho CRM, Deluge & REST APIs', 'Lead pipelines, automated dashboards, Google Apps Script flows, and IndiaMART catalogue API integrations.', 'crm'],
-      ['03 // GEN AI & DESIGN', 'Multilingual AI & Production DTP', 'Tamil/Thanglish/English assistant workflows, evidence-grounded review UIs, interactive product catalogues, and print delivery.', 'design']
+      ['01 // SOFTWARE SYSTEMS', 'Full-Stack Web, Desktop & Android', 'Internal CRMs, supplier comparison desks & mobile callback companions in Python, React, Next.js & Kotlin.', 'software'],
+      ['02 // CRM & AUTOMATION', 'Zoho CRM, Deluge & API Bridges', 'Automated lead pipelines, custom dashboards, Google Apps Script flows & IndiaMART catalogue sync.', 'crm'],
+      ['03 // GEN AI & DESIGN', 'Multilingual AI & Commercial DTP', 'Tamil/Thanglish/English voice UX & grounded review paired with CorelDRAW, Photoshop & Filmora production.', 'design']
     ];
     const hireGrid = panel('hire-grid', valuePillars.map(([kicker, title, body, iconId]) => element('article', {
       className: 'hire-card tilt-glare',
@@ -9723,8 +9883,8 @@ function renderStudioPortfolio(projects) {
                     const card = panel('edu-item-card', [
                       element('span', { className: 'edu-item-icon', children: [svgBadge('lang')] }),
                       element('div', { children: [
-                        element('strong', { text: 'Languages & Locations' }),
-                        element('p', { text: 'Tamil (Native / Bilingual) · English (Limited Working) · Thanglish (AI workflows) · Coimbatore & Tiruppur, India' }),
+                        element('strong', { text: 'Languages & Hubs' }),
+                        element('p', { text: 'Coimbatore & Tiruppur, Tamil Nadu · Built for bilingual engineering & print operations.' }),
                         langBars
                       ] })
                     ]);
@@ -10091,7 +10251,10 @@ function renderKuttyRoad(projectCount) {
         })
       }),
       liveBar,
-      link('Start running the road ↓', '#story-step-0', 'kutty-road-start')
+      group('kutty-road-cta-row', [
+        link('Start running the road ↓', '#story-step-0', 'kutty-road-start'),
+        element('button', { className: 'kutty-road-tour-btn', text: '🎬 Auto-Run Road + BGM', attrs: { type: 'button', 'data-tour-toggle': '', 'aria-pressed': 'false' } })
+      ])
     ] }),
     group('shell kutty-road-world', [
       group('kutty-road-map', [], { 'aria-hidden': 'true' }), ...stops, runner
@@ -11218,59 +11381,163 @@ function attachTrendingShowcase(root, options = {}) {
   let soundEnabled = false;
   let bgmAudio = null;
   let bgmPlaying = false;
+  let bgmArmed = true;
+  let bgmUserMuted = false;
+  let autoTourActive = false;
+  let tourRaf = null;
+  let tourLastTs = 0;
+
+  function ensureBgmAudio() {
+    if (bgmAudio || typeof Audio !== 'function') return bgmAudio;
+    bgmAudio = new Audio('./bgm-theme.mp3');
+    bgmAudio.loop = true;
+    bgmAudio.preload = 'metadata';
+    bgmAudio.volume = 0.36;
+    bgmAudio.addEventListener('ended', () => { bgmPlaying = false; syncBgmUi(); }, { signal });
+    bgmAudio.addEventListener('pause', () => { bgmPlaying = false; syncBgmUi(); }, { signal });
+    bgmAudio.addEventListener('play', () => { bgmPlaying = true; bgmArmed = false; syncBgmUi(); }, { signal });
+    return bgmAudio;
+  }
 
   function syncBgmUi() {
     for (const btn of document.querySelectorAll('[data-bgm-toggle]')) {
       btn.setAttribute('aria-pressed', String(bgmPlaying));
       btn.classList.toggle('is-bgm-on', bgmPlaying);
+      btn.classList.toggle('is-bgm-armed', !bgmPlaying && bgmArmed && !bgmUserMuted);
       if (btn.classList.contains('hud-dock-bgm')) {
-        btn.textContent = bgmPlaying ? '♫ BGM On' : '♪ BGM';
+        btn.textContent = bgmPlaying ? '♫ BGM On' : (bgmArmed && !bgmUserMuted ? '♪ Auto' : '♪ BGM');
       } else {
-        btn.textContent = bgmPlaying ? '♫ Pause BGM' : '♪ Play BGM';
+        btn.textContent = bgmPlaying ? '♫ Pause BGM' : (bgmArmed && !bgmUserMuted ? '♪ BGM · Auto' : '♪ Play BGM');
       }
     }
   }
 
-  function toggleBgm() {
-    if (typeof Audio !== 'function') return;
-    if (!bgmAudio) {
-      bgmAudio = new Audio('./bgm-theme.mp3');
-      bgmAudio.loop = true;
-      bgmAudio.preload = 'none';
-      bgmAudio.volume = 0.42;
-      bgmAudio.addEventListener('ended', () => {
-        bgmPlaying = false;
-        syncBgmUi();
-      }, { signal });
-      bgmAudio.addEventListener('pause', () => {
-        bgmPlaying = false;
-        syncBgmUi();
-      }, { signal });
-      bgmAudio.addEventListener('play', () => {
-        bgmPlaying = true;
-        syncBgmUi();
-      }, { signal });
-    }
-    if (bgmAudio.paused) {
-      const p = bgmAudio.play();
+  function startBgm(fromUser = false) {
+    const a = ensureBgmAudio();
+    if (!a) return;
+    if (fromUser) bgmUserMuted = false;
+    if (!a.paused) {
       bgmPlaying = true;
+      bgmArmed = false;
+      syncBgmUi();
+      return;
+    }
+    try {
+      const p = a.play();
+      bgmPlaying = true;
+      bgmArmed = false;
       syncBgmUi();
       if (p && typeof p.catch === 'function') {
         p.catch(() => {
           bgmPlaying = false;
+          bgmArmed = !bgmUserMuted;
           syncBgmUi();
         });
       }
+    } catch {
+      bgmPlaying = false;
+      bgmArmed = !bgmUserMuted;
+      syncBgmUi();
+    }
+  }
+
+  function toggleBgm() {
+    const a = ensureBgmAudio();
+    if (!a) return;
+    if (a.paused) {
+      startBgm(true);
     } else {
-      bgmAudio.pause();
+      bgmUserMuted = true;
+      bgmArmed = false;
+      a.pause();
       bgmPlaying = false;
       syncBgmUi();
     }
   }
 
+  function syncTourUi() {
+    for (const btn of document.querySelectorAll('[data-tour-toggle]')) {
+      btn.setAttribute('aria-pressed', String(autoTourActive));
+      btn.classList.toggle('is-tour-on', autoTourActive);
+      if (btn.classList.contains('hud-dock-tour')) {
+        btn.textContent = autoTourActive ? '⏸ Tour' : '🎬 Tour';
+      } else if (btn.classList.contains('kutty-road-tour-btn')) {
+        btn.textContent = autoTourActive ? '⏸ Pause Auto-Run' : '🎬 Auto-Run Road + BGM';
+      } else {
+        btn.textContent = autoTourActive ? '⏸ Pause Auto Tour' : '🎬 Auto Tour + BGM';
+      }
+    }
+  }
+
+  function stopAutoTour() {
+    if (!autoTourActive && tourRaf === null) return;
+    autoTourActive = false;
+    if (tourRaf !== null) {
+      window.cancelAnimationFrame(tourRaf);
+      tourRaf = null;
+    }
+    syncTourUi();
+  }
+
+  function startAutoTour() {
+    if (autoTourActive) return;
+    document.querySelector('.kutty-intro-skip')?.click();
+    startBgm(true);
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (window.scrollY >= maxY - 12) window.scrollTo(0, 0);
+    autoTourActive = true;
+    tourLastTs = performance.now();
+    syncTourUi();
+    const stepTour = now => {
+      if (!autoTourActive || events.signal.aborted) { tourRaf = null; return; }
+      const dt = Math.min(0.08, Math.max(0.008, (now - tourLastTs) / 1000));
+      tourLastTs = now;
+      const limitY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const onRoad = document.body.classList.contains('is-on-kutty-road');
+      const speedPx = onRoad ? 115 : 155;
+      const nextY = Math.min(limitY, window.scrollY + speedPx * dt);
+      window.scrollTo(0, nextY);
+      pushScrollAccel(14);
+      if (nextY >= limitY - 3) {
+        stopAutoTour();
+        return;
+      }
+      tourRaf = window.requestAnimationFrame(stepTour);
+    };
+    tourRaf = window.requestAnimationFrame(stepTour);
+  }
+
+  function toggleAutoTour() {
+    if (autoTourActive) stopAutoTour();
+    else startAutoTour();
+  }
+
+  window.__toggleAutoTour = toggleAutoTour;
+
   root.addEventListener('click', ev => {
-    if (ev.target?.closest?.('[data-bgm-toggle]')) toggleBgm();
+    if (ev.target?.closest?.('[data-bgm-toggle]')) {
+      toggleBgm();
+      return;
+    }
+    if (ev.target?.closest?.('[data-tour-toggle]')) {
+      toggleAutoTour();
+    }
   }, { signal });
+
+  // Attempt default BGM in real browsers + arm instant 1st-interaction autoplay unlock
+  if (!/NodeVM/i.test(navigator.userAgent || '')) {
+    startBgm(false);
+    const unlockOnGesture = ev => {
+      if (ev.target?.closest?.('[data-bgm-toggle]') || bgmUserMuted || bgmPlaying) return;
+      startBgm(false);
+    };
+    window.addEventListener('pointerdown', unlockOnGesture, { signal, passive: true });
+    window.addEventListener('keydown', unlockOnGesture, { signal, passive: true });
+    window.addEventListener('touchstart', unlockOnGesture, { signal, passive: true });
+  }
+  window.addEventListener('wheel', () => { if (autoTourActive) stopAutoTour(); }, { signal, passive: true });
+  window.addEventListener('touchstart', ev => { if (autoTourActive && !ev.target?.closest?.('[data-tour-toggle]')) stopAutoTour(); }, { signal, passive: true });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && autoTourActive) stopAutoTour(); }, { signal });
 
   function playUiTone(kind = 'tick') {
     if (!soundEnabled) return;
@@ -12697,12 +12964,20 @@ function attachTrendingShowcase(root, options = {}) {
   const dockBgmBtn = document.createElement('button');
   dockBgmBtn.type = 'button';
   dockBgmBtn.className = 'hud-dock-bgm';
-  dockBgmBtn.textContent = '♪ BGM';
+  dockBgmBtn.textContent = '♪ Auto';
   dockBgmBtn.setAttribute('aria-pressed', 'false');
   dockBgmBtn.setAttribute('aria-label', 'Play or pause Aane Wala Star BGM');
   dockBgmBtn.setAttribute('data-bgm-toggle', '');
-  dock.append(dockMeterLink, dockPassport, dockBgmBtn, dockSoundBtn, dockFindBtn, dockAiBtn);
+  const dockTourBtn = document.createElement('button');
+  dockTourBtn.type = 'button';
+  dockTourBtn.className = 'hud-dock-tour';
+  dockTourBtn.textContent = '🎬 Tour';
+  dockTourBtn.setAttribute('aria-pressed', 'false');
+  dockTourBtn.setAttribute('aria-label', 'Toggle synchronized Auto Tour scroll with BGM');
+  dockTourBtn.setAttribute('data-tour-toggle', '');
+  dock.append(dockMeterLink, dockPassport, dockBgmBtn, dockTourBtn, dockSoundBtn, dockFindBtn, dockAiBtn);
   syncBgmUi();
+  syncTourUi();
   root.append(dock);
 
   dockRef = dock;
@@ -13666,7 +13941,15 @@ function attachTrendingShowcase(root, options = {}) {
   fLi.href = 'https://www.linkedin.com/in/vengadeshan-r-88341920a/';
   fLi.textContent = 'LinkedIn ↗';
 
-  fActions.append(fReplay, fAi, fFind, fTop, fGh, fLi);
+  fActions.append(fReplay, (() => {
+    const bt = document.createElement('button');
+    bt.type = 'button';
+    bt.className = 'finale-btn';
+    bt.textContent = '🎬 Auto Tour + BGM';
+    bt.setAttribute('data-tour-toggle', '');
+    bt.setAttribute('aria-pressed', 'false');
+    return bt;
+  })(), fAi, fFind, fTop, fGh, fLi);
   fCopy.append(fKick, fH2, fDesc, fActions);
 
   const keyedControllers = [];
@@ -13703,24 +13986,23 @@ function attachTrendingShowcase(root, options = {}) {
   if (orbsWrap && orbsVid) mountKeyedFlowVideo(orbsWrap, orbsVid);
 
   const fAvatarWrap = document.createElement('div');
-  fAvatarWrap.className = 'finale-avatar-wrap';
-  fAvatarWrap.setAttribute('aria-hidden', 'true');
-  const fAvatarVid = document.createElement('video');
-  fAvatarVid.className = 'finale-avatar-video';
-  fAvatarVid.src = './flow-thumbs.mp4';
-  fAvatarVid.muted = true;
-  fAvatarVid.defaultMuted = true;
-  fAvatarVid.loop = true;
-  fAvatarVid.playsInline = true;
-  fAvatarVid.preload = 'metadata';
-  fAvatarVid.autoplay = !reduced.matches;
-  fAvatarWrap.append(fAvatarVid);
+  fAvatarWrap.className = 'finale-night-card';
+  const fExecImg = document.createElement('img');
+  fExecImg.className = 'finale-exec-seal';
+  fExecImg.src = './vengadeshan-exec.webp';
+  fExecImg.alt = 'Vengadeshan R';
+  fExecImg.width = 160;
+  fExecImg.height = 160;
+  fExecImg.loading = 'lazy';
+  const fBadge = document.createElement('span');
+  fBadge.className = 'finale-night-badge';
+  fBadge.textContent = 'COIMBATORE · 2021–2026';
+  fAvatarWrap.append(fExecImg, fBadge);
 
   fInner.append(fCopy, fAvatarWrap);
   fSplit.append(fInner);
   finale.append(fSplit);
   root.append(finale);
-  mountKeyedFlowVideo(fAvatarWrap, fAvatarVid);
 
   let revealObserver = null;
   const revealNodes = [...root.querySelectorAll('.bento-side-card, .studio-step, .journey-card, .career-chapter-card, .edu-item-card, .pillar-card')];
@@ -13764,6 +14046,8 @@ function attachTrendingShowcase(root, options = {}) {
     soundEnabled = false;
     try { bgmAudio?.pause?.(); if (bgmAudio) bgmAudio.src = ''; } catch {}
     bgmPlaying = false;
+    stopAutoTour();
+    window.__toggleAutoTour = null;
     window.clearTimeout(aiStreamTimer);
     aiState.streaming = false;
     try { aiSpeechRec?.stop?.(); } catch {}
