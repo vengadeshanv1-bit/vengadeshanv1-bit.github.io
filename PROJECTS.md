@@ -62,18 +62,6 @@ Built a CRM in which a lead becomes an actionable sales record with a stage, own
 
 **Try it** [Advance to quote review](https://vengadeshanv1-bit.github.io/#project/leadsphere-crm) using the first matching sample row. LeadSphere Books and LeadSphere Calls are related components. The public demo uses synthetic leads and local changes.
 
-## Fireblade Workspace
-
-Web workspace for customer enquiries, callback queues, product catalog review, and audit context.
-
-Built a web interface that keeps enquiry queues and callback context visible to operations staff. The demo shows a reviewer opening a sample enquiry and marking it ready for the next handoff.
-
-**Original stack** Next.js, React, TypeScript, FastAPI, SQL
-
-**Design decision** A fast queue view can stay focused on operational status. Ownership and audit history remain available for investigation.
-
-**Try it** [Mark ready for handoff](https://vengadeshanv1-bit.github.io/#project/fireblade-workspace) using the first matching sample row. The original Next.js and FastAPI components use backend services and schema migrations. The public preview uses example case records.
-
 ## LeadSphere Calls
 
 Android companion for managing assigned callbacks and tracking follow-up progress.
