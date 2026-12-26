@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self'; style-src 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One-page résumé of Vengadeshan R, Gen AI team leader and software developer in Coimbatore, India.">
+  <meta name="theme-color" content="#0757cd">
+  <title>Vengadeshan R | Résumé</title>
+  <link rel="icon" href="./vr.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url('./fonts/space-grotesk-700.woff2') format('woff2')}
+    @font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url('./fonts/plus-jakarta-sans-400.woff2') format('woff2')}
+    @font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url('./fonts/plus-jakarta-sans-600.woff2') format('woff2')}
+    @font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url('./fonts/plus-jakarta-sans-700.woff2') format('woff2')}
+    :root{--ink:#22344f;--navy:#0b2f66;--blue:#0757cd;--line:#cfe0f4;--sky:#edf5ff}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;background:#dfecfc;color:var(--ink);font:400 16px/1.5 'Plus Jakarta Sans','Segoe UI',sans-serif}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.18em}
+    a:focus-visible{outline:3px solid #ff681e;outline-offset:3px;border-radius:4px}
+    p,h1,h2,h3,ul{margin:0}
+    .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;max-width:920px;margin:0 auto;padding:1.1rem 1.2rem}
+    .bar a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+    .bar a:last-child{padding:0 1.5em;border-radius:99px;background:var(--blue);color:#fff}
+    .bar a:last-child:hover{background:#0647a8}
+    .sheet{max-width:920px;margin:0 auto 3rem;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px #0a479426}
+
+    header{display:grid;grid-template-columns:minmax(0,1fr) 13.4rem;background:var(--sky);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .id{padding:2.3rem 1.6rem 1.9rem 2.6rem;align-self:center}
+    h1{color:var(--navy);font:700 clamp(2.4rem,6vw,3.7rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.045em}
+    .role{margin-top:.6rem;color:var(--blue);font-size:1.16rem;font-weight:700;line-height:1.35}
+    .contact{display:grid;grid-template-columns:max-content max-content;gap:.22rem 1.9rem;margin-top:1.05rem;padding:0;list-style:none;font-size:.92rem;font-weight:600}
+    .contact a{color:var(--ink)}
+    .photo{display:grid;align-items:end;justify-items:center;overflow:hidden;background:linear-gradient(#0757cd,#5fb4fa);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .photo img{display:block;width:128%;max-width:none;height:auto;margin-top:1rem}
+
+    .about{padding:1.5rem 2.6rem 0;font-size:1.03rem;line-height:1.55}
+    .body{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:2.6rem;padding:1.5rem 2.6rem 2.4rem}
+    h2{margin-bottom:.8rem;padding-bottom:.4rem;border-bottom:1.5px solid var(--line);color:var(--navy);font:700 1.24rem/1.2 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+    section+section{margin-top:1.6rem}
+    h3{color:var(--navy);font-size:1rem;font-weight:700;line-height:1.35}
+    .job+.job{margin-top:1.15rem}
+    .where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin:.1rem 0 .4rem;font-size:.92rem;font-weight:600}
+    .where span:first-child{color:var(--blue)}
+    .job ul{padding-left:1.05em}
+    .job li{font-size:.94rem;line-height:1.5;text-wrap:pretty}
+    .job li+li{margin-top:.2rem}
+    .job li::marker{color:var(--blue)}
+    b{color:var(--navy);font-weight:700}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.6rem;padding:0;list-style:none}
+    .projects a{font-size:1rem;font-weight:700;color:var(--navy)}
+    .projects p{margin-top:.1rem;font-size:.9rem;line-height:1.45}
+    .more{margin-top:.85rem;font-size:.92rem}
+    dl{margin:0}
+    dt{color:var(--navy);font-size:.94rem;font-weight:700}
+    dd{margin:.08rem 0 0;font-size:.92rem;line-height:1.5}
+    dd+dt{margin-top:.72rem}
+    .edu p{font-size:.92rem}
+    .edu p+p{margin-top:.35rem}
+
+    @media screen and (max-width:720px){
+      .sheet{border-radius:0;margin-bottom:0}
+      .bar{flex-wrap:nowrap;padding:.8rem 1.25rem;font-size:.92rem}
+      .bar a:last-child{padding:0 1.15em;white-space:nowrap}
+      header{grid-template-columns:minmax(0,1fr) clamp(6.4rem,34vw,11rem);grid-template-rows:minmax(4.6rem,auto) auto auto}
+      .id{display:contents}
+      h1{align-self:end;padding:1.4rem .8rem 0 1.25rem;font-size:clamp(1.4rem,6.9vw,2.6rem);white-space:nowrap}
+      .role{margin:0;padding:.5rem .8rem 1.3rem 1.25rem;font-size:1rem}
+      .photo{grid-column:2;grid-row:1/3}
+      .photo img{width:138%;margin-top:.8rem}
+      .contact{grid-column:1/-1;grid-template-columns:minmax(0,1fr) max-content;gap:0 1.2rem;margin:0;padding:.7rem 1.25rem;background:#fff;border-bottom:1.5px solid var(--line);font-size:.86rem}
+      .contact li{display:flex;align-items:center;min-height:32px;overflow-wrap:anywhere}
+      .about{padding:1.3rem 1.25rem 0;font-size:1rem}
+      .body{grid-template-columns:minmax(0,1fr);gap:1.8rem;padding:1.5rem 1.25rem 2.4rem}
+    }
+    @media screen and (max-width:460px){.projects{grid-template-columns:minmax(0,1fr)}}
+    @media screen and (max-width:560px){.contact{grid-template-columns:minmax(0,1fr)}.contact li:nth-child(4),.contact li:nth-child(6){min-height:26px}}
+    @page{size:A4;margin:0}
+    @media print{
+      html{font-size:12.6px}
+      body{background:#fff}
+      .bar{display:none}
+      .sheet{max-width:none;min-height:297mm;margin:0;border-radius:0;box-shadow:none}
+      header{grid-template-columns:minmax(0,1fr) 13.6rem}
+      .id{padding:2.5rem 1.4rem 2.1rem 3rem}
+      h1{font-size:3.75rem}
+      .about{padding:1.7rem 3rem 0}
+      .body{grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:2.6rem;padding:1.7rem 3rem 0}
+      .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+      a{text-decoration:none}
+      section,.job{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <nav class="bar" aria-label="Résumé">
+    <a href="./index.html">← Back to the portfolio</a>
+    <a href="./Vengadeshan-R-Resume.pdf" download>Download PDF</a>
+  </nav>
+  <main class="sheet">
+    <header>
+      <div class="id">
+        <h1>Vengadeshan R</h1>
+        <p class="role">Gen AI Team Leader and Software Developer</p>
+        <ul class="contact">
+          <li><a href="mailto:vengadeshanv1@gmail.com">vengadeshanv1@gmail.com</a></li>
+          <li><a href="tel:+919688453974">+91 96884 53974</a></li>
+          <li><a href="https://vengadeshanv1-bit.github.io/">vengadeshanv1-bit.github.io</a></li>
+          <li>Coimbatore, India</li>
+          <li><a href="https://www.linkedin.com/in/vengadeshan-r-88341920a/">linkedin.com/in/vengadeshan-r-88341920a</a></li>
+          <li>Open to remote work</li>
+        </ul>
+      </div>
+      <div class="photo"><img src="./sky-suit-m.webp" width="760" height="728" alt="Vengadeshan R in a dark suit and navy tie"></div>
+    </header>
+    <p class="about">Team leader and software developer with five years of work in ERP, print design and software. At Nunes Instrumentation I lead two teams, the Gen AI developers and the digital operations executives, and I build the company’s website, CRM and Android app.</p>
+    <div class="body">
+      <div>
+        <section>
+          <h2>Experience</h2>
+          <article class="job">
+            <h3>Team Leader, Gen AI Developers &amp; Digital Operations Executives</h3>
+            <p class="where"><span>Nunes Instrumentation, Coimbatore</span><span>Feb 2024 to present</span></p>
+            <ul>
+              <li>Lead <b>two teams</b> and make sure their work is delivered on time.</li>
+              <li>Built the public product website with a catalogue, product pages and a quote request flow.</li>
+              <li>Built the internal CRM for leads, supplier prices and quotations, with an Android app that syncs callbacks.</li>
+              <li>Set up Zoho CRM workflows, dashboards and Deluge scripts, and linked other systems through REST APIs.</li>
+              <li>Run IndiaMART listings, AI-written product specifications and export emails.</li>
+              <li>Produce product videos, catalogues, brochures, stickers and banners.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <h3>Graphic Designer</h3>
+            <p class="where"><span>Classsic Cards, Coimbatore</span><span>Jan 2023 to Jan 2024</span></p>
+            <ul>
+              <li>Designed greeting cards, brochures and brand logos, and kept production on schedule.</li>
+              <li>Kept <b>99%</b> inventory accuracy through GRN checks.</li>
+              <li>Made purchase bill processing <b>30%</b> faster and lowered operating costs by <b>20%</b>.</li>
+            </ul>
+          </article>
+          <article class="job">
+            <h3>ERP Executive</h3>
+            <p class="where"><span>Sealand Knit Wears, Tiruppur</span><span>Aug 2021 to Dec 2022</span></p>
+            <ul>
+              <li>Ran ERP records for GRN, production and dispatch with <b>99%</b> inventory accuracy.</li>
+              <li>Supervised production for quality and deadlines.</li>
+              <li>Made purchase bill processing <b>30%</b> faster and cut operating costs by <b>20%</b>.</li>
+            </ul>
+          </article>
+        </section>
+        <section>
+          <h2>Selected projects</h2>
+          <ul class="projects">
+            <li><a href="https://vengadeshanv1-bit.github.io/#project/revoch-crm">REVOCH CRM</a><p>Leads, supplier prices and quotations in one workspace. Python, Flask, SQLite.</p></li>
+            <li><a href="https://vengadeshanv1-bit.github.io/#project/vhenix-ai">VHENIX AI</a><p>Android assistant that speaks Tamil, Thanglish and English. Kotlin, Compose.</p></li>
+            <li><a href="https://vengadeshanv1-bit.github.io/#project/market-ultra-pro">Market Ultra Pro</a><p>Compares supplier offers before a quote goes out. Python, CustomTkinter, pandas.</p></li>
+            <li><a href="https://vengadeshanv1-bit.github.io/#project/document-evidence-lab">Document Evidence Lab</a><p>Shows the passage behind each AI answer. Next.js, React, Python.</p></li>
+          </ul>
+          <p class="more">34 demos to open and try: <a href="https://vengadeshanv1-bit.github.io/#projects">vengadeshanv1-bit.github.io</a></p>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Skills</h2>
+          <dl>
+            <dt>Programming</dt><dd>Python, JavaScript, TypeScript, Kotlin, SQL, HTML, CSS</dd>
+            <dt>Frameworks and data</dt><dd>React, Next.js, Flask, FastAPI, Bootstrap, Jetpack Compose, SQLite, PostgreSQL</dd>
+            <dt>Gen AI</dt><dd>ChatGPT, Gemini, Claude, Codex, prompt writing, document Q&amp;A with source checks</dd>
+            <dt>CRM and ERP</dt><dd>Zoho CRM, Deluge, REST APIs, IndiaMART, Google Apps Script, GRN and dispatch, Excel, Word</dd>
+            <dt>Design and video</dt><dd>CorelDRAW, Photoshop, Illustrator, Canva, Filmora</dd>
+          </dl>
+        </section>
+        <section class="edu">
+          <h2>Education</h2>
+          <h3>Bachelor of Business Administration</h3>
+          <p>Cardamom Planters’ Association College, Bodinayakanur<br>May 2018 to May 2021</p>
+          <p>Field study on employee and employer relations at the Lakshmi Bajaj showroom.</p>
+        </section>
+        <section>
+          <h2>Languages</h2>
+          <dl>
+            <dt>Tamil</dt><dd>Native</dd>
+            <dt>English</dt><dd>Limited working proficiency</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

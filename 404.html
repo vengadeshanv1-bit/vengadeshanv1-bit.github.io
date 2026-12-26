@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self'; style-src 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0757cd">
+  <title>Page not found | Vengadeshan R</title>
+  <link rel="icon" href="/vr.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url('/fonts/space-grotesk-700.woff2') format('woff2')}
+    @font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url('/fonts/plus-jakarta-sans-700.woff2') format('woff2')}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;display:grid;align-content:center;position:relative;background:linear-gradient(#0757cd,#4aa8f5 58%,#d9f0ff);color:#fff;font:700 1.1rem/1.5 'Plus Jakarta Sans','Segoe UI',sans-serif}
+    main{position:relative;z-index:1;padding:3rem clamp(1.3rem,8vw,8rem) 34vh}
+    h1{margin:0;max-width:11ch;font:700 clamp(2.9rem,9vw,7.4rem)/.94 'Space Grotesk',sans-serif;letter-spacing:-.05em}
+    p{margin:1.2rem 0 1.8rem;max-width:36ch}
+    a{display:inline-flex;align-items:center;min-height:50px;margin:0 .5rem .6rem 0;padding:0 1.5em;border-radius:99px;background:#ff681e;color:#401300;text-decoration:none}
+    a+a{background:#fff;color:#0757cd}
+    a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh}
+    .plane{position:absolute;right:9vw;top:13vh;width:min(27vw,330px);animation:drift 7s ease-in-out infinite alternate}
+    @keyframes drift{from{transform:translate3d(0,0,0) rotate(-4deg)}to{transform:translate3d(-34px,26px,0) rotate(5deg)}}
+    @media(prefers-reduced-motion:reduce){.plane{animation:none}}
+  </style>
+</head>
+<body>
+  <svg class="plane" viewBox="0 0 160 126" aria-hidden="true"><path fill="#ffb27c" d="M4 84 158 4 52 88Z"/><path fill="#d24708" d="M52 88 158 4 78 122Z"/><path fill="#ff681e" d="M66 92 158 4 128 116Z"/></svg>
+  <main>
+    <h1>This flight isn’t on the board</h1>
+    <p>The page you asked for moved or never took off.</p>
+    <a href="/">Go to the portfolio</a><a href="/#projects">See all demos</a>
+  </main>
+  <svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#83c4f2" d="M0 120 150 50 300 95 480 0 670 85 840 25 1020 90 1200 35V300H0Z"/><path fill="#2f9d9a" d="M0 180 210 120 390 170 610 90 820 165 1000 110 1200 160V300H0Z"/><path fill="#006c73" d="M0 245 260 190 540 235 800 180 1060 232 1200 205V300H0Z"/></svg>
+</body>
+</html>
